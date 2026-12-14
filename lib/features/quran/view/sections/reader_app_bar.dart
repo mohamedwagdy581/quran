@@ -1,0 +1,86 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/settings/app_settings_cubit.dart';
+import '../../../../core/settings/app_settings_state.dart';
+import '../../../../core/utils/arabic_text.dart';
+import '../../../recitation/view/cubit/recitation_cubit.dart';
+import '../cubit/reader_cubit.dart';
+
+/// Surah title, reading-mode switch and font size buttons.
+class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const ReaderAppBar({super.key});
+
+  static const _fontStep = 2.0;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(64);
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<ReaderCubit>().state;
+    final settings = context.watch<AppSettingsCubit>();
+    final mode = settings.state.readingMode;
+    final size = settings.state.quranFontSize;
+    final surah = state.surah;
+    final onBar = Theme.of(context).appBarTheme.foregroundColor ?? Colors.white;
+
+    void setSize(double v) =>
+        settings.setQuranFontSize(v.clamp(AppSettingsState.minFontSize, AppSettingsState.maxFontSize));
+
+    return AppBar(
+      toolbarHeight: 64,
+      centerTitle: false,
+      titleSpacing: 0,
+      title: surah == null
+          ? null
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('سورة ${surah.nameAr}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                Text(
+                  mode == ReadingMode.mushaf
+                      ? 'صفحة ${ArabicText.digits(state.page)}'
+                      : '${surah.isMeccan ? 'مكية' : 'مدنية'} · ${ArabicText.digits(surah.ayahCount)} آية',
+                  style: TextStyle(fontSize: 12, color: onBar.withValues(alpha: .85)),
+                ),
+              ],
+            ),
+      actions: [
+        IconButton(
+          tooltip: 'استمع للسورة',
+          icon: const Icon(Icons.headphones),
+          onPressed: surah == null
+              ? null
+              : () {
+                  final recitation = context.read<RecitationCubit>();
+                  final anchor = state.anchor;
+                  final from = anchor != null && anchor.surah == surah.number ? anchor.ayah : 1;
+                  recitation.playSurah(surah.number, fromAyah: from);
+                },
+        ),
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: onBar,
+            side: BorderSide(color: onBar.withValues(alpha: .6)),
+            visualDensity: VisualDensity.compact,
+          ),
+          onPressed: () => settings.setReadingMode(
+            mode == ReadingMode.verses ? ReadingMode.mushaf : ReadingMode.verses,
+          ),
+          child: Text(mode == ReadingMode.verses ? 'مصحف' : 'آيات'),
+        ),
+        IconButton(
+          tooltip: 'تصغير الخط',
+          onPressed: size <= AppSettingsState.minFontSize ? null : () => setSize(size - _fontStep),
+          icon: const Text('أ−', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+        ),
+        IconButton(
+          tooltip: 'تكبير الخط',
+          onPressed: size >= AppSettingsState.maxFontSize ? null : () => setSize(size + _fontStep),
+          icon: const Text('أ+', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+        ),
+      ],
+    );
+  }
+}

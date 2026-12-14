@@ -1,41 +1,17 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:just_audio_background/just_audio_background.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'layout/home_layout.dart';
-import 'shared/constants/constants.dart';
+import 'app/my_app.dart';
+import 'core/di/app_di.dart';
 
-
-void main() {
-  runApp(const QuranApp());
-}
-
-class QuranApp extends StatefulWidget {
-  const QuranApp({super.key});
-
-  @override
-  State<QuranApp> createState() => _QuranAppState();
-}
-
-class _QuranAppState extends State<QuranApp> {
-  // This widget is the root of your application.
-  @override
-  void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_) async
-    {
-      await readJson();
-      await getSettings();
-    });
-    super.initState();
-  }
-  @override
-  Widget build(BuildContext context) {
-    return GetMaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Quran',
-      theme: ThemeData(
-        primarySwatch: Colors.green,
-      ),
-      home: const HomeLayout(),
-    );
-  }
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Lock-screen / notification controls for recitations.
+  await JustAudioBackground.init(
+    androidNotificationChannelId: 'com.mohamedwagdy4153.quran.audio',
+    androidNotificationChannelName: 'تلاوة القرآن',
+    androidNotificationOngoing: true,
+  );
+  await AppDI.init();
+  runApp(const MyApp());
 }

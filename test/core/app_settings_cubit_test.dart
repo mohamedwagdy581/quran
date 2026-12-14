@@ -1,0 +1,48 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:quran/core/settings/app_settings_cubit.dart';
+import 'package:quran/core/settings/app_settings_state.dart';
+import 'package:quran/core/storage/prefs_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<PrefsStorage> _storage([Map<String, Object> values = const {}]) {
+  SharedPreferences.setMockInitialValues(values);
+  return PrefsStorage.create();
+}
+
+void main() {
+  test('starts with defaults when nothing is saved', () async {
+    final cubit = AppSettingsCubit(await _storage());
+    expect(cubit.state, AppSettingsState.initial);
+  });
+
+  test('loads saved values and clamps a bad font size', () async {
+    final cubit = AppSettingsCubit(await _storage({
+      'settings.theme_mode': 'dark',
+      'settings.reading_mode': 'mushaf',
+      'settings.quran_font_size': 90.0,
+    }));
+    expect(cubit.state.themeMode, ThemeMode.dark);
+    expect(cubit.state.readingMode, ReadingMode.mushaf);
+    expect(cubit.state.quranFontSize, AppSettingsState.maxFontSize);
+  });
+
+  test('persists changes so a new cubit reads them back', () async {
+    final storage = await _storage();
+    final cubit = AppSettingsCubit(storage);
+    await cubit.setThemeMode(ThemeMode.light);
+    await cubit.setQuranFontSize(34);
+    await cubit.setReadingMode(ReadingMode.mushaf);
+
+    final reloaded = AppSettingsCubit(storage).state;
+    expect(reloaded.themeMode, ThemeMode.light);
+    expect(reloaded.quranFontSize, 34);
+    expect(reloaded.readingMode, ReadingMode.mushaf);
+  });
+
+  test('resetQuranFont goes back to the default size', () async {
+    final cubit = AppSettingsCubit(await _storage({'settings.quran_font_size': 40.0}));
+    await cubit.resetQuranFont();
+    expect(cubit.state.quranFontSize, AppSettingsState.defaultFontSize);
+  });
+}

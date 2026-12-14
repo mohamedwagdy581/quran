@@ -1,0 +1,43 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/routing/app_routes.dart';
+import '../../../reminders/view/reminders_section.dart';
+
+import '../../../../core/ui/app_spacing.dart';
+import '../sections/appearance_section.dart';
+import '../sections/quran_font_section.dart';
+import '../sections/reading_mode_section.dart';
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('الإعدادات')),
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        children: [
+          const AppearanceSection(),
+          const SizedBox(height: AppSpacing.md),
+          const QuranFontSection(),
+          const SizedBox(height: AppSpacing.md),
+          const ReadingModeSection(),
+          const SizedBox(height: AppSpacing.md),
+          const RemindersSection(),
+          const SizedBox(height: AppSpacing.md),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.download_for_offline_outlined),
+              title: const Text('تحميلات التلاوات'),
+              subtitle: const Text('اسمع من غير إنترنت وشوف المساحة المستخدمة'),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => context.push(AppRoutes.downloads),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
