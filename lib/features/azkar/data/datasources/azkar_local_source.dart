@@ -17,7 +17,6 @@ class AzkarLocalSource {
   static const ruqyah = '$_dir/ruqyah.json';
   static const asmaaAllah = '$_dir/asmaa_allah.json';
   static const mobasharon = '$_dir/mobasharon.json';
-  static const sadaka = '$_dir/sadaka.json';
 
   Future<Object?> load(String path) => _cache[path] ??= _decode(path);
 

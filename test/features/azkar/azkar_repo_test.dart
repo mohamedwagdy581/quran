@@ -10,7 +10,10 @@ void main() {
   group('bundled assets', () {
     late AzkarRepoImpl repo;
     setUp(() async {
-      repo = AzkarRepoImpl(await mockStorage(), now: () => DateTime(2026, 12, 14));
+      repo = AzkarRepoImpl(
+        await mockStorage(),
+        now: () => DateTime(2026, 12, 14),
+      );
     });
 
     test('loads the six azkar categories', () async {
@@ -21,19 +24,46 @@ void main() {
       expect(list.every((c) => c.items.isNotEmpty && c.source == null), isTrue);
     });
 
-    test('situational and prophetic sections come from Hisn al-Muslim', () async {
-      final situational = await repo.getCollection(AzkarCollection.situational);
-      final prophetic = await repo.getCollection(AzkarCollection.prophetic);
-      expect(situational, isNotEmpty);
-      expect(prophetic, isNotEmpty);
-      for (final c in [...situational, ...prophetic]) {
-        expect(c.id, startsWith('hisn_'));
-        expect(c.source, 'حصن المسلم');
-        expect(c.items, isNotEmpty);
-      }
-      // Morning/evening (27) is covered by the bundled categories.
-      expect(situational.any((c) => c.id == 'hisn_27'), isFalse);
-    });
+    test(
+      'situational and prophetic sections come from Hisn al-Muslim',
+      () async {
+        final situational = await repo.getCollection(
+          AzkarCollection.situational,
+        );
+        final prophetic = await repo.getCollection(AzkarCollection.prophetic);
+        expect(situational, isNotEmpty);
+        expect(prophetic, isNotEmpty);
+        for (final c in [...situational, ...prophetic]) {
+          expect(c.id, startsWith('hisn_'));
+          expect(c.source, 'حصن المسلم');
+          expect(c.items, isNotEmpty);
+        }
+        // Morning/evening (27) is covered by the bundled categories.
+        expect(situational.any((c) => c.id == 'hisn_27'), isFalse);
+      },
+    );
+
+    test(
+      'prayer section holds the in-prayer chapters, not in situational',
+      () async {
+        final prayer = await repo.getCollection(AzkarCollection.prayer);
+        final situational = await repo.getCollection(
+          AzkarCollection.situational,
+        );
+        expect(
+          prayer.map((c) => c.id),
+          containsAll(['hisn_16', 'hisn_22', 'hisn_26', 'hisn_32']),
+        );
+        expect(prayer.every((c) => c.items.isNotEmpty), isTrue);
+        expect(
+          situational
+              .map((c) => c.id)
+              .toSet()
+              .intersection(prayer.map((c) => c.id).toSet()),
+          isEmpty,
+        );
+      },
+    );
 
     test('getCategory finds bundled and Hisn chapters', () async {
       expect((await repo.getCategory('sleep')).title, 'أذكار النوم');
@@ -59,12 +89,11 @@ void main() {
       expect(r.chapters, hasLength(3));
     });
 
-    test('names, mobasharon and sadaka', () async {
+    test('names and mobasharon', () async {
       expect((await repo.getAsmaaAllah()).names, hasLength(99));
       final mob = await repo.getMobasharon();
       expect(mob, hasLength(10));
       expect(mob.every((m) => m.image.startsWith('assets/images/')), isTrue);
-      expect((await repo.getSadaka()).names, isNotEmpty);
     });
   });
 
@@ -80,7 +109,10 @@ void main() {
       await repo.markDoneToday('morning');
 
       clock.value = DateTime(2026, 12, 14, 23, 59);
-      final again = (await fakeRepo(clock, storage: storage)).progressOf(morning);
+      final again = (await fakeRepo(
+        clock,
+        storage: storage,
+      )).progressOf(morning);
       expect(again.left, [1, 0]);
       expect(again.doneToday, isTrue);
 

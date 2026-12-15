@@ -15,7 +15,10 @@ class SourceNote extends StatelessWidget {
       child: Text(
         'المصدر: $source',
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        style: TextStyle(
+          fontSize: 12,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
       ),
     );
   }

@@ -9,7 +9,6 @@ import 'package:quran/features/azkar/domain/models/azkar_collection.dart';
 import 'package:quran/features/azkar/domain/models/mobashar.dart';
 import 'package:quran/features/azkar/domain/models/quran_dua.dart';
 import 'package:quran/features/azkar/domain/models/ruqyah.dart';
-import 'package:quran/features/azkar/domain/models/sadaka.dart';
 import 'package:quran/features/azkar/view/cubit/azkar_content_cubit.dart';
 import 'package:quran/features/azkar/view/cubit/azkar_home_cubit.dart';
 import 'package:quran/features/azkar/view/cubit/chapter_list_cubit.dart';
@@ -21,7 +20,6 @@ import 'package:quran/features/azkar/view/sections/mobasharon_section.dart';
 import 'package:quran/features/azkar/view/sections/quran_duas_section.dart';
 import 'package:quran/features/azkar/view/sections/reminder_row_section.dart';
 import 'package:quran/features/azkar/view/sections/ruqyah_section.dart';
-import 'package:quran/features/azkar/view/sections/sadaka_section.dart';
 import 'package:quran/features/azkar/view/sections/today_progress_section.dart';
 import 'package:quran/features/azkar/view/sections/zikr_of_day_section.dart';
 
@@ -37,7 +35,11 @@ void main() {
     repo = AzkarRepoImpl(storage, now: () => DateTime(2026, 12, 14));
   });
 
-  Future<void> pump<C extends BlocBase<Object?>>(WidgetTester tester, C cubit, Widget body) async {
+  Future<void> pump<C extends BlocBase<Object?>>(
+    WidgetTester tester,
+    C cubit,
+    Widget body,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Directionality(
@@ -56,7 +58,10 @@ void main() {
     expect(tester.takeException(), isNull);
   }
 
-  Future<AzkarContentCubit<T>> loaded<T>(WidgetTester tester, Future<T> Function() f) async {
+  Future<AzkarContentCubit<T>> loaded<T>(
+    WidgetTester tester,
+    Future<T> Function() f,
+  ) async {
     final cubit = AzkarContentCubit<T>(f);
     await tester.runAsync(cubit.load);
     return cubit;
@@ -101,7 +106,11 @@ void main() {
   });
 
   testWidgets('ruqyah', (tester) async {
-    await pump(tester, await loaded<Ruqyah>(tester, repo.getRuqyah), const RuqyahSection());
+    await pump(
+      tester,
+      await loaded<Ruqyah>(tester, repo.getRuqyah),
+      const RuqyahSection(),
+    );
   });
 
   testWidgets('names of Allah', (tester) async {
@@ -117,10 +126,5 @@ void main() {
     await pump(tester, cubit, const MobasharonSection());
     await pump(tester, cubit, const MobasharDetailSection(index: 0));
     expect(find.textContaining('مكان الدفن'), findsOneWidget);
-  });
-
-  testWidgets('sadaka', (tester) async {
-    await pump(tester, await loaded<Sadaka>(tester, repo.getSadaka), const SadakaSection());
-    expect(find.text('صدقة جارية على روح'), findsOneWidget);
   });
 }

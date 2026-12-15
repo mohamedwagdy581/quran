@@ -16,12 +16,30 @@ class AzkarTilesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final count = context.select((AzkarHomeCubit c) => c.state.categoriesCount);
     final tiles = [
-      ('ذ', 'أذكار المسلم', '${ArabicText.digits(count)} أقسام', AzkarPaths.list, false),
+      (
+        'ذ',
+        'أذكار المسلم',
+        '${ArabicText.digits(count)} أقسام',
+        AzkarPaths.list,
+        false,
+      ),
       ('ﷲ', 'أسماء الله الحسنى', 'مع معانيها', AzkarPaths.names, false),
       ('ع', 'العشرة المبشرون', 'بالجنة', AzkarPaths.mobasharon, false),
-      ('ص', 'صدقة جارية', 'على روح أحبابنا', AzkarPaths.sadaka, false),
+      (
+        'ص',
+        'أذكار الصلاة',
+        'من التكبير إلى التسليم',
+        AzkarPaths.section(AzkarCollection.prayer),
+        true,
+      ),
       ('ق', 'أدعية قرآنية', 'من آيات القرآن', AzkarPaths.quranDuas, true),
-      ('د', 'أدعية نبوية', 'من السنة', AzkarPaths.section(AzkarCollection.prophetic), true),
+      (
+        'د',
+        'أدعية نبوية',
+        'من السنة',
+        AzkarPaths.section(AzkarCollection.prophetic),
+        true,
+      ),
       ('ر', 'الرقية الشرعية', 'آيات وأدعية', AzkarPaths.ruqyah, true),
       (
         'م',

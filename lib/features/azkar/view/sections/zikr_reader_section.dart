@@ -20,16 +20,22 @@ class ZikrReaderSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ZikrReaderCubit>();
-    final fontSize = context.select((AppSettingsCubit c) => c.state.quranFontSize);
+    final fontSize = context.select(
+      (AppSettingsCubit c) => c.state.quranFontSize,
+    );
     final style = AzkarFonts.zikr(fontSize);
     return BlocConsumer<ZikrReaderCubit, ZikrReaderState>(
       listenWhen: (prev, curr) =>
-          prev.status == LoadStatus.success && !prev.isComplete && curr.isComplete,
+          prev.status == LoadStatus.success &&
+          !prev.isComplete &&
+          curr.isComplete,
       listener: (context, _) => AppSnackbar.show(context, 'تقبّل الله منك ✓'),
       builder: (context, state) {
         final category = state.category;
         return AppDataRegion(
-          loading: state.status == LoadStatus.loading || state.status == LoadStatus.initial,
+          loading:
+              state.status == LoadStatus.loading ||
+              state.status == LoadStatus.initial,
           error: state.error,
           onRetry: cubit.load,
           empty: category != null && category.items.isEmpty,
@@ -38,7 +44,8 @@ class ZikrReaderSection extends StatelessWidget {
               : ListView.separated(
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: category.items.length + 2,
-                  separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(height: AppSpacing.md),
                   itemBuilder: (context, i) {
                     if (i == 0) {
                       return ReaderProgressBar(
@@ -49,7 +56,9 @@ class ZikrReaderSection extends StatelessWidget {
                     }
                     if (i == category.items.length + 1) {
                       final source = category.source;
-                      return source == null ? const SizedBox.shrink() : SourceNote(source);
+                      return source == null
+                          ? const SizedBox.shrink()
+                          : SourceNote(source);
                     }
                     final index = i - 1;
                     final zikr = category.items[index];

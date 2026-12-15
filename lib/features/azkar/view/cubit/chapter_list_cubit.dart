@@ -9,7 +9,8 @@ import '../../domain/repos/azkar_repo.dart';
 import 'chapter_list_state.dart';
 
 class ChapterListCubit extends Cubit<ChapterListState> {
-  ChapterListCubit(this._repo, this.collection) : super(const ChapterListState());
+  ChapterListCubit(this._repo, this.collection)
+    : super(const ChapterListState());
 
   final AzkarRepo _repo;
   final AzkarCollection collection;
@@ -36,7 +37,9 @@ class ChapterListCubit extends Cubit<ChapterListState> {
         ),
       );
     } catch (e) {
-      emit(state.copyWith(status: LoadStatus.failure, error: AppError.message(e)));
+      emit(
+        state.copyWith(status: LoadStatus.failure, error: AppError.message(e)),
+      );
     }
   }
 

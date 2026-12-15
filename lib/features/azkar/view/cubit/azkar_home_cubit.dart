@@ -34,7 +34,9 @@ class AzkarHomeCubit extends Cubit<AzkarHomeState> {
         ),
       );
     } catch (e) {
-      emit(state.copyWith(status: LoadStatus.failure, error: AppError.message(e)));
+      emit(
+        state.copyWith(status: LoadStatus.failure, error: AppError.message(e)),
+      );
     }
   }
 

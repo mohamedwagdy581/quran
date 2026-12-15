@@ -9,7 +9,6 @@ abstract final class AzkarPaths {
   static const ruqyah = '$_root/ruqyah';
   static const names = '$_root/names';
   static const mobasharon = '$_root/mobasharon';
-  static const sadaka = '$_root/sadaka';
   static const settings = '/settings';
 
   static String category(String id) => '$_root/category/$id';

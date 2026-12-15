@@ -11,7 +11,10 @@ class ReminderRowSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NavRowCard(
-      leading: Icon(Icons.notifications_outlined, color: Theme.of(context).colorScheme.primary),
+      leading: Icon(
+        Icons.notifications_outlined,
+        color: Theme.of(context).colorScheme.primary,
+      ),
       title: 'تذكير بالأذكار',
       subtitle: 'اضبط تذكير أذكار الصباح والمساء من الإعدادات',
       onTap: () => context.push(AzkarPaths.settings),

@@ -51,7 +51,7 @@
 "Data Not Collected".
 
 ## Store listing draft (Arabic)
-**الاسم:** وارف — قرآن وأذكار وأذان
+**الاسم:** وارِف — قرآن وأذكار وأذان
 
 (Play allows 30 characters for the name; English listing name: "Warif: Quran, Azkar & Adhan".)
 

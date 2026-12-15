@@ -3,7 +3,11 @@ import 'package:equatable/equatable.dart';
 import '../../../../core/utils/load_status.dart';
 
 class AzkarContentState<T> extends Equatable {
-  const AzkarContentState({this.status = LoadStatus.initial, this.data, this.error});
+  const AzkarContentState({
+    this.status = LoadStatus.initial,
+    this.data,
+    this.error,
+  });
 
   final LoadStatus status;
   final T? data;

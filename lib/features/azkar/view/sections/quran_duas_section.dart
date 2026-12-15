@@ -14,7 +14,9 @@ class QuranDuasSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fontSize = context.select((AppSettingsCubit c) => c.state.quranFontSize);
+    final fontSize = context.select(
+      (AppSettingsCubit c) => c.state.quranFontSize,
+    );
     final style = AzkarFonts.quran(fontSize);
     return ContentRegion<List<QuranDua>>(
       builder: (context, duas) => ListView.separated(
@@ -26,7 +28,9 @@ class QuranDuasSection extends StatelessWidget {
           return QuranAyahCard(
             dua: dua,
             textStyle: style,
-            onShare: () => AppLinks.shareText('﴿${dua.plain}﴾\n[${QuranAyahCard.reference(dua)}]'),
+            onShare: () => AppLinks.shareText(
+              '﴿${dua.plain}﴾\n[${QuranAyahCard.reference(dua)}]',
+            ),
           );
         },
       ),

@@ -32,7 +32,11 @@ class NameCard extends StatelessWidget {
             Text(
               meaning,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12, height: 1.7, color: scheme.onSurfaceVariant),
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.7,
+                color: scheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),

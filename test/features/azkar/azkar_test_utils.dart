@@ -51,8 +51,13 @@ Future<PrefsStorage> mockStorage([Map<String, Object> values = const {}]) {
   return PrefsStorage.create();
 }
 
-Future<AzkarRepoImpl> fakeRepo(TestClock clock, {PrefsStorage? storage}) async => AzkarRepoImpl(
+Future<AzkarRepoImpl> fakeRepo(
+  TestClock clock, {
+  PrefsStorage? storage,
+}) async => AzkarRepoImpl(
   storage ?? await mockStorage(),
-  source: AzkarLocalSource(bundle: FakeAzkarBundle({AzkarLocalSource.azkar: fakeAzkar})),
+  source: AzkarLocalSource(
+    bundle: FakeAzkarBundle({AzkarLocalSource.azkar: fakeAzkar}),
+  ),
   now: clock.call,
 );

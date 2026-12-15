@@ -32,7 +32,8 @@ class TodayProgressSection extends StatelessWidget {
                     done: t.done,
                     total: t.total,
                     doneToday: t.doneToday,
-                    onTap: () => openAndRefresh(context, AzkarPaths.category(t.id)),
+                    onTap: () =>
+                        openAndRefresh(context, AzkarPaths.category(t.id)),
                   ),
                 ),
             ],

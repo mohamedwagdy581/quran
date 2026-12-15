@@ -5,7 +5,12 @@ import 'zikr.dart';
 /// A readable list of azkar: a bundled category (morning, sleep...) or a
 /// Hisn al-Muslim chapter (id `hisn_<n>`).
 class AzkarCategory extends Equatable {
-  const AzkarCategory({required this.id, required this.title, required this.items, this.source});
+  const AzkarCategory({
+    required this.id,
+    required this.title,
+    required this.items,
+    this.source,
+  });
 
   final String id;
   final String title;

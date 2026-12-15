@@ -17,8 +17,11 @@ class ZikrReaderPage extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Builder(
-            builder: (context) =>
-                Text(context.select((ZikrReaderCubit c) => c.state.category?.title ?? '')),
+            builder: (context) => Text(
+              context.select(
+                (ZikrReaderCubit c) => c.state.category?.title ?? '',
+              ),
+            ),
           ),
         ),
         body: const ZikrReaderSection(),

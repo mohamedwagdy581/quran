@@ -26,7 +26,9 @@ class ZikrReaderCubit extends Cubit<ZikrReaderState> {
         ),
       );
     } catch (e) {
-      emit(state.copyWith(status: LoadStatus.failure, error: AppError.message(e)));
+      emit(
+        state.copyWith(status: LoadStatus.failure, error: AppError.message(e)),
+      );
     }
   }
 
@@ -35,7 +37,9 @@ class ZikrReaderCubit extends Cubit<ZikrReaderState> {
     if (index < 0 || index >= state.total || state.left[index] == 0) return;
     final left = [...state.left]..[index] -= 1;
     final completesNow = left.every((n) => n == 0);
-    emit(state.copyWith(left: left, doneToday: state.doneToday || completesNow));
+    emit(
+      state.copyWith(left: left, doneToday: state.doneToday || completesNow),
+    );
     await _repo.saveProgress(categoryId, left);
     if (completesNow) await _repo.markDoneToday(categoryId);
   }

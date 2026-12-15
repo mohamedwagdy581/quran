@@ -19,7 +19,8 @@ class AsmaaAllahSection extends StatelessWidget {
         return ListView.separated(
           padding: const EdgeInsets.all(AppSpacing.lg),
           itemCount: rows + 1,
-          separatorBuilder: (_, i) => SizedBox(height: i == 0 ? AppSpacing.md : AppSpacing.sm + 2),
+          separatorBuilder: (_, i) =>
+              SizedBox(height: i == 0 ? AppSpacing.md : AppSpacing.sm + 2),
           itemBuilder: (context, i) {
             if (i == 0) {
               return Container(
@@ -28,7 +29,10 @@ class AsmaaAllahSection extends StatelessWidget {
                   color: scheme.surfaceContainerHighest,
                   borderRadius: AppRadius.card,
                 ),
-                child: Text(data.intro, style: const TextStyle(fontSize: 13, height: 1.9)),
+                child: Text(
+                  data.intro,
+                  style: const TextStyle(fontSize: 13, height: 1.9),
+                ),
               );
             }
             final first = (i - 1) * 2;

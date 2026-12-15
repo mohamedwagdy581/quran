@@ -18,10 +18,14 @@ class ContentRegion<T> extends StatelessWidget {
       builder: (context, state) {
         final data = state.data;
         return AppDataRegion(
-          loading: state.status == LoadStatus.loading || state.status == LoadStatus.initial,
+          loading:
+              state.status == LoadStatus.loading ||
+              state.status == LoadStatus.initial,
           error: state.error,
           onRetry: context.read<AzkarContentCubit<T>>().load,
-          child: data == null ? const SizedBox.shrink() : builder(context, data),
+          child: data == null
+              ? const SizedBox.shrink()
+              : builder(context, data),
         );
       },
     );

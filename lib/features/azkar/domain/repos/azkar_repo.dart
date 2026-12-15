@@ -5,7 +5,6 @@ import '../models/category_progress.dart';
 import '../models/mobashar.dart';
 import '../models/quran_dua.dart';
 import '../models/ruqyah.dart';
-import '../models/sadaka.dart';
 import '../models/zikr.dart';
 
 abstract class AzkarRepo {
@@ -21,7 +20,6 @@ abstract class AzkarRepo {
   Future<Ruqyah> getRuqyah();
   Future<AsmaaAllah> getAsmaaAllah();
   Future<List<Mobashar>> getMobasharon();
-  Future<Sadaka> getSadaka();
 
   /// Today's progress; a fresh one (all counts left) on a new day.
   CategoryProgress progressOf(AzkarCategory category);

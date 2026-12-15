@@ -12,7 +12,8 @@ class AsmaaAllahPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => AzkarContentCubit<AsmaaAllah>(AzkarDI.repo.getAsmaaAllah)..load(),
+      create: (_) =>
+          AzkarContentCubit<AsmaaAllah>(AzkarDI.repo.getAsmaaAllah)..load(),
       child: Scaffold(
         appBar: AppBar(title: const Text('أسماء الله الحسنى')),
         body: const AsmaaAllahSection(),

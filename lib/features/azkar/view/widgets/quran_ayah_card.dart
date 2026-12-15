@@ -6,7 +6,12 @@ import '../../domain/models/quran_dua.dart';
 
 /// Quran text (HafsSmart) with its "سورة X · آية n" reference.
 class QuranAyahCard extends StatelessWidget {
-  const QuranAyahCard({super.key, required this.dua, required this.textStyle, this.onShare});
+  const QuranAyahCard({
+    super.key,
+    required this.dua,
+    required this.textStyle,
+    this.onShare,
+  });
 
   final QuranDua dua;
   final TextStyle textStyle;

@@ -6,7 +6,6 @@ import '../../domain/models/category_progress.dart';
 import '../../domain/models/mobashar.dart';
 import '../../domain/models/quran_dua.dart';
 import '../../domain/models/ruqyah.dart';
-import '../../domain/models/sadaka.dart';
 import '../../domain/models/zikr.dart';
 import '../../domain/repos/azkar_repo.dart';
 import '../datasources/azkar_local_source.dart';
@@ -14,9 +13,12 @@ import '../datasources/azkar_local_source.dart';
 typedef _Json = Map<String, dynamic>;
 
 class AzkarRepoImpl implements AzkarRepo {
-  AzkarRepoImpl(this._storage, {AzkarLocalSource? source, DateTime Function()? now})
-    : _source = source ?? AzkarLocalSource(),
-      _now = now ?? DateTime.now;
+  AzkarRepoImpl(
+    this._storage, {
+    AzkarLocalSource? source,
+    DateTime Function()? now,
+  }) : _source = source ?? AzkarLocalSource(),
+       _now = now ?? DateTime.now;
 
   final PrefsStorage _storage;
   final AzkarLocalSource _source;
@@ -45,7 +47,10 @@ class AzkarRepoImpl implements AzkarRepo {
           title: c['title'] as String,
           items: [
             for (final z in (c['items'] as List<dynamic>).cast<_Json>())
-              Zikr(text: (z['text'] as String).trim(), count: z['count'] as int),
+              Zikr(
+                text: (z['text'] as String).trim(),
+                count: z['count'] as int,
+              ),
           ],
         ),
     ];
@@ -108,7 +113,8 @@ class AzkarRepoImpl implements AzkarRepo {
 
   @override
   Future<List<QuranDua>> getQuranDuas() async {
-    final list = await _source.load(AzkarLocalSource.quranDuas) as List<dynamic>;
+    final list =
+        await _source.load(AzkarLocalSource.quranDuas) as List<dynamic>;
     return [for (final m in list.cast<_Json>()) QuranDua.fromMap(m)];
   }
 
@@ -116,7 +122,10 @@ class AzkarRepoImpl implements AzkarRepo {
   Future<Ruqyah> getRuqyah() async {
     final m = await _source.load(AzkarLocalSource.ruqyah) as _Json;
     return Ruqyah(
-      quran: [for (final a in (m['quran'] as List<dynamic>).cast<_Json>()) QuranDua.fromMap(a)],
+      quran: [
+        for (final a in (m['quran'] as List<dynamic>).cast<_Json>())
+          QuranDua.fromMap(a),
+      ],
       chapters: await _hisnByIds(m['hisn_ids'] as List<dynamic>),
     );
   }
@@ -135,7 +144,8 @@ class AzkarRepoImpl implements AzkarRepo {
 
   @override
   Future<List<Mobashar>> getMobasharon() async {
-    final list = await _source.load(AzkarLocalSource.mobasharon) as List<dynamic>;
+    final list =
+        await _source.load(AzkarLocalSource.mobasharon) as List<dynamic>;
     return [
       for (final m in list.cast<_Json>())
         Mobashar(
@@ -146,12 +156,6 @@ class AzkarRepoImpl implements AzkarRepo {
           image: m['image'] as String,
         ),
     ];
-  }
-
-  @override
-  Future<Sadaka> getSadaka() async {
-    final m = await _source.load(AzkarLocalSource.sadaka) as _Json;
-    return Sadaka(verse: m['verse'] as String, names: (m['names'] as List<dynamic>).cast<String>());
   }
 
   /// Stored as `{date, left, done}`; anything from another day is ignored.
@@ -167,7 +171,10 @@ class AzkarRepoImpl implements AzkarRepo {
     final fresh = [for (final z in category.items) z.count];
     final saved = entry?['left'];
     final left = saved is List && saved.length == fresh.length
-        ? [for (var i = 0; i < fresh.length; i++) (saved[i] as num).toInt().clamp(0, fresh[i])]
+        ? [
+            for (var i = 0; i < fresh.length; i++)
+              (saved[i] as num).toInt().clamp(0, fresh[i]),
+          ]
         : fresh;
     return CategoryProgress(left: left, doneToday: entry?['done'] == true);
   }

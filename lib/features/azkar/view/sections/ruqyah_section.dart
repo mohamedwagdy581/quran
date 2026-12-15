@@ -20,7 +20,9 @@ class RuqyahSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fontSize = context.select((AppSettingsCubit c) => c.state.quranFontSize);
+    final fontSize = context.select(
+      (AppSettingsCubit c) => c.state.quranFontSize,
+    );
     final style = AzkarFonts.quran(fontSize);
     return ContentRegion<Ruqyah>(
       builder: (context, ruqyah) => ListView(

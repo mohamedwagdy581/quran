@@ -20,7 +20,10 @@ class MobasharonSection extends StatelessWidget {
         itemBuilder: (context, i) {
           final m = list[i];
           return NavRowCard(
-            leading: CircleAvatar(radius: 24, backgroundImage: AssetImage(m.image)),
+            leading: CircleAvatar(
+              radius: 24,
+              backgroundImage: AssetImage(m.image),
+            ),
             title: m.name,
             subtitle: m.life,
             onTap: () => context.push(AzkarPaths.mobashar(i)),

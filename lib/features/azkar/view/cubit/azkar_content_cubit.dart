@@ -4,10 +4,10 @@ import '../../../../core/utils/app_error.dart';
 import '../../../../core/utils/load_status.dart';
 import 'azkar_content_state.dart';
 
-/// Loads read-only content (names, mobasharon, sadaka, Quran duas, ruqyah).
+/// Loads read-only content (names, mobasharon, Quran duas, ruqyah).
 ///
 /// Each page provides it with its own type, e.g.
-/// `AzkarContentCubit<Sadaka>(repo.getSadaka)`.
+/// `AzkarContentCubit<Ruqyah>(repo.getRuqyah)`.
 class AzkarContentCubit<T> extends Cubit<AzkarContentState<T>> {
   AzkarContentCubit(this._loader) : super(AzkarContentState<T>());
 
@@ -18,7 +18,9 @@ class AzkarContentCubit<T> extends Cubit<AzkarContentState<T>> {
     try {
       emit(state.copyWith(status: LoadStatus.success, data: await _loader()));
     } catch (e) {
-      emit(state.copyWith(status: LoadStatus.failure, error: AppError.message(e)));
+      emit(
+        state.copyWith(status: LoadStatus.failure, error: AppError.message(e)),
+      );
     }
   }
 }

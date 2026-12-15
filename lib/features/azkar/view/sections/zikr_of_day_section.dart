@@ -15,7 +15,9 @@ class ZikrOfDaySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final zikr = context.select((AzkarHomeCubit c) => c.state.zikrOfDay);
-    final fontSize = context.select((AppSettingsCubit c) => c.state.quranFontSize);
+    final fontSize = context.select(
+      (AppSettingsCubit c) => c.state.quranFontSize,
+    );
     if (zikr == null) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
     return Container(
@@ -37,7 +39,8 @@ class ZikrOfDaySection extends StatelessWidget {
                 ),
               ),
               OutlinedButton.icon(
-                onPressed: () => AppLinks.shareText('${zikr.text}\n\n— ذكر اليوم'),
+                onPressed: () =>
+                    AppLinks.shareText('${zikr.text}\n\n— ذكر اليوم'),
                 icon: const Icon(Icons.share_outlined, size: 18),
                 label: const Text('مشاركة'),
               ),
@@ -45,7 +48,9 @@ class ZikrOfDaySection extends StatelessWidget {
           ),
           Text(zikr.text, style: AzkarFonts.zikr(fontSize)),
           Text(
-            zikr.count == 1 ? 'يُقال مرة واحدة' : 'يُقال ${ArabicText.digits(zikr.count)} مرات',
+            zikr.count == 1
+                ? 'يُقال مرة واحدة'
+                : 'يُقال ${ArabicText.digits(zikr.count)} مرات',
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
           ),
         ],

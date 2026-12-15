@@ -12,7 +12,8 @@ class MobasharonPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => AzkarContentCubit<List<Mobashar>>(AzkarDI.repo.getMobasharon)..load(),
+      create: (_) =>
+          AzkarContentCubit<List<Mobashar>>(AzkarDI.repo.getMobasharon)..load(),
       child: Scaffold(
         appBar: AppBar(title: const Text('العشرة المبشرون بالجنة')),
         body: const MobasharonSection(),

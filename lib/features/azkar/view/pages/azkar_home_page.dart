@@ -20,13 +20,17 @@ class AzkarHomePage extends StatelessWidget {
     return BlocProvider(
       create: (_) => AzkarHomeCubit(AzkarDI.repo)..load(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('الأذكار'), actions: const [SettingsAction()]),
+        appBar: AppBar(
+          title: const Text('الأذكار'),
+          actions: const [SettingsAction()],
+        ),
         body: Builder(
           builder: (context) {
             final status = context.select((AzkarHomeCubit c) => c.state.status);
             final error = context.select((AzkarHomeCubit c) => c.state.error);
             return AppDataRegion(
-              loading: status == LoadStatus.loading || status == LoadStatus.initial,
+              loading:
+                  status == LoadStatus.loading || status == LoadStatus.initial,
               error: error,
               onRetry: context.read<AzkarHomeCubit>().load,
               child: ListView(

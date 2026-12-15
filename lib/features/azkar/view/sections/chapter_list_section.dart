@@ -27,7 +27,12 @@ class ChapterListSection extends StatelessWidget {
           children: [
             if (searchable)
               Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.md,
+                  AppSpacing.lg,
+                  0,
+                ),
                 child: SearchBar(
                   hintText: 'ابحث في ${cubit.collection.title}',
                   leading: const Icon(Icons.search),
@@ -37,15 +42,20 @@ class ChapterListSection extends StatelessWidget {
               ),
             Expanded(
               child: AppDataRegion(
-                loading: state.status == LoadStatus.loading || state.status == LoadStatus.initial,
+                loading:
+                    state.status == LoadStatus.loading ||
+                    state.status == LoadStatus.initial,
                 error: state.error,
                 onRetry: cubit.load,
                 empty: list.isEmpty,
-                emptyMessage: state.query.isEmpty ? 'لا توجد بيانات' : 'لا توجد نتائج',
+                emptyMessage: state.query.isEmpty
+                    ? 'لا توجد بيانات'
+                    : 'لا توجد نتائج',
                 child: ListView.separated(
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: list.length + (searchable ? 1 : 0),
-                  separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm + 2),
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(height: AppSpacing.sm + 2),
                   itemBuilder: (context, i) {
                     if (i == list.length) return const SourceNote('حصن المسلم');
                     final c = list[i];

@@ -52,7 +52,10 @@ class ZikrCard extends StatelessWidget {
                     if (!_done)
                       Text(
                         'اضغط على الذكر للعد',
-                        style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: scheme.onSurfaceVariant,
+                        ),
                       ),
                   ],
                 ),

@@ -6,10 +6,16 @@ import '../../../../core/ui/app_text.dart';
 abstract final class AzkarFonts {
   static const _zikrScale = 0.72;
 
-  static TextStyle zikr(double quranFontSize) =>
-      TextStyle(fontFamily: AppText.uthmaniFont, fontSize: quranFontSize * _zikrScale, height: 1.9);
+  static TextStyle zikr(double quranFontSize) => TextStyle(
+    fontFamily: AppText.uthmaniFont,
+    fontSize: quranFontSize * _zikrScale,
+    height: 1.9,
+  );
 
   /// For `aya_text` of quran_hafs.json, which renders only with HafsSmart.
-  static TextStyle quran(double quranFontSize) =>
-      TextStyle(fontFamily: AppText.quranFont, fontSize: quranFontSize * 0.85, height: 2);
+  static TextStyle quran(double quranFontSize) => TextStyle(
+    fontFamily: AppText.quranFont,
+    fontSize: quranFontSize * 0.85,
+    height: 2,
+  );
 }

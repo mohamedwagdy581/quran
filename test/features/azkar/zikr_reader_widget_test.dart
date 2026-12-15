@@ -8,9 +8,14 @@ import 'package:quran/features/azkar/view/sections/zikr_reader_section.dart';
 import 'azkar_test_utils.dart';
 
 void main() {
-  testWidgets('tapping a zikr counts down, finishes and shows the snackbar', (tester) async {
+  testWidgets('tapping a zikr counts down, finishes and shows the snackbar', (
+    tester,
+  ) async {
     final storage = await mockStorage();
-    final repo = await fakeRepo(TestClock(DateTime(2026, 12, 14)), storage: storage);
+    final repo = await fakeRepo(
+      TestClock(DateTime(2026, 12, 14)),
+      storage: storage,
+    );
     final cubit = ZikrReaderCubit(repo, 'evening');
     await tester.runAsync(cubit.load);
 

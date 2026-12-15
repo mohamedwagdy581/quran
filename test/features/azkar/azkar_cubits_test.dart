@@ -47,29 +47,44 @@ void main() {
       expect(cubit.state.doneToday, isTrue);
     });
 
-    test('progress survives a reload the same day and resets the next day', () async {
-      final clock = TestClock(DateTime(2026, 12, 14, 7));
-      final storage = await mockStorage();
-      final first = ZikrReaderCubit(await fakeRepo(clock, storage: storage), 'morning');
-      await first.load();
-      await first.tap(0);
-      await first.tap(0);
-      await first.tap(1);
+    test(
+      'progress survives a reload the same day and resets the next day',
+      () async {
+        final clock = TestClock(DateTime(2026, 12, 14, 7));
+        final storage = await mockStorage();
+        final first = ZikrReaderCubit(
+          await fakeRepo(clock, storage: storage),
+          'morning',
+        );
+        await first.load();
+        await first.tap(0);
+        await first.tap(0);
+        await first.tap(1);
 
-      final sameDay = ZikrReaderCubit(await fakeRepo(clock, storage: storage), 'morning');
-      await sameDay.load();
-      expect(sameDay.state.left, [0, 0]);
-      expect(sameDay.state.doneToday, isTrue);
+        final sameDay = ZikrReaderCubit(
+          await fakeRepo(clock, storage: storage),
+          'morning',
+        );
+        await sameDay.load();
+        expect(sameDay.state.left, [0, 0]);
+        expect(sameDay.state.doneToday, isTrue);
 
-      clock.value = DateTime(2026, 12, 15, 7);
-      final nextDay = ZikrReaderCubit(await fakeRepo(clock, storage: storage), 'morning');
-      await nextDay.load();
-      expect(nextDay.state.left, [2, 1]);
-      expect(nextDay.state.doneToday, isFalse);
-    });
+        clock.value = DateTime(2026, 12, 15, 7);
+        final nextDay = ZikrReaderCubit(
+          await fakeRepo(clock, storage: storage),
+          'morning',
+        );
+        await nextDay.load();
+        expect(nextDay.state.left, [2, 1]);
+        expect(nextDay.state.doneToday, isFalse);
+      },
+    );
 
     test('unknown category fails', () async {
-      final cubit = ZikrReaderCubit(await fakeRepo(TestClock(DateTime(2026))), 'x');
+      final cubit = ZikrReaderCubit(
+        await fakeRepo(TestClock(DateTime(2026))),
+        'x',
+      );
       await cubit.load();
       expect(cubit.state.status, LoadStatus.failure);
       expect(cubit.state.error, isNotNull);
@@ -77,29 +92,35 @@ void main() {
   });
 
   group('AzkarHomeCubit', () {
-    test('summarises morning/evening progress and picks a zikr of the day', () async {
-      final clock = TestClock(DateTime(2026, 12, 14));
-      final repo = await fakeRepo(clock);
-      await repo.saveProgress('morning', [0, 1]);
-      await repo.saveProgress('evening', [0]);
-      await repo.markDoneToday('evening');
+    test(
+      'summarises morning/evening progress and picks a zikr of the day',
+      () async {
+        final clock = TestClock(DateTime(2026, 12, 14));
+        final repo = await fakeRepo(clock);
+        await repo.saveProgress('morning', [0, 1]);
+        await repo.saveProgress('evening', [0]);
+        await repo.markDoneToday('evening');
 
-      final cubit = AzkarHomeCubit(repo);
-      await cubit.load();
-      final s = cubit.state;
-      expect(s.status, LoadStatus.success);
-      expect(s.categoriesCount, 2);
-      expect(s.today.map((t) => t.id), ['morning', 'evening']);
-      expect(s.today[0].done, 1);
-      expect(s.today[0].total, 2);
-      expect(s.today[0].doneToday, isFalse);
-      expect(s.today[1].doneToday, isTrue);
-      expect(s.zikrOfDay, isNotNull);
+        final cubit = AzkarHomeCubit(repo);
+        await cubit.load();
+        final s = cubit.state;
+        expect(s.status, LoadStatus.success);
+        expect(s.categoriesCount, 2);
+        expect(s.today.map((t) => t.id), ['morning', 'evening']);
+        expect(s.today[0].done, 1);
+        expect(s.today[0].total, 2);
+        expect(s.today[0].doneToday, isFalse);
+        expect(s.today[1].doneToday, isTrue);
+        expect(s.zikrOfDay, isNotNull);
 
-      clock.value = DateTime(2026, 12, 15);
-      await cubit.load();
-      expect(cubit.state.today.every((t) => !t.doneToday && t.done == 0), isTrue);
-    });
+        clock.value = DateTime(2026, 12, 15);
+        await cubit.load();
+        expect(
+          cubit.state.today.every((t) => !t.doneToday && t.done == 0),
+          isTrue,
+        );
+      },
+    );
   });
 
   group('ChapterListCubit', () {

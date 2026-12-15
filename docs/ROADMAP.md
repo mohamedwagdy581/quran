@@ -102,7 +102,15 @@ Notes:
 | 9.3 | Widget + integration tests on the main flows, performance pass | ✅ `integration_test/main_flows_test.dart` passes on the iOS simulator; release cold start 0.45 s on Samsung S25 Ultra |
 | 9.4 | Signed AAB, store listing (screenshots from the prototype screens), internal testing track | 🟡 release AAB builds (debug-signed until `key.properties` exists); listing text in `docs/RELEASE.md`; upload key, screenshots and Play upload are with the owner |
 
+## Plan 10 — Closed-testing update 1.0.2+3 (around 2026-12-22, day 7)
+- [ ] Search results: each ayah row in its own card/container so rows read as separate tap targets.
+- [ ] Surah repeat: loop the current surah; optional user-chosen repeat count (e.g. 2×).
+- [ ] Morning azkar: add «اللهم صلِّ على سيدنا محمد» ×10.
+- [ ] Auto-next: after the surah (and its repeats) finishes, continue to the next surah.
+- Must-haves: repeat-same-surah and auto-next. Custom count is nice-to-have.
+
 ## Decisions
+- Removed the «صدقة جارية» tile, page and data (it listed personal names); ships in 1.0.1+2, replaced by an «أذكار الصلاة» tile (Hisn chapters 16–24, 26, 32, 33).
 - App name **وارف (Warif)** and logo "shady tree over an open mushaf" (decided 2026-12-15).
   "القرآن الكريم" is used by dozens of store apps and the old book icon looked like a stock icon.
   Icon sources: `assets/icon/warif_icon.svg` (square, for launchers) and `assets/icon/warif_tile.svg` (rounded tile).
@@ -123,6 +131,9 @@ Notes:
 - Location permission is coarse (city level) — enough for prayer times and qibla.
 
 ## Open questions
+- Closed testing plan (12+ testers, 14 days): collect real feedback from testers in week 1, ship one
+  update (versionCode 2+) that acts on it around day 7, and keep notes of what was asked and changed.
+  Play's production-access form asks how testers were engaged and what feedback changed the app.
 - Play: is an older app already published under `com.mohamedwagdy4153.quran`? If yes, reuse its upload key and start above its versionCode.
 - The privacy-policy link points at `docs/PRIVACY.md` on GitHub `main`: it works once this branch is merged and pushed.
 - Audio: v1 streams/downloads per-ayah MP3s from everyayah.com (8 reciters). The site publishes no licence page;
