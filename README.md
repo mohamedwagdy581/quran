@@ -1,47 +1,102 @@
 <div align="center">
 
-# 📖 Quran & Azkar
+<img src="docs/screenshots/icon.png" width="96" alt="Warif app icon">
 
-**An Arabic-first Islamic companion app: the full Holy Quran, daily Azkar and a Tasbeeh counter in one clean experience.**
+# وارِف · Warif
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
-![BLoC](https://img.shields.io/badge/State-Cubit-8A2BE2?style=flat-square)
-![Platforms](https://img.shields.io/badge/Platforms-Android%20%7C%20iOS-success?style=flat-square)
+**Quran, Azkar & Adhan: an Arabic-first Islamic companion app with no ads and no sign-up.**
+
+The full Hafs Mushaf works offline. Around it: recitations from 8 reciters, the Al-Mukhtasar tafsir, a khatma planner, Hisn al-Muslim azkar, a tasbeeh counter, prayer times with adhan alerts, qibla and home-screen widgets.
+
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3-0175C2?style=flat-square&logo=dart&logoColor=white)
+![Architecture](https://img.shields.io/badge/Clean_Architecture-Cubit-8A2BE2?style=flat-square)
+![Platforms](https://img.shields.io/badge/Android%20%7C%20iOS-success?style=flat-square)
+![Google Play](https://img.shields.io/badge/Google_Play-closed_testing-414141?style=flat-square&logo=googleplay&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+
+<img src="docs/screenshots/home.jpg" width="15%" alt="Quran home"> <img src="docs/screenshots/reader.jpg" width="15%" alt="Mushaf page"> <img src="docs/screenshots/tafsir.jpg" width="15%" alt="Tafsir"> <img src="docs/screenshots/azkar.jpg" width="15%" alt="Azkar"> <img src="docs/screenshots/prayer.jpg" width="15%" alt="Prayer times"> <img src="docs/screenshots/sebha.jpg" width="15%" alt="Tasbeeh">
 
 </div>
 
-<!-- SCREENSHOTS: add 3-4 images in /screenshots and paste the gallery here -->
-
 ## ✨ Features
 
-- **Full Quran reader** using the Hafs script, with Arabic verse numbering and smooth jump-to-surah navigation
-- **Daily Azkar**: morning & evening remembrances with detail screens
-- **Tasbeeh (Sebha)**: a digital counter that saves your progress
-- **99 Names of Allah**, the **Ten Promised Paradise** and **Sadaqah** sections
-- **Custom curved bottom navigation** drawn with `CustomPainter`
-- Settings, share the app, and **contact via WhatsApp**
-- Native splash screen and fully **RTL** Arabic UI
+### 📖 Quran
+- The full Mushaf in the Hafs script. Read it **verse by verse** or **page by page** (604 pages), with a juz and page footer.
+- Index by surah and juz, plus a "continue where you stopped" card.
+- **Search** across all 6,236 ayahs and the surah names, with normalized Arabic.
+- Many bookmarks, and the last-read position saved automatically.
+- Share an ayah as an image, with several backgrounds.
+- **Tafsir** under every ayah, from Al-Mukhtasar (QuranEnc). Each surah is cached after its first open.
+- A **khatma planner** (15, 30, 60 or 90 days) with a daily wird, a progress grid, a streak and a reminder.
+
+### 🎧 Recitation
+- **8 reciters** with per-ayah audio. The playing ayah is highlighted and scrolled into view.
+- Play a surah, a single ayah or from any ayah, and repeat an ayah.
+- **Background playback** with lock-screen and notification controls.
+- Download surahs per reciter for offline listening, with a storage screen.
+
+### 🤲 Azkar
+- Morning, evening and sleep azkar, prayer azkar and situational azkar from **Hisn al-Muslim**, plus Quranic and prophetic duas and ruqyah.
+- A counter on every zikr, today's progress and a zikr of the day.
+- Morning and evening reminders.
+- The **99 Names of Allah** and the **Ten Promised Paradise**.
+
+### 📿 Tasbeeh
+- 8 phrases plus your own, with targets of 33, 100, 1000 or unlimited.
+- A progress ring and haptics.
+- Saved stats: today, rounds, all-time and per phrase.
+
+### 🕌 Prayer
+- Prayer times computed **offline** from GPS or a chosen city, with a next-prayer countdown.
+- **Adhan alerts** per prayer, a choice of muezzin and a pre-alert.
+- A **qibla compass** with the distance to Makkah.
+- A Hijri calendar with occasions, white days and a Monday/Thursday fasting reminder.
+- Ramadan mode (imsakiya, Ramadan khatma and duas), a zakat calculator and a nearest-mosque link.
+
+### 📱 Home-screen widgets
+Next prayer, today's wird and the ayah of the day, on **Android and iOS**.
+
+### 🔒 Privacy
+No ads, no accounts and no analytics. **No data leaves the device**: settings, bookmarks and progress live only on the phone. See the [privacy policy](docs/PRIVACY.md).
 
 ## 🧱 Tech stack
 
-| Layer | Tools |
+| Area | Tools |
 |---|---|
-| State management | `flutter_bloc` (Cubit) |
-| Local storage | `shared_preferences` |
-| Networking | `dio` |
-| UI | `scrollable_positioned_list`, custom painters, custom Arabic fonts |
-| Integrations | `share_plus`, `url_launcher`, `whatsapp_unilink`, `flutter_native_splash` |
+| Architecture | Clean Architecture per feature (`data` · `domain` · `view`), static DI |
+| State | `flutter_bloc` (Cubit) + `equatable` |
+| Navigation | `go_router` with a `StatefulShellRoute` (4 tabs) and deep links from widgets |
+| Audio | `just_audio` + `just_audio_background` |
+| Prayer & time | `adhan_dart`, `geolocator`, `flutter_compass`, `hijri`, `timezone` |
+| Notifications | `flutter_local_notifications` (exact alarms on Android) |
+| Widgets | `home_widget`, native Java (Android) and SwiftUI WidgetKit (iOS) |
+| Storage | `shared_preferences`, `path_provider` |
+| UI | Material 3, light and dark themes, full RTL, a dedicated Mushaf font |
 
 ## 📂 Project structure
 
 ```
 lib/
-├── layout/        # Home layout & navigation
-├── modules/       # quran · azkar · sebha · settings · contact_us
-├── models/        # Azkar, Names of Allah, ...
-├── shared/        # components, constants, network (cubit, local, remote)
-└── style/         # colors, icons, theme
+├── app/          # App widget, router, DI wiring
+├── core/         # config, di, notifications, routing, settings, storage, ui, utils, widgets
+└── features/
+    ├── quran/        ├── recitation/   ├── tafsir/      ├── khatma/
+    ├── azkar/        ├── sebha/        ├── prayer/      ├── qibla/
+    ├── hijri/        ├── ramadan/      ├── zakat/       ├── reminders/
+    ├── share_image/  ├── home_widgets/ └── settings/
+```
+
+Each feature follows `data/ (datasources, repos)` → `domain/ (models, repos)` → `view/ (cubit, pages, sections, widgets)`.
+
+## ✅ Quality
+
+- `flutter analyze` runs clean.
+- **159 unit and widget tests**, plus an integration test of the main flows.
+
+```bash
+flutter test
+flutter test integration_test   # on a device or simulator
 ```
 
 ## 🚀 Getting started
@@ -53,6 +108,17 @@ flutter pub get
 flutter run
 ```
 
+Release builds on Android need `android/key.properties`, which points to your own upload keystore. The file is git-ignored.
+
+## 🙏 Content sources
+
+- Quran text: the Hafs script, bundled with the app.
+- Tafsir: **Al-Mukhtasar fi Tafsir al-Quran** from [QuranEnc.com](https://quranenc.com). The text is shown unchanged.
+- Recitations: [EveryAyah.com](https://everyayah.com).
+- Azkar: *Hisn al-Muslim*.
+
 ## 👤 Author
 
-**Mohamed Wagdy**, Flutter & iOS Developer · [GitHub](https://github.com/mohamedwagdy581) · [Email](mailto:mohamedwagdy2030@outlook.com)
+**Mohamed Wagdy**, Flutter & iOS Developer · [Portfolio](https://mohamedwagdy581.github.io) · [GitHub](https://github.com/mohamedwagdy581) · [Email](mailto:mohamedwagdy2030@outlook.com)
+
+Released under the [MIT License](LICENSE).
