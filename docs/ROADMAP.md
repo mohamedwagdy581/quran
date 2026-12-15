@@ -59,30 +59,54 @@ Status: ✅ done · 🟡 written, not yet built · ⬜ not started
 | 6.2 | Persisted stats: today, rounds, all-time, per phrase | ✅ |
 
 ## Plan 7 — Prayer
-| Phase | Scope |
-|---|---|
-| 7.1 | Location (GPS + manual city fallback), prayer times by calculation method, next-prayer countdown |
-| 7.2 | Adhan notifications: full adhan / takbir / notification / silent, muezzin choice, pre-alert, per-prayer toggle (Android exact alarms) |
-| 7.3 | Qibla compass with calibration hint and distance to Makkah |
-| 7.4 | Hijri calendar: occasions, white days, Mon/Thu fasting reminder, ±1 day offset |
-| 7.5 | Nearest mosque: opens Google Maps (no API key, no cost) |
-| 7.6 | Ramadan mode (imsakiya, Ramadan khatma, duas) + zakat calculator |
+| Phase | Scope | Status |
+|---|---|---|
+| 7.1 | Location (GPS + manual city fallback), prayer times by calculation method, next-prayer countdown | ✅ |
+| 7.2 | Adhan notifications: full adhan / takbir / notification / silent, muezzin choice, pre-alert, per-prayer toggle (Android exact alarms) | ✅ plumbing — full/takbir wait for licensed audio |
+| 7.3 | Qibla compass with calibration hint and distance to Makkah | ✅ |
+| 7.4 | Hijri calendar: occasions, white days, Mon/Thu fasting reminder, ±1 day offset | ✅ |
+| 7.5 | Nearest mosque: opens Google Maps (no API key, no cost) | ✅ |
+| 7.6 | Ramadan mode (imsakiya, Ramadan khatma, duas) + zakat calculator | ✅ |
+
+Notes:
+- Times: `adhan_dart` (offline). Default method from the device time zone; picking a city sets that country's method.
+- Alerts are planned 10 days ahead (≤56 pending, iOS keeps 64) and topped up on every launch and settings change.
+  If the app isn't opened for 10+ days the alerts stop — acceptable for v1; a background refresh can come later.
+- Android asks for `SCHEDULE_EXACT_ALARM` only from the adhan settings; without it alerts are inexact.
+- Full adhan / takbir: add files to `Muezzin.all` (Android `res/raw/*.mp3`, iOS `Runner/*.caf` ≤30 s). Until then those choices are disabled.
+- Imsak = fajr − 10 min (common practice, labelled as precaution).
 
 ## Plan 8 — Settings & home widgets
-| Phase | Scope |
-|---|---|
-| 8.1 | Settings screen complete (theme, font, reading mode, adhan, downloads, about/contact/privacy) |
-| 8.2 | Home screen widgets: next prayer, daily wird, ayah of the day (Android first, then iOS) |
+| Phase | Scope | Status |
+|---|---|---|
+| 8.1 | Settings screen complete (theme, font, reading mode, adhan, downloads, about/contact/privacy) | ✅ privacy link points to `AppConfig.privacyPolicyUrl`; the policy text itself is 9.2 |
+| 8.2 | Home screen widgets: next prayer, daily wird, ayah of the day (Android first, then iOS) | ✅ Android verified on device; iOS verified in the simulator gallery + deep link |
+
+Notes:
+- Package `home_widget`. Flutter writes the data (`HomeWidgetSync`) on launch, when the app goes to background and on resume.
+- Prayer widget gets 7 days of times so it stays right without opening the app; Android also schedules
+  a widget refresh just after each prayer, iOS builds a timeline entry for each one.
+- Ayah of the day is rendered in Flutter as a PNG (only Flutter has the Mushaf font), 3 days ahead, from a fixed list of short ayahs.
+- Tapping a widget opens `quranapp://open?to=<route>` → the go_router `redirect` sends it to the route.
+- Android widgets are Java (`android/app/src/main/java/.../widgets/`) because the app module has no Kotlin plugin.
+- iOS: `QuranWidgets` extension (SwiftUI, iOS 17), App Group `group.com.mohamedwagdy4153.quran`.
+  **Before a real-device / TestFlight build, register the App Group in the Apple developer account
+  for both bundle ids (app + `.QuranWidgets`).**
+- The iOS simulator's SpringBoard sometimes crashes when adding any widget (`SBHRippleSimulation`, Apple bug) — test on a device.
 
 ## Plan 9 — Release
-| Phase | Scope |
-|---|---|
-| 9.1 | Splash, launcher icons, app name, version |
-| 9.2 | Privacy policy (location + notifications), Play Data safety form |
-| 9.3 | Widget + integration tests on the main flows, performance pass |
-| 9.4 | Signed AAB, store listing (screenshots from the prototype screens), internal testing track |
+| Phase | Scope | Status |
+|---|---|---|
+| 9.1 | Splash, launcher icons, app name, version | ✅ `flutter_launcher_icons` (adaptive icon, green background) + `flutter_native_splash`; sources in `assets/icon/`; version 1.0.0+1 |
+| 9.2 | Privacy policy (location + notifications), Play Data safety form | ✅ `docs/PRIVACY.md` (AR + EN), Data safety answers in `docs/RELEASE.md`, iOS `PrivacyInfo.xcprivacy` for app + widget |
+| 9.3 | Widget + integration tests on the main flows, performance pass | ✅ `integration_test/main_flows_test.dart` passes on the iOS simulator; release cold start 0.45 s on Samsung S25 Ultra |
+| 9.4 | Signed AAB, store listing (screenshots from the prototype screens), internal testing track | 🟡 release AAB builds (debug-signed until `key.properties` exists); listing text in `docs/RELEASE.md`; upload key, screenshots and Play upload are with the owner |
 
 ## Decisions
+- App name **وارف (Warif)** and logo "shady tree over an open mushaf" (decided 2026-12-15).
+  "القرآن الكريم" is used by dozens of store apps and the old book icon looked like a stock icon.
+  Icon sources: `assets/icon/warif_icon.svg` (square, for launchers) and `assets/icon/warif_tile.svg` (rounded tile).
+  The Quran tab keeps the title "القرآن الكريم"; only the app name changed.
 - Names of Allah: fixed to 99 (Tirmidhi list): #29 was a duplicate "الحكيم" → "الحكم"; added "المحصي" and "المقدّم".
 - WhatsApp contact: `966546969881` (in `AppConfig.whatsappNumber`).
 - Tafsir (Plan 4.4):
@@ -95,8 +119,12 @@ Status: ✅ done · 🟡 written, not yet built · ⬜ not started
   - Show the source name and version under every tafsir; never edit the text.
 
 - Android `compileSdk` is 37 (flutter_local_notifications 23 / androidx.core 1.19 need it); targetSdk stays Flutter's default.
-- Reminders use inexact daily alarms, so no exact-alarm permission is requested.
+- Reminders use inexact daily alarms; only the adhan asks for exact alarms (Android).
+- Location permission is coarse (city level) — enough for prayer times and qibla.
 
 ## Open questions
+- Play: is an older app already published under `com.mohamedwagdy4153.quran`? If yes, reuse its upload key and start above its versionCode.
+- The privacy-policy link points at `docs/PRIVACY.md` on GitHub `main`: it works once this branch is merged and pushed.
 - Audio: v1 streams/downloads per-ayah MP3s from everyayah.com (8 reciters). The site publishes no licence page;
   before release, confirm with the site (or switch to a source with written terms).
+- Adhan audio: need recordings we may redistribute (muezzin name + licence) for full adhan and takbir.

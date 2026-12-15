@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:layoutDirection="rtl">
+
+    <ImageView android:id="@+id/image" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitCenter" android:contentDescription="@string/widget_ayah_label" />
+    <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:padding="14dp" android:text="آية اليوم\nآية جديدة من القرآن كل يوم"
+        android:textColor="@color/widget_text" android:textSize="14sp" />
+</FrameLayout>

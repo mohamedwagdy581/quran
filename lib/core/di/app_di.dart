@@ -1,6 +1,13 @@
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../features/home_widgets/data/home_widget_sync.dart';
 import '../../features/khatma/data/khatma_repo.dart';
+import '../../features/prayer/data/repos/prayer_repo_impl.dart';
+import '../../features/prayer/data/services/adhan_notification_scheduler.dart';
+import '../../features/prayer/domain/prayer_alerts.dart';
+import '../../features/prayer/data/services/gps_location_service.dart';
+import '../../features/prayer/domain/repos/prayer_repo.dart';
 import '../../features/quran/data/datasources/quran_local_source.dart';
 import '../../features/quran/data/repos/quran_repo_impl.dart';
 import '../../features/quran/data/repos/reading_progress_repo_impl.dart';
@@ -15,6 +22,7 @@ import '../../features/reminders/data/reminders_repo.dart';
 import '../../features/reminders/domain/reminder.dart';
 import '../../features/tafsir/data/tafsir_repo_impl.dart';
 import '../../features/tafsir/domain/tafsir_repo.dart';
+import '../notifications/local_notifications.dart';
 import '../routing/app_router.dart';
 import '../settings/app_settings_cubit.dart';
 import '../storage/prefs_storage.dart';
@@ -36,9 +44,23 @@ abstract final class AppDI {
   static late final KhatmaRepo khatmaRepo;
   static late final RemindersRepo remindersRepo;
   static late final ReminderScheduler reminderScheduler;
+  static late final PrayerRepo prayerRepo;
+  static late final LocationService locationService;
+  static late final LocalNotifications notifications;
+  static late final AdhanNotificationScheduler adhanScheduler;
+
+  /// Reschedules adhan alerts; call after prayer settings change.
+  static late final PrayerAlerts prayerAlerts;
+
+  /// Home-screen widgets (next prayer, wird, ayah of the day).
+  static late final HomeWidgetSync homeWidgets;
+
+  /// Device IANA time zone, e.g. `Africa/Cairo` ('UTC' if unknown).
+  static late final String timeZone;
 
   static Future<void> init() async {
     storage = await PrefsStorage.create();
+    timeZone = await _deviceTimeZone();
     settingsCubit = AppSettingsCubit(storage);
     quranRepo = QuranRepoImpl(QuranLocalSource());
     readingRepo = ReadingProgressRepoImpl(storage);
@@ -47,9 +69,23 @@ abstract final class AppDI {
     tafsirRepo = TafsirRepoImpl(rootDir: getApplicationSupportDirectory);
     khatmaRepo = KhatmaRepo(storage);
     remindersRepo = RemindersRepo(storage);
-    // Tapping a reminder opens its screen (khatma, morning/evening azkar).
-    reminderScheduler = LocalReminderScheduler(onOpen: appRouter.push);
+    // Tapping a notification opens its screen (khatma, azkar, prayer).
+    notifications = LocalNotifications(onOpen: appRouter.go);
+    reminderScheduler = LocalReminderScheduler(notifications);
+    prayerRepo = PrayerRepoImpl(storage, timeZone: () => timeZone);
+    locationService = GpsLocationService();
+    adhanScheduler = AdhanNotificationScheduler(notifications);
+    prayerAlerts = PrayerAlerts(prayerRepo, adhanScheduler);
+    homeWidgets = HomeWidgetSync(prayerRepo, khatmaRepo, quranRepo);
     // Start parsing the Mushaf now so the first screen finds it ready.
     quranRepo.getSurahs().ignore();
+  }
+
+  static Future<String> _deviceTimeZone() async {
+    try {
+      return (await FlutterTimezone.getLocalTimezone()).identifier;
+    } catch (_) {
+      return 'UTC';
+    }
   }
 }

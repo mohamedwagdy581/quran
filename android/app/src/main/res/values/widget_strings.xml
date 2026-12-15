@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_prayer_label">الصلاة الجاية</string>
+    <string name="widget_prayer_desc">الصلاة الجاية ومواقيت النهارده</string>
+    <string name="widget_wird_label">ورد اليوم</string>
+    <string name="widget_wird_desc">ورد الختمة بتاع النهارده</string>
+    <string name="widget_ayah_label">آية اليوم</string>
+    <string name="widget_ayah_desc">آية جديدة كل يوم</string>
+</resources>

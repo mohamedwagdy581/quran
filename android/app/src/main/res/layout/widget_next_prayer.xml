@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:layoutDirection="rtl"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="الصلاة الجاية" android:textColor="@color/widget_muted" android:textSize="12sp" />
+        <TextView android:id="@+id/city" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="القاهرة" android:textColor="@color/widget_cream" android:textSize="12sp" android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/next_name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="الظهر" android:textColor="@color/widget_text" android:textSize="28sp" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:id="@+id/next_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="١٢:٠٥ م" android:textColor="@color/widget_text" android:textSize="24sp" android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/row" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/widget_chip_bg" android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/col0"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/name0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="الفجر" android:textColor="@color/widget_muted" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/time0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="٥:٠٢ ص" android:textColor="@color/widget_text" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/col1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/name1" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="الشروق" android:textColor="@color/widget_muted" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/time1" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="٦:٢٧ ص" android:textColor="@color/widget_text" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/col2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/name2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="الظهر" android:textColor="@color/widget_muted" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/time2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="١٢:٠٥ م" android:textColor="@color/widget_text" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/col3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/name3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="العصر" android:textColor="@color/widget_muted" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/time3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="٣:٠٨ م" android:textColor="@color/widget_text" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/col4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/name4" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="المغرب" android:textColor="@color/widget_muted" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/time4" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="٥:٤٤ م" android:textColor="@color/widget_text" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/col5"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/name5" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="العشاء" android:textColor="@color/widget_muted" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/time5" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="٧:٠٢ م" android:textColor="@color/widget_text" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:visibility="gone" android:text="حدد مكانك من التطبيق عشان نعرض المواقيت"
+        android:textColor="@color/widget_text" android:textSize="14sp" />
+</LinearLayout>

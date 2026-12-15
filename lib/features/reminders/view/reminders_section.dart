@@ -44,7 +44,7 @@ class RemindersSection extends StatelessWidget {
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 4),
-                        child: Text('كل يوم الساعة ${time(r.hour, r.minute)} · غيّر',
+                        child: Text('${r.kind.weekdays.isEmpty ? 'كل يوم' : 'ليلة الاتنين والخميس'} الساعة ${time(r.hour, r.minute)} · غيّر',
                             style: TextStyle(color: Theme.of(context).colorScheme.primary)),
                       ),
                     ),

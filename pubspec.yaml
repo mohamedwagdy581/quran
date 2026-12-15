@@ -1,5 +1,5 @@
 name: quran
-description: "القرآن الكريم — Quran reader, Azkar and Tasbeeh. Arabic-first, fully offline."
+description: "وارف — Quran reader, azkar, tasbeeh and prayer times. Arabic-first, offline."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -31,21 +31,39 @@ dependencies:
   flutter_local_notifications: ^23.1.0
   timezone: ^0.11.2
   flutter_timezone: ^5.1.1
+  adhan_dart: ^2.0.2
+  geolocator: ^14.0.1
+  flutter_compass: ^0.8.1
+  hijri: ^3.0.1
+  home_widget: ^0.11.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  integration_test:
+    sdk: flutter
   flutter_lints: ^6.0.0
   flutter_native_splash: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  image_path: assets/icon/icon.png
+  android: true
+  adaptive_icon_background: "#1F4D36"
+  adaptive_icon_foreground: assets/icon/foreground.png
+  ios: true
+  remove_alpha_ios: true
 
 flutter_native_splash:
   color: "#FDF7E6"
-  image: assets/images/quran.png
+  image: assets/icon/splash_legacy.png
   color_dark: "#14241A"
   android_12:
     color: "#FDF7E6"
-    image: assets/images/quran.png
+    image: assets/icon/splash.png
     color_dark: "#14241A"
+    icon_background_color: "#1F4D36"
+    icon_background_color_dark: "#1F4D36"
 
 flutter:
   uses-material-design: true

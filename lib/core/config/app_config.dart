@@ -3,7 +3,7 @@
 /// Keep every value that differs between brands or releases here,
 /// so features never hard-code them.
 abstract final class AppConfig {
-  static const appName = 'القرآن الكريم';
+  static const appName = 'وارف';
 
   /// Android applicationId / Play Store package name.
   static const androidPackage = 'com.mohamedwagdy4153.quran';

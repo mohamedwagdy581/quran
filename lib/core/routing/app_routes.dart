@@ -11,6 +11,14 @@ abstract final class AppRoutes {
   static const downloads = '/quran/downloads';
   static const khatma = '/quran/khatma';
 
+  static const qibla = '/prayer/qibla';
+  static const mosques = '/prayer/mosques';
+  static const hijri = '/prayer/hijri';
+  static const ramadan = '/prayer/ramadan';
+  static const zakat = '/prayer/zakat';
+  static const prayerSettings = '/prayer/settings';
+  static const prayerLocation = '/prayer/location';
+
   /// Reader opened at a Mushaf page.
   static String readPage(int page) => '/quran/page/$page';
 

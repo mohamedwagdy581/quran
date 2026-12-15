@@ -5,7 +5,15 @@ import '../../app/app_shell.dart';
 import '../../features/azkar/azkar_routes.dart';
 import '../../features/azkar/view/pages/azkar_home_page.dart';
 import '../../features/prayer/view/pages/prayer_home_page.dart';
+import '../../features/home_widgets/data/home_widget_sync.dart';
 import '../../features/khatma/view/pages/khatma_page.dart';
+import '../../features/hijri/view/pages/hijri_page.dart';
+import '../../features/prayer/view/pages/location_page.dart';
+import '../../features/qibla/view/pages/mosques_page.dart';
+import '../../features/qibla/view/pages/qibla_page.dart';
+import '../../features/ramadan/view/pages/ramadan_page.dart';
+import '../../features/zakat/view/pages/zakat_page.dart';
+import '../../features/prayer/view/pages/prayer_settings_page.dart';
 import '../../features/quran/view/pages/bookmarks_page.dart';
 import '../../features/quran/view/pages/quran_home_page.dart';
 import '../../features/quran/view/pages/reader_page.dart';
@@ -22,6 +30,8 @@ final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 final appRouter = GoRouter(
   navigatorKey: _rootKey,
   initialLocation: AppRoutes.quran,
+  // Home-screen widget taps arrive as `quranapp://open?to=/prayer` links.
+  redirect: (_, state) => state.uri.scheme == 'quranapp' ? HomeWidgetSync.routeOf(state.uri) ?? AppRoutes.quran : null,
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AppShell(shell: shell),
@@ -47,7 +57,15 @@ final appRouter = GoRouter(
           GoRoute(path: 'downloads', parentNavigatorKey: _rootKey, builder: (_, _) => const DownloadsPage()),
         ]),
         _branch(AppRoutes.azkar, const AzkarHomePage(), children: azkarChildRoutes),
-        _branch(AppRoutes.prayer, const PrayerHomePage()),
+        _branch(AppRoutes.prayer, const PrayerHomePage(), children: [
+          GoRoute(path: 'location', parentNavigatorKey: _rootKey, builder: (_, _) => const LocationPage()),
+          GoRoute(path: 'settings', parentNavigatorKey: _rootKey, builder: (_, _) => const PrayerSettingsPage()),
+          GoRoute(path: 'qibla', parentNavigatorKey: _rootKey, builder: (_, _) => const QiblaPage()),
+          GoRoute(path: 'mosques', parentNavigatorKey: _rootKey, builder: (_, _) => const MosquesPage()),
+          GoRoute(path: 'hijri', parentNavigatorKey: _rootKey, builder: (_, _) => const HijriPage()),
+          GoRoute(path: 'ramadan', parentNavigatorKey: _rootKey, builder: (_, _) => const RamadanPage()),
+          GoRoute(path: 'zakat', parentNavigatorKey: _rootKey, builder: (_, _) => const ZakatPage()),
+        ]),
         _branch(AppRoutes.sebha, const SebhaPage()),
       ],
     ),

@@ -1,80 +1,52 @@
-import 'dart:io';
-
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/notifications/local_notifications.dart';
 import '../domain/reminder.dart';
 
-/// [ReminderScheduler] on flutter_local_notifications. Set up on first use.
+/// [ReminderScheduler] on the shared [LocalNotifications] plugin.
 class LocalReminderScheduler implements ReminderScheduler {
-  LocalReminderScheduler({this.onOpen});
+  LocalReminderScheduler(this._n);
 
-  /// Called with the reminder's route when the user taps a notification.
-  final void Function(String route)? onOpen;
-
-  final _plugin = FlutterLocalNotificationsPlugin();
-  Future<void>? _ready;
-
-  Future<void> _init() => _ready ??= () async {
-        tz_data.initializeTimeZones();
-        try {
-          final info = await FlutterTimezone.getLocalTimezone();
-          tz.setLocalLocation(tz.getLocation(info.identifier));
-        } catch (_) {
-          // Unknown zone name: keep UTC rather than fail scheduling.
-        }
-        await _plugin.initialize(
-          settings: const InitializationSettings(
-            android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-            iOS: DarwinInitializationSettings(
-              requestAlertPermission: false,
-              requestBadgePermission: false,
-              requestSoundPermission: false,
-            ),
-          ),
-          onDidReceiveNotificationResponse: (r) {
-            final route = r.payload;
-            if (route != null && route.isNotEmpty) onOpen?.call(route);
-          },
-        );
-      }();
+  final LocalNotifications _n;
 
   @override
-  Future<bool> requestPermission() async {
-    await _init();
-    if (Platform.isAndroid) {
-      return await _plugin
-              .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-              ?.requestNotificationsPermission() ??
-          false;
-    }
-    return await _plugin
-            .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
-            ?.requestPermissions(alert: true, sound: true, badge: true) ??
-        false;
-  }
+  Future<bool> requestPermission() => _n.requestPermission();
 
   @override
   Future<void> scheduleDaily(Reminder r) async {
-    await _init();
-    final now = tz.TZDateTime.now(tz.local);
-    var at = tz.TZDateTime(tz.local, now.year, now.month, now.day, r.hour, r.minute);
-    if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
-    await _plugin.zonedSchedule(
-      id: r.kind.id,
+    await _n.ready();
+    final weekly = r.kind.weekdays.isNotEmpty;
+    final days = weekly ? r.kind.weekdays : [0];
+    for (var i = 0; i < days.length; i++) {
+      await _schedule(r, r.kind.ids[i], nextAt(tz.TZDateTime.now(tz.local), r.hour, r.minute, weekday: weekly ? days[i] : null),
+          weekly ? DateTimeComponents.dayOfWeekAndTime : DateTimeComponents.time);
+    }
+  }
+
+  /// First [hour]:[minute] after [now], on [weekday] when given.
+  static tz.TZDateTime nextAt(tz.TZDateTime now, int hour, int minute, {int? weekday}) {
+    var at = tz.TZDateTime(now.location, now.year, now.month, now.day, hour, minute);
+    while (!at.isAfter(now) || (weekday != null && at.weekday != weekday)) {
+      at = at.add(const Duration(days: 1));
+    }
+    return at;
+  }
+
+  Future<void> _schedule(Reminder r, int id, tz.TZDateTime at, DateTimeComponents repeat) async {
+    await _n.plugin.zonedSchedule(
+      id: id,
       title: r.kind.title,
       body: r.kind.body,
       payload: r.kind.route,
       scheduledDate: at,
-      matchDateTimeComponents: DateTimeComponents.time,
+      matchDateTimeComponents: repeat,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           'daily_reminders',
           'التذكيرات اليومية',
-          channelDescription: 'ورد القرآن وأذكار الصباح والمساء',
+          channelDescription: 'ورد القرآن والأذكار وصيام السنة',
           importance: Importance.high,
           priority: Priority.high,
         ),
@@ -85,7 +57,9 @@ class LocalReminderScheduler implements ReminderScheduler {
 
   @override
   Future<void> cancel(ReminderKind kind) async {
-    await _init();
-    await _plugin.cancel(id: kind.id);
+    await _n.ready();
+    for (final id in kind.ids) {
+      await _n.plugin.cancel(id: id);
+    }
   }
 }

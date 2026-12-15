@@ -1,0 +1,74 @@
+# Release guide
+
+## Version
+`pubspec.yaml` → `version: <name>+<build>`. Raise the build number on every upload
+(Play rejects a versionCode it has seen; if an older version of this package is already on Play, start above its versionCode).
+
+## Android — signed AAB
+1. Upload keystore (never committed; `android/.gitignore` ignores `key.properties`, `*.jks`, `*.keystore`).
+   - Existing app on Play: use the same upload key.
+   - New app: create one once and back it up outside the repo:
+     ```bash
+     keytool -genkey -v -keystore ~/keys/quran-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+     ```
+2. `android/key.properties`:
+   ```properties
+   storePassword=...
+   keyPassword=...
+   keyAlias=upload
+   storeFile=/absolute/path/to/quran-upload.jks
+   ```
+3. Build: `flutter build appbundle --release` → `build/app/outputs/bundle/release/app-release.aab`.
+   Without `key.properties` the bundle is signed with the debug key (fine for local tests, Play rejects it).
+4. Play Console → Testing → Internal testing → create release → upload the AAB.
+
+## iOS
+1. Apple Developer → Identifiers: `com.mohamedwagdy4153.quran` and `com.mohamedwagdy4153.quran.QuranWidgets`,
+   both with the App Group `group.com.mohamedwagdy4153.quran`.
+2. `flutter build ipa --release`, then upload with Xcode Organizer or Transporter → TestFlight.
+3. After the App Store record exists, put its numeric id in `AppConfig.appStoreId` (used by "rate the app").
+4. Privacy manifests: `ios/Runner/PrivacyInfo.xcprivacy`, `ios/QuranWidgets/PrivacyInfo.xcprivacy`
+   (no tracking, no collected data, UserDefaults reasons CA92.1 + 1C8F.1).
+
+## Privacy policy
+`docs/PRIVACY.md`, linked from Settings through `AppConfig.privacyPolicyUrl`
+(GitHub `main` branch — the link works once this branch is merged and pushed).
+
+## Play Console — Data safety answers
+| Question | Answer |
+|---|---|
+| Does the app collect or share any of the required user data types? | **No** |
+| Location | Used on the device only (prayer times, qibla), never sent → not "collected" |
+| Is all data encrypted in transit? | Yes (HTTPS to everyayah.com, quranenc.com) |
+| Can users request data deletion? | No data leaves the device; uninstalling deletes it |
+| Ads | No ads |
+| Target audience | All ages; no data collection |
+| Permissions to explain | Location (prayer times), notifications + exact alarms (adhan on time), foreground service media playback (recitation in background) |
+
+`SCHEDULE_EXACT_ALARM` needs the "alarm / calendar" declaration in Play Console: the app is a prayer-time alarm.
+
+## App Store — App Privacy
+"Data Not Collected".
+
+## Store listing draft (Arabic)
+**الاسم:** وارف — قرآن وأذكار وأذان
+
+(Play allows 30 characters for the name; English listing name: "Warif: Quran, Azkar & Adhan".)
+
+**وصف مختصر (80 حرف):** مصحف كامل بدون إنترنت، تلاوات، تفسير، أذكار، سبحة، ومواعيد الصلاة والأذان.
+
+**الوصف:**
+مصحف كامل برواية حفص بخط واضح، تقرأه آية آية أو صفحة صفحة زي المصحف الورقي، ويشتغل بدون إنترنت.
+
+- استمع لتلاوة أي سورة أو آية بصوت 8 من كبار القراء، وحمّلها تسمعها من غير نت.
+- تفسير المختصر من QuranEnc تحت كل آية.
+- ختمة بورد يومي وتذكير، وعلامات مرجعية، وبحث في كل آيات القرآن.
+- أذكار الصباح والمساء والنوم وحصن المسلم والرقية، بعدّاد لكل ذكر.
+- سبحة إلكترونية بأهداف وإحصائيات.
+- مواعيد الصلاة حسب مكانك، وتنبيه بالأذان، واتجاه القبلة، والتقويم الهجري، وإمساكية رمضان، وحاسبة الزكاة.
+- ودجتس على الشاشة الرئيسية: الصلاة الجاية، وورد اليوم، وآية اليوم.
+
+بدون إعلانات، وبدون تسجيل، وبياناتك على موبايلك بس.
+
+**Screenshots (phone, 1080×1920 or larger):** Quran index, reader with ayah highlight, Mushaf page,
+prayer home with countdown, azkar reader, tasbeeh ring, home widgets.

@@ -23,7 +23,7 @@ void main() {
     await pumpApp(tester);
 
     expect(find.byType(NavigationDestination), findsNWidgets(4));
-    expect(find.text('القرآن الكريم'), findsOneWidget);
+    expect(find.text('القرآن الكريم'), findsOneWidget); // Quran tab title
 
     await tester.tap(find.text('السبحة'));
     await tester.pumpAndSettle();

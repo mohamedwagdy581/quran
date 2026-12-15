@@ -4,12 +4,23 @@ import 'package:equatable/equatable.dart';
 enum ReminderKind {
   wird(1, 'ورد القرآن', 'متنساش وردك النهارده 📖', '/quran/khatma', 21, 0),
   morning(2, 'أذكار الصباح', 'أذكار الصباح ☀️ دقيقتين يحفظوك طول اليوم', '/azkar/category/morning', 6, 30),
-  evening(3, 'أذكار المساء', 'أذكار المساء 🌙', '/azkar/category/evening', 17, 0);
+  evening(3, 'أذكار المساء', 'أذكار المساء 🌙', '/azkar/category/evening', 17, 0),
 
-  const ReminderKind(this.id, this.title, this.body, this.route, this.defaultHour, this.defaultMinute);
+  /// The evening before Monday and Thursday (Sunday and Wednesday nights).
+  fasting(4, 'صيام الاتنين والخميس', 'بكرة يوم صيام سنة — متنساش السحور 🌙', '/prayer/hijri', 21, 0,
+      weekdays: [DateTime.sunday, DateTime.wednesday]);
+
+  const ReminderKind(this.id, this.title, this.body, this.route, this.defaultHour, this.defaultMinute,
+      {this.weekdays = const []});
   final int id;
   final String title, body, route;
   final int defaultHour, defaultMinute;
+
+  /// Empty = every day; otherwise only on these weekdays ([DateTime.monday]..).
+  final List<int> weekdays;
+
+  /// Notification ids used by this reminder (one per weekday when weekly).
+  List<int> get ids => weekdays.isEmpty ? [id] : [for (var i = 0; i < weekdays.length; i++) id * 10 + i];
 }
 
 class Reminder extends Equatable {

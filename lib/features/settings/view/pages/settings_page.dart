@@ -5,6 +5,7 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../reminders/view/reminders_section.dart';
 
 import '../../../../core/ui/app_spacing.dart';
+import '../sections/about_section.dart';
 import '../sections/appearance_section.dart';
 import '../sections/quran_font_section.dart';
 import '../sections/reading_mode_section.dart';
@@ -29,6 +30,16 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Card(
             child: ListTile(
+              leading: const Icon(Icons.notifications_active_outlined),
+              title: const Text('الأذان والمواقيت'),
+              subtitle: const Text('صوت الأذان، التنبيه قبلها، طريقة الحساب'),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => context.push(AppRoutes.prayerSettings),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Card(
+            child: ListTile(
               leading: const Icon(Icons.download_for_offline_outlined),
               title: const Text('تحميلات التلاوات'),
               subtitle: const Text('اسمع من غير إنترنت وشوف المساحة المستخدمة'),
@@ -36,6 +47,8 @@ class SettingsPage extends StatelessWidget {
               onTap: () => context.push(AppRoutes.downloads),
             ),
           ),
+          const SizedBox(height: AppSpacing.md),
+          const AboutSection(),
         ],
       ),
     );

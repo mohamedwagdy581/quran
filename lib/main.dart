@@ -1,8 +1,11 @@
+import 'package:home_widget/home_widget.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/my_app.dart';
 import 'core/di/app_di.dart';
+import 'core/routing/app_router.dart';
+import 'features/home_widgets/data/home_widget_sync.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,4 +17,25 @@ Future<void> main() async {
   );
   await AppDI.init();
   runApp(const MyApp());
+  // Prayer alerts are planned ~10 days ahead: top them up on every launch.
+  AppDI.prayerAlerts.refresh().ignore();
+  _homeWidgets();
+}
+
+/// Keeps the home-screen widgets fresh and opens the screen a widget points at.
+void _homeWidgets() {
+  AppDI.homeWidgets.refresh().ignore();
+  // Whatever changed in the app reaches the widgets when the user leaves it.
+  // The binding keeps the listener for the life of the app.
+  AppLifecycleListener(
+    onHide: () => AppDI.homeWidgets.refresh().ignore(),
+    onResume: () => AppDI.homeWidgets.refresh().ignore(),
+  );
+  void open(Uri? uri) {
+    final route = HomeWidgetSync.routeOf(uri);
+    if (route != null) appRouter.go(route);
+  }
+
+  HomeWidget.initiallyLaunchedFromHomeWidget().then(open, onError: (_) {});
+  HomeWidget.widgetClicked.listen(open, onError: (_) {});
 }
