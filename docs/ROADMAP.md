@@ -109,6 +109,12 @@ Notes:
 - [ ] Auto-next: after the surah (and its repeats) finishes, continue to the next surah.
 - Must-haves: repeat-same-surah and auto-next. Custom count is nice-to-have.
 
+## Ideas — later versions (after 1.0.2)
+- [ ] Stories of the prophets (قصص الأنبياء): text and/or audio.
+- [ ] Tajweed rules (الأحكام والتجويد).
+- [ ] Lectures library (ندوات / مكتبة).
+- Sources: free and openly licensed first; paid only if unavoidable. Confirm each license before bundling, and credit the source (as with the QuranEnc tafsir).
+
 ## Decisions
 - Removed the «صدقة جارية» tile, page and data (it listed personal names); ships in 1.0.1+2, replaced by an «أذكار الصلاة» tile (Hisn chapters 16–24, 26, 32, 33).
 - App name **وارف (Warif)** and logo "shady tree over an open mushaf" (decided 2026-12-15).
