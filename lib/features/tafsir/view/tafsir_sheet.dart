@@ -75,7 +75,7 @@ class _TafsirSheetState extends State<TafsirSheet> {
           const SizedBox(height: AppSpacing.lg),
           const Divider(),
           Text('${TafsirRepo.title} — ${TafsirRepo.author}', style: muted),
-          Text('المصدر: موسوعة القرآن الكريم ${TafsirRepo.source}', style: muted),
+          Text('المصدر: موسوعة القرآن الكريم ${TafsirRepo.source} (الإصدار ${TafsirRepo.version})', style: muted),
         ],
       ),
     );

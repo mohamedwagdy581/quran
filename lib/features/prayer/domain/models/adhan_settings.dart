@@ -6,6 +6,7 @@ import 'prayer.dart';
 enum AdhanMode {
   full('أذان كامل', 'صوت الأذان كامل'),
   takbir('تكبيرة', 'أول الأذان بس (الله أكبر)'),
+  custom('أذان من موبايلك', 'اختار أي ملف صوت عندك'),
   notification('إشعار', 'إشعار بصوت الموبايل العادي'),
   silent('صامت', 'إشعار من غير صوت');
 
@@ -29,11 +30,29 @@ class Muezzin {
   static const all = <Muezzin>[];
 }
 
+/// A sound file the user picked. [sound] is what the OS plays: a content URI
+/// on Android, a file name in `Library/Sounds` on iOS.
+class CustomAdhan extends Equatable {
+  const CustomAdhan({required this.sound, required this.name});
+
+  final String sound, name;
+
+  Map<String, Object?> toJson() => {'sound': sound, 'name': name};
+
+  static CustomAdhan? fromJson(Object? j) => j is Map && j['sound'] is String && j['name'] is String
+      ? CustomAdhan(sound: j['sound'] as String, name: j['name'] as String)
+      : null;
+
+  @override
+  List<Object?> get props => [sound, name];
+}
+
 class AdhanSettings extends Equatable {
   const AdhanSettings({
     this.active = false,
     this.mode = AdhanMode.notification,
     this.muezzinId,
+    this.custom,
     this.preAlertMinutes = 0,
     this.perPrayer = const {Prayer.fajr: true, Prayer.dhuhr: true, Prayer.asr: true, Prayer.maghrib: true, Prayer.isha: true},
   });
@@ -45,6 +64,9 @@ class AdhanSettings extends Equatable {
   final AdhanMode mode;
   final String? muezzinId;
 
+  /// Used by [AdhanMode.custom].
+  final CustomAdhan? custom;
+
   /// Minutes before the adhan for a heads-up; 0 = off.
   final int preAlertMinutes;
   final Map<Prayer, bool> perPrayer;
@@ -54,14 +76,18 @@ class AdhanSettings extends Equatable {
   Muezzin? get muezzin => Muezzin.all.where((m) => m.id == muezzinId).firstOrNull ?? Muezzin.all.firstOrNull;
 
   /// Mode actually used: audio modes fall back to a plain notification
-  /// when no recording is bundled.
-  AdhanMode get effectiveMode => mode.needsAudio && muezzin == null ? AdhanMode.notification : mode;
+  /// when their recording is missing.
+  AdhanMode get effectiveMode =>
+      (mode.needsAudio && muezzin == null) || (mode == AdhanMode.custom && custom == null)
+          ? AdhanMode.notification
+          : mode;
 
-  AdhanSettings copyWith({bool? active, AdhanMode? mode, String? muezzinId, int? preAlertMinutes, Map<Prayer, bool>? perPrayer}) =>
+  AdhanSettings copyWith({bool? active, AdhanMode? mode, String? muezzinId, CustomAdhan? custom, int? preAlertMinutes, Map<Prayer, bool>? perPrayer}) =>
       AdhanSettings(
         active: active ?? this.active,
         mode: mode ?? this.mode,
         muezzinId: muezzinId ?? this.muezzinId,
+        custom: custom ?? this.custom,
         preAlertMinutes: preAlertMinutes ?? this.preAlertMinutes,
         perPrayer: perPrayer ?? this.perPrayer,
       );
@@ -70,6 +96,7 @@ class AdhanSettings extends Equatable {
         'active': active,
         'mode': mode.name,
         'muezzin': muezzinId,
+        'custom': custom?.toJson(),
         'pre': preAlertMinutes,
         'per': {for (final e in perPrayer.entries) e.key.name: e.value},
       };
@@ -82,6 +109,7 @@ class AdhanSettings extends Equatable {
       active: j['active'] == true,
       mode: AdhanMode.values.where((m) => m.name == j['mode']).firstOrNull ?? AdhanMode.notification,
       muezzinId: j['muezzin'] is String ? j['muezzin'] as String : null,
+      custom: CustomAdhan.fromJson(j['custom']),
       preAlertMinutes: pre is int && preAlertChoices.contains(pre) ? pre : 0,
       perPrayer: {
         for (final p in Prayer.values.where((p) => p.hasAdhan))
@@ -91,5 +119,5 @@ class AdhanSettings extends Equatable {
   }
 
   @override
-  List<Object?> get props => [active, mode, muezzinId, preAlertMinutes, perPrayer];
+  List<Object?> get props => [active, mode, muezzinId, custom, preAlertMinutes, perPrayer];
 }

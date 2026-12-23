@@ -1,0 +1,20 @@
+name: adhan_sound
+description: Lets the user pick an audio file and use it as a notification sound.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.mohamedwagdy4153.adhan_sound
+        pluginClass: AdhanSoundPlugin
+      ios:
+        pluginClass: AdhanSoundPlugin

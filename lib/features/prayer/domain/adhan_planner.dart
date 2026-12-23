@@ -76,4 +76,7 @@ abstract interface class AdhanScheduler {
 
   /// Cancels every prayer alert and schedules [alerts] with [settings]' sound.
   Future<void> replaceAll(List<PrayerAlert> alerts, AdhanSettings settings);
+
+  /// Shows one alert now, so the user can hear [settings]' sound.
+  Future<void> preview(AdhanSettings settings);
 }

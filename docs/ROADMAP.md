@@ -109,6 +109,18 @@ Notes:
 - [x] Auto-next: optional (off by default); each surah plays its repeats, then the next one starts. The reader follows.
 - Must-haves: repeat-same-surah and auto-next. Custom count is nice-to-have.
 
+## Plan 11 — 1.0.3+4
+- [x] 15 more reciters from EveryAyah (12 murattal, 3 mujawwad): 23 in total.
+- [x] «أذان من موبايلك»: the user picks an audio file; local plugin `packages/adhan_sound`.
+  - Android 10+: copied to MediaStore `Alarms/Warif`, plays in full. iOS: first 29 s converted to `Library/Sounds`.
+  - Full adhan / takbir choices are hidden until `Muezzin.all` has recordings we may ship.
+- [x] Tafsir source shows its QuranEnc version.
+- [ ] Bundled muezzins: old Egyptian recordings (user is choosing); Nasser Al-Qatami only with his permission.
+
+## Plan 12 — QuranEnc translations
+- QuranEnc/IslamHouse allowed API use by email (Dec 2026) while the app is free and ad-free.
+- Show translation name and version where it appears; check versions before each release.
+
 ## Ideas — later versions (after 1.0.2)
 - [ ] Stories of the prophets (قصص الأنبياء): text and/or audio.
 - [ ] Tajweed rules (الأحكام والتجويد).

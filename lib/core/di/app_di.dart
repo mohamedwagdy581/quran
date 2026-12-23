@@ -5,6 +5,8 @@ import '../../features/home_widgets/data/home_widget_sync.dart';
 import '../../features/khatma/data/khatma_repo.dart';
 import '../../features/prayer/data/repos/prayer_repo_impl.dart';
 import '../../features/prayer/data/services/adhan_notification_scheduler.dart';
+import '../../features/prayer/data/services/device_adhan_sound_picker.dart';
+import '../../features/prayer/domain/adhan_sound_picker.dart';
 import '../../features/prayer/domain/prayer_alerts.dart';
 import '../../features/prayer/data/services/gps_location_service.dart';
 import '../../features/prayer/domain/repos/prayer_repo.dart';
@@ -48,6 +50,7 @@ abstract final class AppDI {
   static late final LocationService locationService;
   static late final LocalNotifications notifications;
   static late final AdhanNotificationScheduler adhanScheduler;
+  static const AdhanSoundPicker adhanSounds = DeviceAdhanSoundPicker();
 
   /// Reschedules adhan alerts; call after prayer settings change.
   static late final PrayerAlerts prayerAlerts;
@@ -74,7 +77,7 @@ abstract final class AppDI {
     reminderScheduler = LocalReminderScheduler(notifications);
     prayerRepo = PrayerRepoImpl(storage, timeZone: () => timeZone);
     locationService = GpsLocationService();
-    adhanScheduler = AdhanNotificationScheduler(notifications);
+    adhanScheduler = AdhanNotificationScheduler(notifications, adhanSounds);
     prayerAlerts = PrayerAlerts(prayerRepo, adhanScheduler);
     homeWidgets = HomeWidgetSync(prayerRepo, khatmaRepo, quranRepo);
     // Start parsing the Mushaf now so the first screen finds it ready.

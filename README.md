@@ -6,7 +6,7 @@
 
 **Quran, Azkar & Adhan: an Arabic-first Islamic companion app with no ads and no sign-up.**
 
-The full Hafs Mushaf works offline. Around it: recitations from 8 reciters, the Al-Mukhtasar tafsir, a khatma planner, Hisn al-Muslim azkar, a tasbeeh counter, prayer times with adhan alerts, qibla and home-screen widgets.
+The full Hafs Mushaf works offline. Around it: recitations from 23 reciters, the Al-Mukhtasar tafsir, a khatma planner, Hisn al-Muslim azkar, a tasbeeh counter, prayer times with adhan alerts, qibla and home-screen widgets.
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3-0175C2?style=flat-square&logo=dart&logoColor=white)
@@ -31,7 +31,7 @@ The full Hafs Mushaf works offline. Around it: recitations from 8 reciters, the 
 - A **khatma planner** (15, 30, 60 or 90 days) with a daily wird, a progress grid, a streak and a reminder.
 
 ### 🎧 Recitation
-- **8 reciters** with per-ayah audio. The playing ayah is highlighted and scrolled into view.
+- **23 reciters** with per-ayah audio. The playing ayah is highlighted and scrolled into view.
 - Play a surah, a single ayah or from any ayah, and repeat an ayah.
 - **Background playback** with lock-screen and notification controls.
 - Download surahs per reciter for offline listening, with a storage screen.

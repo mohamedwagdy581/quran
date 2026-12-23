@@ -20,6 +20,21 @@ class Reciter extends Equatable {
     Reciter(id: 'ghamadi', name: 'سعد الغامدي', style: 'مرتل', folder: 'Ghamadi_40kbps'),
     Reciter(id: 'dossary', name: 'ياسر الدوسري', style: 'مرتل', folder: 'Yasser_Ad-Dussary_128kbps'),
     Reciter(id: 'ajamy', name: 'أحمد بن علي العجمي', style: 'مرتل', folder: 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net'),
+    Reciter(id: 'sudais', name: 'عبد الرحمن السديس', style: 'مرتل', folder: 'Abdurrahmaan_As-Sudais_192kbps'),
+    Reciter(id: 'shuraym', name: 'سعود الشريم', style: 'مرتل', folder: 'Saood_ash-Shuraym_128kbps'),
+    Reciter(id: 'hudhaify', name: 'علي الحذيفي', style: 'مرتل', folder: 'Hudhaify_128kbps'),
+    Reciter(id: 'ayyoub', name: 'محمد أيوب', style: 'مرتل', folder: 'Muhammad_Ayyoub_128kbps'),
+    Reciter(id: 'jaber', name: 'علي جابر', style: 'مرتل', folder: 'Ali_Jaber_64kbps'),
+    Reciter(id: 'juhany', name: 'عبد الله عواد الجهني', style: 'مرتل', folder: 'Abdullaah_3awwaad_Al-Juhaynee_128kbps'),
+    Reciter(id: 'budair', name: 'صلاح البدير', style: 'مرتل', folder: 'Salah_Al_Budair_128kbps'),
+    Reciter(id: 'qatami', name: 'ناصر القطامي', style: 'مرتل', folder: 'Nasser_Alqatami_128kbps'),
+    Reciter(id: 'shatri', name: 'أبو بكر الشاطري', style: 'مرتل', folder: 'Abu_Bakr_Ash-Shaatree_128kbps'),
+    Reciter(id: 'jibreel', name: 'محمد جبريل', style: 'مرتل', folder: 'Muhammad_Jibreel_128kbps'),
+    Reciter(id: 'tablawi', name: 'محمد محمود الطبلاوي', style: 'مرتل', folder: 'Mohammad_al_Tablaway_128kbps'),
+    Reciter(id: 'banna', name: 'محمود علي البنا', style: 'مرتل', folder: 'mahmoud_ali_al_banna_32kbps'),
+    Reciter(id: 'abdulbasit_mujawwad', name: 'عبد الباسط عبد الصمد', style: 'مجود', folder: 'Abdul_Basit_Mujawwad_128kbps'),
+    Reciter(id: 'minshawy_mujawwad', name: 'محمد صديق المنشاوي', style: 'مجود', folder: 'Minshawy_Mujawwad_192kbps'),
+    Reciter(id: 'husary_mujawwad', name: 'محمود خليل الحصري', style: 'مجود', folder: 'Husary_128kbps_Mujawwad'),
   ];
 
   static Reciter byId(String? id) => all.firstWhere((r) => r.id == id, orElse: () => all.first);

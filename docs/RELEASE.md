@@ -72,3 +72,6 @@
 
 **Screenshots (phone, 1080×1920 or larger):** Quran index, reader with ayah highlight, Mushaf page,
 prayer home with countdown, azkar reader, tasbeeh ring, home widgets.
+
+## Before every release
+- Compare the version of each QuranEnc text with https://quranenc.com (tafsir: `TafsirRepo.version`, https://quranenc.com/en/browse/arabic_mokhtasar).

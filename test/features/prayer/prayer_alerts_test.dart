@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran/core/storage/prefs_storage.dart';
 import 'package:quran/features/prayer/data/repos/prayer_repo_impl.dart';
+import 'package:quran/features/prayer/data/services/adhan_notification_scheduler.dart';
 import 'package:quran/features/prayer/domain/adhan_planner.dart';
+import 'package:quran/features/prayer/domain/adhan_sound_picker.dart';
 import 'package:quran/features/prayer/domain/models/adhan_settings.dart';
 import 'package:quran/features/prayer/domain/models/calc_settings.dart';
 import 'package:quran/features/prayer/domain/models/city.dart';
@@ -24,6 +26,23 @@ class FakeScheduler implements AdhanScheduler {
   Future<void> requestExact() async => exact = true;
   @override
   Future<void> replaceAll(List<PrayerAlert> alerts, AdhanSettings settings) async => scheduled = alerts;
+  AdhanSettings? previewed;
+  @override
+  Future<void> preview(AdhanSettings settings) async => previewed = settings;
+}
+
+class FakeSounds implements AdhanSoundPicker {
+  CustomAdhan? next;
+  bool bad = false;
+  final deleted = <CustomAdhan>[];
+  @override
+  Future<bool> isSupported() async => true;
+  @override
+  Future<CustomAdhan?> pick() async => bad ? throw Exception('bad file') : next;
+  @override
+  Future<bool> exists(CustomAdhan sound) async => !deleted.contains(sound);
+  @override
+  Future<void> delete(CustomAdhan sound) async => deleted.add(sound);
 }
 
 class FakeGps implements LocationService {
@@ -175,7 +194,7 @@ void main() {
 
     test('settings: enabling asks permission; changes reschedule', () async {
       await repo.setLocation(cairo);
-      final cubit = PrayerSettingsCubit(repo, scheduler, alerts);
+      final cubit = PrayerSettingsCubit(repo, scheduler, alerts, FakeSounds());
       await cubit.load();
       expect(cubit.state.exact, isFalse);
       scheduler.allow = false;
@@ -189,6 +208,51 @@ void main() {
       expect(repo.calc.hijriOffset, 1);
       await cubit.allowExact();
       expect(cubit.state.exact, isTrue);
+    });
+
+    test('own adhan file: cancel, bad file, pick, replace', () async {
+      const first = CustomAdhan(sound: 'content://media/external_primary/audio/media/7', name: 'القطامي');
+      const second = CustomAdhan(sound: 'content://media/external_primary/audio/media/9', name: 'الحصري');
+      final sounds = FakeSounds();
+      final cubit = PrayerSettingsCubit(repo, scheduler, alerts, sounds);
+      await cubit.load();
+      await cubit.setAdhan(cubit.state.adhan.copyWith(active: true));
+
+      await cubit.setMode(AdhanMode.custom); // cancelled
+      expect(cubit.state.adhan.mode, AdhanMode.notification);
+      sounds.bad = true;
+      await cubit.setMode(AdhanMode.custom);
+      expect(cubit.state.badFile, isTrue);
+      expect(cubit.state.adhan.mode, AdhanMode.notification);
+
+      sounds
+        ..bad = false
+        ..next = first;
+      await cubit.setMode(AdhanMode.custom);
+      expect(cubit.state.badFile, isFalse);
+      expect(repo.adhan.mode, AdhanMode.custom);
+      expect(repo.adhan.custom, first);
+
+      sounds.next = second;
+      await cubit.setMode(AdhanMode.silent);
+      await cubit.setMode(AdhanMode.custom); // remembered, no picker
+      expect(repo.adhan.custom, first);
+      await cubit.pickCustom();
+      expect(repo.adhan.custom, second);
+      expect(sounds.deleted, [first]);
+
+      await cubit.preview();
+      expect(scheduler.previewed?.custom, second);
+    });
+
+    test('own adhan file sets the sound and its own channel', () {
+      const custom = CustomAdhan(sound: 'content://media/external_primary/audio/media/7', name: 'القطامي');
+      const s = AdhanSettings(active: true, mode: AdhanMode.custom, custom: custom);
+      final d = AdhanNotificationScheduler.details(s, preAlert: false);
+      expect(d.android!.channelId, 'adhan_custom_7');
+      expect(d.android!.sound!.sound, custom.sound);
+      expect(d.iOS!.sound, custom.sound);
+      expect(const AdhanSettings(mode: AdhanMode.custom).effectiveMode, AdhanMode.notification);
     });
   });
 }

@@ -23,6 +23,7 @@ class PrayerSettingsPage extends StatelessWidget {
         AppDI.prayerRepo,
         AppDI.adhanScheduler,
         AppDI.prayerAlerts,
+        AppDI.adhanSounds,
       )..load(),
       child: const _PrayerSettingsView(),
     );
@@ -44,10 +45,14 @@ class _PrayerSettingsView extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final muted = TextStyle(color: scheme.onSurfaceVariant, fontSize: 13);
     return BlocConsumer<PrayerSettingsCubit, PrayerSettingsState>(
-      listenWhen: (a, b) => b.permissionDenied && !a.permissionDenied,
-      listener: (context, _) => AppSnackbar.show(
+      listenWhen: (a, b) =>
+          (b.permissionDenied && !a.permissionDenied) ||
+          (b.badFile && !a.badFile),
+      listener: (context, s) => AppSnackbar.show(
         context,
-        'الإشعارات مقفولة للتطبيق — افتحها من إعدادات الموبايل',
+        s.badFile
+            ? 'الملف ده مش شغال كصوت، جرّب ملف تاني (MP3 مثلًا)'
+            : 'الإشعارات مقفولة للتطبيق — افتحها من إعدادات الموبايل',
       ),
       builder: (context, s) {
         final a = s.adhan;
@@ -72,20 +77,24 @@ class _PrayerSettingsView extends StatelessWidget {
                   if (a.active) ...[
                     RadioGroup<AdhanMode>(
                       groupValue: a.mode,
-                      onChanged: (v) => v == null
-                          ? null
-                          : cubit.setAdhan(a.copyWith(mode: v)),
+                      onChanged: (v) => v == null ? null : cubit.setMode(v),
                       child: Column(
                         children: [
-                          for (final m in AdhanMode.values)
+                          // Muezzin modes wait for recordings we may ship.
+                          for (final m in AdhanMode.values.where(
+                            (m) => !(m.needsAudio && noAudio),
+                          ))
                             RadioListTile<AdhanMode>(
                               contentPadding: EdgeInsets.zero,
                               value: m,
-                              enabled: !(m.needsAudio && noAudio),
+                              enabled:
+                                  m != AdhanMode.custom || s.customSupported,
                               title: Text(m.label),
                               subtitle: Text(
-                                m.needsAudio && noAudio
-                                    ? 'هيتفعّل لما نضيف أصوات المؤذنين'
+                                m == AdhanMode.custom && !s.customSupported
+                                    ? 'محتاج Android 10 أو أحدث'
+                                    : m == AdhanMode.custom && a.custom != null
+                                    ? a.custom!.name
                                     : m.hint,
                               ),
                             ),
@@ -105,7 +114,25 @@ class _PrayerSettingsView extends StatelessWidget {
                             DropdownMenuEntry(value: m.id, label: m.name),
                         ],
                       ),
-                    if (Platform.isIOS && a.mode == AdhanMode.full)
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      children: [
+                        FilledButton.tonalIcon(
+                          onPressed: cubit.preview,
+                          icon: const Icon(Icons.volume_up_outlined),
+                          label: const Text('جرّب التنبيه'),
+                        ),
+                        if (a.mode == AdhanMode.custom)
+                          OutlinedButton.icon(
+                            onPressed: cubit.pickCustom,
+                            icon: const Icon(Icons.audio_file_outlined),
+                            label: const Text('غيّر الملف'),
+                          ),
+                      ],
+                    ),
+                    if (Platform.isIOS &&
+                        (a.mode == AdhanMode.full ||
+                            a.mode == AdhanMode.custom))
                       Text(
                         'على الآيفون الإشعار بيشغّل أول ٣٠ ثانية بس من الأذان (حد من آبل).',
                         style: muted,
