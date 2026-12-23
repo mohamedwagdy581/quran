@@ -6,6 +6,7 @@ import '../../../../core/di/app_di.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/ui/app_spacing.dart';
 import '../../../../core/utils/arabic_text.dart';
+import '../../domain/models/ayah_match.dart';
 import '../cubit/search_cubit.dart';
 import '../widgets/surah_tile.dart';
 
@@ -25,8 +26,7 @@ class _SearchView extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<SearchCubit>();
     final state = context.watch<SearchCubit>().state;
-    final scheme = Theme.of(context).colorScheme;
-    final muted = TextStyle(color: scheme.onSurfaceVariant);
+    final muted = TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant);
     final total = state.surahs.length + state.ayahs.length;
 
     return Scaffold(
@@ -58,25 +58,43 @@ class _SearchView extends StatelessWidget {
               ),
             ),
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.only(bottom: AppSpacing.xl),
-              children: [
-                for (final s in state.surahs)
-                  SurahTile(surah: s, onTap: () => context.push(AppRoutes.read(s.number))),
-                for (final m in state.ayahs)
-                  ListTile(
-                    onTap: () => context.push(AppRoutes.read(m.ayah.surahNumber, ayah: m.ayah.number)),
-                    title: Text(
-                      'سورة ${m.surahName} · آية ${ArabicText.digits(m.ayah.number)}',
-                      style: TextStyle(color: scheme.primary, fontSize: 13, fontWeight: FontWeight.w600),
-                    ),
-                    subtitle: Text(m.ayah.plainText, style: const TextStyle(fontSize: 16, height: 1.7)),
-                  ),
-              ],
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.xl),
+              itemCount: total,
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+              itemBuilder: (context, i) {
+                final surahs = state.surahs;
+                return Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: i < surahs.length
+                      ? SurahTile(surah: surahs[i], onTap: () => context.push(AppRoutes.read(surahs[i].number)))
+                      : _AyahResult(state.ayahs[i - surahs.length]),
+                );
+              },
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _AyahResult extends StatelessWidget {
+  const _AyahResult(this.match);
+
+  final AyahMatch match;
+
+  @override
+  Widget build(BuildContext context) {
+    final ayah = match.ayah;
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
+      onTap: () => context.push(AppRoutes.read(ayah.surahNumber, ayah: ayah.number)),
+      title: Text(
+        'سورة ${match.surahName} · آية ${ArabicText.digits(ayah.number)}',
+        style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.w600),
+      ),
+      subtitle: Text(ayah.plainText, style: const TextStyle(fontSize: 16, height: 1.7)),
     );
   }
 }

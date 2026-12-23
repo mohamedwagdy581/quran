@@ -14,7 +14,7 @@ import 'recitation_state.dart';
 /// the user moves between screens.
 class RecitationCubit extends Cubit<RecitationState> {
   RecitationCubit(this._repo, this._quran, this._player)
-      : super(RecitationState(reciter: _repo.reciter)) {
+      : super(RecitationState(reciter: _repo.reciter, surahRepeat: _repo.surahRepeat, autoNext: _repo.autoNext)) {
     _sub = _player.snapshots.listen(_onSnapshot);
   }
 
@@ -26,14 +26,29 @@ class RecitationCubit extends Cubit<RecitationState> {
   /// Ayah of each queued track (null = basmala).
   List<AyahRef?> _queue = const [];
 
+  static const _surahCount = 114;
+
+  /// The queue is one ayah only, so surah repeat and auto-next do not apply.
+  bool _single = false;
+
+  /// The end of the queue was handled; the engine reports it more than once.
+  bool _ended = false;
+
+  /// A queue is being loaded; snapshots still describe the old one.
+  bool _loading = false;
+
+  /// Bumped by every start and stop, so an outdated start gives up.
+  int _run = 0;
+
   /// Plays [surah] from [fromAyah] to its end. The basmala is recited first
   /// when starting at the top of a surah that has one.
-  Future<void> playSurah(int surah, {int fromAyah = 1}) => _start(surah, fromAyah: fromAyah, single: false);
+  Future<void> playSurah(int surah, {int fromAyah = 1}) => _start(surah, fromAyah: fromAyah);
 
   /// Plays one ayah only.
   Future<void> playAyah(AyahRef ref) => _start(ref.surah, fromAyah: ref.ayah, single: true);
 
-  Future<void> _start(int surah, {required int fromAyah, required bool single}) async {
+  Future<void> _start(int surah, {int fromAyah = 1, bool single = false, int pass = 1}) async {
+    final run = ++_run;
     final info = await _quran.getSurah(surah);
     final r = state.reciter;
     final last = single ? fromAyah : info.ayahCount;
@@ -53,37 +68,76 @@ class RecitationCubit extends Cubit<RecitationState> {
       ));
       queue.add(AyahRef(surah, a));
     }
+    if (isClosed || run != _run) return;
     _queue = queue;
+    _single = single;
+    _ended = false;
+    _loading = true;
     emit(state.copyWith(
       surah: () => surah,
       surahName: info.nameAr,
       current: () => queue.first,
+      pass: pass,
       buffering: true,
       error: false,
     ));
     try {
       await _player.setQueue(tracks);
+      if (run != _run) return;
+      _loading = false;
       await _player.setRepeatOne(state.repeatOne);
       await _player.play();
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(error: true, buffering: false, playing: false));
+      if (isClosed || run != _run) return;
+      _loading = false;
+      emit(state.copyWith(error: true, buffering: false, playing: false));
     }
   }
 
   void _onSnapshot(PlayerSnapshot s) {
-    if (isClosed || !state.active) return;
-    final i = s.index;
-    final current = i != null && i < _queue.length ? _queue[i] : state.current;
+    if (isClosed || !state.active || _loading) return;
     if (s.completed) {
-      emit(state.copyWith(playing: false, buffering: false));
+      if (_ended) return;
+      _ended = true;
+      unawaited(_onQueueEnd());
       return;
     }
+    _ended = false;
+    final i = s.index;
+    final current = i != null && i < _queue.length ? _queue[i] : state.current;
     emit(state.copyWith(current: () => current, playing: s.playing, buffering: s.buffering));
+  }
+
+  /// Repeats the surah, moves to the next one, or stops.
+  Future<void> _onQueueEnd() async {
+    final surah = state.surah!;
+    if (!_single) {
+      if (state.surahRepeat == RecitationState.endless || state.pass < state.surahRepeat) {
+        return _restart(pass: state.pass + 1);
+      }
+      if (state.autoNext && surah < _surahCount) return _start(surah + 1);
+    }
+    emit(state.copyWith(playing: false, buffering: false));
+  }
+
+  /// Plays the surah again from its top, reusing the queue when it is whole.
+  Future<void> _restart({required int pass}) async {
+    final first = _queue.first;
+    if (first != null && first.ayah != 1) return _start(state.surah!, pass: pass);
+    final run = _run;
+    emit(state.copyWith(pass: pass, current: () => first));
+    await _player.seekToIndex(0);
+    if (run == _run) await _player.play();
   }
 
   Future<void> toggle() async {
     if (!state.active) return;
-    state.playing ? await _player.pause() : await _player.play();
+    if (state.playing) return _player.pause();
+    if (_ended) {
+      if (!_single) return _restart(pass: 1);
+      await _player.seekToIndex(0);
+    }
+    await _player.play();
   }
 
   Future<void> next() => _step(1);
@@ -100,19 +154,39 @@ class RecitationCubit extends Cubit<RecitationState> {
     await _player.setRepeatOne(on);
   }
 
+  /// Plays each surah [times] times ([RecitationState.endless] = no limit).
+  Future<void> setSurahRepeat(int times) async {
+    final n = times.clamp(RecitationState.endless, RecitationState.maxSurahRepeat);
+    if (state.repeatOne && n != 1) await toggleRepeat(); // a looping ayah never ends the surah
+    emit(state.copyWith(surahRepeat: n));
+    await _repo.setSurahRepeat(n);
+  }
+
+  Future<void> setAutoNext(bool on) async {
+    emit(state.copyWith(autoNext: on));
+    await _repo.setAutoNext(on);
+  }
+
   Future<void> setReciter(Reciter reciter) async {
     if (reciter == state.reciter) return;
     await _repo.setReciter(reciter);
     final resume = state.active ? state.current : null;
     final surah = state.surah;
     emit(state.copyWith(reciter: reciter));
-    if (surah != null) await playSurah(surah, fromAyah: resume?.ayah ?? 1);
+    if (surah != null) await _start(surah, fromAyah: resume?.ayah ?? 1, pass: state.pass);
   }
 
   Future<void> stop() async {
-    await _player.stop();
+    _run++;
+    _loading = false;
     _queue = const [];
-    emit(RecitationState(reciter: state.reciter, repeatOne: state.repeatOne));
+    emit(RecitationState(
+      reciter: state.reciter,
+      repeatOne: state.repeatOne,
+      surahRepeat: state.surahRepeat,
+      autoNext: state.autoNext,
+    ));
+    await _player.stop();
   }
 
   @override

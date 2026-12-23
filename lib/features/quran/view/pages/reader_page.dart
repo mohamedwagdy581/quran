@@ -12,6 +12,7 @@ import '../../../../core/utils/arabic_text.dart';
 import '../../../../core/utils/load_status.dart';
 import '../../domain/models/ayah.dart';
 import '../../../recitation/view/cubit/recitation_cubit.dart';
+import '../../../recitation/view/cubit/recitation_state.dart';
 import '../../../share_image/ayah_image_sheet.dart';
 import '../../../tafsir/view/tafsir_sheet.dart';
 import '../../../recitation/view/widgets/player_bar.dart';
@@ -118,15 +119,25 @@ class _ReaderView extends StatelessWidget {
     final state = context.watch<ReaderCubit>().state;
     final mode = context.select((AppSettingsCubit c) => c.state.readingMode);
     final playing = context.select((RecitationCubit c) => c.state.active ? c.state.current : null);
-    return Scaffold(
-      appBar: const ReaderAppBar(),
-      bottomNavigationBar: const PlayerBar(),
-      body: AppDataRegion(
-        loading: state.status == LoadStatus.loading || state.status == LoadStatus.initial,
-        error: state.status == LoadStatus.failure ? 'حصلت مشكلة في فتح السورة' : null,
-        child: mode == ReadingMode.verses
-            ? VersesSection(onAyahTap: (a) => _showActions(context, a), playing: playing)
-            : MushafSection(onAyahTap: (a) => _showActions(context, a), playing: playing),
+    return BlocListener<RecitationCubit, RecitationState>(
+      // Verses mode shows one surah: open the next one when auto-next moves on.
+      // (Mushaf mode follows page by page on its own.)
+      listenWhen: (old, now) =>
+          mode == ReadingMode.verses &&
+          now.surah != null &&
+          old.surah != now.surah &&
+          old.surah == context.read<ReaderCubit>().state.surah?.number,
+      listener: (context, s) => context.read<ReaderCubit>().load(s.surah!),
+      child: Scaffold(
+        appBar: const ReaderAppBar(),
+        bottomNavigationBar: const PlayerBar(),
+        body: AppDataRegion(
+          loading: state.status == LoadStatus.loading || state.status == LoadStatus.initial,
+          error: state.status == LoadStatus.failure ? 'حصلت مشكلة في فتح السورة' : null,
+          child: mode == ReadingMode.verses
+              ? VersesSection(onAyahTap: (a) => _showActions(context, a), playing: playing)
+              : MushafSection(onAyahTap: (a) => _showActions(context, a), playing: playing),
+        ),
       ),
     );
   }

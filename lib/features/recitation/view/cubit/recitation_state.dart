@@ -12,8 +12,15 @@ class RecitationState extends Equatable {
     this.playing = false,
     this.buffering = false,
     this.repeatOne = false,
+    this.surahRepeat = 1,
+    this.pass = 1,
+    this.autoNext = false,
     this.error = false,
   });
+
+  /// [surahRepeat] value that loops the surah until stopped.
+  static const endless = 0;
+  static const maxSurahRepeat = 99;
 
   final Reciter reciter;
 
@@ -25,7 +32,18 @@ class RecitationState extends Equatable {
   final AyahRef? current;
   final bool playing;
   final bool buffering;
+
+  /// Loop the current ayah.
   final bool repeatOne;
+
+  /// Times each surah is played ([endless] = no limit).
+  final int surahRepeat;
+
+  /// Which play-through of the surah this is, from 1.
+  final int pass;
+
+  /// Continue to the next surah once this one (and its repeats) ends.
+  final bool autoNext;
 
   /// Last action failed (usually no internet for an undownloaded surah).
   final bool error;
@@ -40,6 +58,9 @@ class RecitationState extends Equatable {
     bool? playing,
     bool? buffering,
     bool? repeatOne,
+    int? surahRepeat,
+    int? pass,
+    bool? autoNext,
     bool? error,
   }) {
     return RecitationState(
@@ -50,10 +71,16 @@ class RecitationState extends Equatable {
       playing: playing ?? this.playing,
       buffering: buffering ?? this.buffering,
       repeatOne: repeatOne ?? this.repeatOne,
+      surahRepeat: surahRepeat ?? this.surahRepeat,
+      pass: pass ?? this.pass,
+      autoNext: autoNext ?? this.autoNext,
       error: error ?? this.error,
     );
   }
 
   @override
-  List<Object?> get props => [reciter, surah, surahName, current, playing, buffering, repeatOne, error];
+  List<Object?> get props => [
+        reciter, surah, surahName, current, playing, buffering, //
+        repeatOne, surahRepeat, pass, autoNext, error,
+      ];
 }

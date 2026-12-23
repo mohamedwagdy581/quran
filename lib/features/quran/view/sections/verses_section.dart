@@ -46,7 +46,8 @@ class _VersesSectionState extends State<VersesSection> {
   void didUpdateWidget(VersesSection old) {
     super.didUpdateWidget(old);
     final p = widget.playing;
-    if (p != null && p != old.playing && _scroll.isAttached) {
+    final shown = context.read<ReaderCubit>().state.surah?.number;
+    if (p != null && p != old.playing && p.surah == shown && _scroll.isAttached) {
       _scroll.scrollTo(index: p.ayah, duration: const Duration(milliseconds: 350), alignment: .25);
     }
   }

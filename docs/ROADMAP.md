@@ -103,10 +103,10 @@ Notes:
 | 9.4 | Signed AAB, store listing (screenshots from the prototype screens), internal testing track | 🟡 release AAB builds (debug-signed until `key.properties` exists); listing text in `docs/RELEASE.md`; upload key, screenshots and Play upload are with the owner |
 
 ## Plan 10 — Closed-testing update 1.0.2+3 (around 2026-12-22, day 7)
-- [ ] Search results: each ayah row in its own card/container so rows read as separate tap targets.
-- [ ] Surah repeat: loop the current surah; optional user-chosen repeat count (e.g. 2×).
-- [ ] Morning azkar: add «اللهم صلِّ على سيدنا محمد» ×10.
-- [ ] Auto-next: after the surah (and its repeats) finishes, continue to the next surah.
+- [x] Search results: each surah/ayah in its own card.
+- [x] Surah repeat: 1–99 times or endless, chosen in the player's repeat sheet; remembered.
+- [x] Morning azkar salawat ×10: already there (item 22, «اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ على نَبِيِّنَا مُحمَّد»), so nothing was added.
+- [x] Auto-next: optional (off by default); each surah plays its repeats, then the next one starts. The reader follows.
 - Must-haves: repeat-same-surah and auto-next. Custom count is nice-to-have.
 
 ## Ideas — later versions (after 1.0.2)

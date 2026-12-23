@@ -17,6 +17,8 @@ class RecitationRepoImpl implements RecitationRepo {
   final Future<Directory> Function() rootDir;
 
   static const _reciterKey = 'recitation.reciter';
+  static const _surahRepeatKey = 'recitation.surah_repeat';
+  static const _autoNextKey = 'recitation.auto_next';
   static String _downloadsKey(Reciter r) => 'recitation.downloads.${r.id}';
   static const _parallel = 4;
 
@@ -25,6 +27,18 @@ class RecitationRepoImpl implements RecitationRepo {
 
   @override
   Future<void> setReciter(Reciter reciter) => _storage.setString(_reciterKey, reciter.id);
+
+  @override
+  int get surahRepeat => _storage.getInt(_surahRepeatKey) ?? 1;
+
+  @override
+  Future<void> setSurahRepeat(int times) => _storage.setInt(_surahRepeatKey, times);
+
+  @override
+  bool get autoNext => _storage.getBool(_autoNextKey) ?? false;
+
+  @override
+  Future<void> setAutoNext(bool on) => _storage.setBool(_autoNextKey, on);
 
   Future<Directory> _dir(Reciter r) async => Directory('${(await rootDir()).path}/recitations/${r.folder}');
 

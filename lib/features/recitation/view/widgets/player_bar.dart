@@ -6,6 +6,7 @@ import '../../../../core/utils/arabic_text.dart';
 import '../cubit/recitation_cubit.dart';
 import '../cubit/recitation_state.dart';
 import 'reciters_sheet.dart';
+import 'repeat_sheet.dart';
 
 /// Bottom player shown while a recitation is loaded.
 class PlayerBar extends StatelessWidget {
@@ -79,11 +80,18 @@ class PlayerBar extends StatelessWidget {
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'تكرار الآية',
-                isSelected: s.repeatOne,
-                selectedIcon: Icon(Icons.repeat_one, color: scheme.primary),
+                tooltip: 'التكرار والتشغيل',
+                isSelected: s.repeatOne || s.surahRepeat != 1 || s.autoNext,
+                selectedIcon: Icon(
+                  s.repeatOne
+                      ? Icons.repeat_one
+                      : s.surahRepeat != 1
+                      ? Icons.repeat_on
+                      : Icons.playlist_play,
+                  color: scheme.primary,
+                ),
                 icon: const Icon(Icons.repeat),
-                onPressed: cubit.toggleRepeat,
+                onPressed: () => RepeatSheet.show(context),
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
@@ -132,8 +140,9 @@ class PlayerBar extends StatelessWidget {
   static String _subtitle(RecitationState s) {
     if (s.error) return 'مفيش اتصال — نزّل السورة الأول';
     final a = s.current;
-    return a == null
-        ? 'سورة ${s.surahName} · البسملة'
-        : 'سورة ${s.surahName} · آية ${ArabicText.digits(a.ayah)}';
+    final at = a == null ? 'البسملة' : 'آية ${ArabicText.digits(a.ayah)}';
+    if (s.surahRepeat <= 1) return 'سورة ${s.surahName} · $at';
+    // The pass comes first so a long surah name cannot cut it off.
+    return '${ArabicText.digits(s.pass)} من ${ArabicText.digits(s.surahRepeat)} · ${s.surahName} · $at';
   }
 }
