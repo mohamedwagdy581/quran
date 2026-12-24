@@ -141,8 +141,8 @@ class PlayerBar extends StatelessWidget {
     if (s.error) return 'مفيش اتصال — نزّل السورة الأول';
     final a = s.current;
     final at = a == null ? 'البسملة' : 'آية ${ArabicText.digits(a.ayah)}';
-    if (s.surahRepeat <= 1) return 'سورة ${s.surahName} · $at';
+    if (s.repeats <= 1) return 'سورة ${s.surahName} · $at';
     // The pass comes first so a long surah name cannot cut it off.
-    return '${ArabicText.digits(s.pass)} من ${ArabicText.digits(s.surahRepeat)} · ${s.surahName} · $at';
+    return '${ArabicText.digits(s.pass)} من ${ArabicText.digits(s.repeats)} · ${s.surahName} · $at';
   }
 }

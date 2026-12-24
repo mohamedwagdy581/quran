@@ -228,8 +228,31 @@ void main() {
       expect(cubit.state.pass, 2);
     });
 
-    test('plays the surah twice, then the next one twice', () async {
+    test('repeats only the chosen surah; the ones after it play once', () async {
       await cubit.setSurahRepeat(2);
+      await cubit.setAutoNext(true);
+      await cubit.playSurah(1);
+      await finish();
+      expect((cubit.state.surah, cubit.state.pass, cubit.state.repeats), (1, 2, 2));
+      await finish();
+      expect((cubit.state.surah, cubit.state.pass, cubit.state.repeats), (2, 1, 1));
+      await cubit.setReciter(Reciter.byId('minshawy'));
+      expect(cubit.state.repeats, 1);
+      await finish();
+      expect((cubit.state.surah, cubit.state.pass, cubit.state.repeats), (3, 1, 1));
+
+      // A surah the user picks, or a count set while listening, repeats again.
+      await cubit.setSurahRepeat(3);
+      expect(cubit.state.repeats, 3);
+      await finish();
+      expect((cubit.state.surah, cubit.state.pass), (3, 2));
+      await cubit.playSurah(112);
+      expect(cubit.state.repeats, 3);
+    });
+
+    test('repeat-each plays the surah twice, then the next one twice', () async {
+      await cubit.setSurahRepeat(2);
+      await cubit.setRepeatEach(true);
       await cubit.setAutoNext(true);
       await cubit.playSurah(112);
       await finish();
@@ -280,9 +303,11 @@ void main() {
     test('options are remembered', () async {
       await cubit.setSurahRepeat(4);
       await cubit.setAutoNext(true);
+      await cubit.setRepeatEach(true);
       final again = RecitationCubit(repo(), quran, FakePlayer());
       expect(again.state.surahRepeat, 4);
       expect(again.state.autoNext, isTrue);
+      expect(again.state.repeatEach, isTrue);
       await again.close();
     });
   });

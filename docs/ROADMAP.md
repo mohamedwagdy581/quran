@@ -116,6 +116,7 @@ Notes:
   - Full adhan / takbir choices are hidden until `Muezzin.all` has recordings we may ship.
 - [x] Tafsir source shows its QuranEnc version.
 - [x] iOS: player froze after the second pass of a repeated surah (engine stuck on `completed`); real-audio test in `integration_test/recitation_audio_test.dart`.
+- [x] Surah repeat applies to the chosen surah only; «كرر كل السور بنفس العدد» repeats the following ones too (off by default).
 - [ ] Bundled muezzins: old Egyptian recordings (user is choosing); Nasser Al-Qatami only with his permission.
 
 ## Plan 12 — QuranEnc translations

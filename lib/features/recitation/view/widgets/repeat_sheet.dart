@@ -80,6 +80,18 @@ class RepeatSheet extends StatelessWidget {
               value: s.autoNext && !endless,
               onChanged: endless ? null : cubit.setAutoNext,
             ),
+            if (s.autoNext && !endless && count > 1)
+              SwitchListTile(
+                secondary: const Icon(Icons.repeat_on_outlined),
+                title: const Text('كرر كل السور بنفس العدد'),
+                subtitle: Text(
+                  s.repeatEach
+                      ? 'كل سورة هتشتغل ${countLabel(count)}'
+                      : 'التكرار للسورة اللي اخترتها بس، واللي بعدها مرة واحدة',
+                ),
+                value: s.repeatEach,
+                onChanged: cubit.setRepeatEach,
+              ),
             const Divider(),
             SwitchListTile(
               secondary: const Icon(Icons.repeat_one),

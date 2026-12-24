@@ -46,9 +46,16 @@ void main() {
     expect(find.text('مرتين'), findsOneWidget);
     expect(find.textContaining('١ من ٢'), findsOneWidget); // player bar
 
+    expect(find.text('كرر كل السور بنفس العدد'), findsNothing);
     await tester.tap(find.text('كمّل على السورة اللي بعدها'));
     await tester.pump();
     expect(cubit.state.autoNext, isTrue);
+    expect(cubit.state.repeatEach, isFalse);
+
+    await tester.tap(find.text('كرر كل السور بنفس العدد'));
+    await tester.pump();
+    expect(cubit.state.repeatEach, isTrue);
+    expect(find.text('كل سورة هتشتغل مرتين'), findsOneWidget);
 
     await tester.tap(find.text('كرر السورة من غير توقف'));
     await tester.pump();

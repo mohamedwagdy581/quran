@@ -14,7 +14,12 @@ import 'recitation_state.dart';
 /// the user moves between screens.
 class RecitationCubit extends Cubit<RecitationState> {
   RecitationCubit(this._repo, this._quran, this._player)
-      : super(RecitationState(reciter: _repo.reciter, surahRepeat: _repo.surahRepeat, autoNext: _repo.autoNext)) {
+      : super(RecitationState(
+          reciter: _repo.reciter,
+          surahRepeat: _repo.surahRepeat,
+          autoNext: _repo.autoNext,
+          repeatEach: _repo.repeatEach,
+        )) {
     _sub = _player.snapshots.listen(_onSnapshot);
   }
 
@@ -47,7 +52,7 @@ class RecitationCubit extends Cubit<RecitationState> {
   /// Plays one ayah only.
   Future<void> playAyah(AyahRef ref) => _start(ref.surah, fromAyah: ref.ayah, single: true);
 
-  Future<void> _start(int surah, {int fromAyah = 1, bool single = false, int pass = 1}) async {
+  Future<void> _start(int surah, {int fromAyah = 1, bool single = false, int pass = 1, bool onward = false}) async {
     final run = ++_run;
     final info = await _quran.getSurah(surah);
     final r = state.reciter;
@@ -78,6 +83,7 @@ class RecitationCubit extends Cubit<RecitationState> {
       surahName: info.nameAr,
       current: () => queue.first,
       pass: pass,
+      onward: onward,
       buffering: true,
       error: false,
     ));
@@ -112,10 +118,10 @@ class RecitationCubit extends Cubit<RecitationState> {
   Future<void> _onQueueEnd() async {
     final surah = state.surah!;
     if (!_single) {
-      if (state.surahRepeat == RecitationState.endless || state.pass < state.surahRepeat) {
+      if (state.repeats == RecitationState.endless || state.pass < state.repeats) {
         return _restart(pass: state.pass + 1);
       }
-      if (state.autoNext && surah < _surahCount) return _start(surah + 1);
+      if (state.autoNext && surah < _surahCount) return _start(surah + 1, onward: true);
     }
     emit(state.copyWith(playing: false, buffering: false));
   }
@@ -123,7 +129,7 @@ class RecitationCubit extends Cubit<RecitationState> {
   /// Plays the surah again from its top, reusing the queue when it is whole.
   Future<void> _restart({required int pass}) async {
     final first = _queue.first;
-    if (first != null && first.ayah != 1) return _start(state.surah!, pass: pass);
+    if (first != null && first.ayah != 1) return _start(state.surah!, pass: pass, onward: state.onward);
     final run = _run;
     emit(state.copyWith(pass: pass, current: () => first));
     await _player.seekToIndex(0);
@@ -154,11 +160,12 @@ class RecitationCubit extends Cubit<RecitationState> {
     await _player.setRepeatOne(on);
   }
 
-  /// Plays each surah [times] times ([RecitationState.endless] = no limit).
+  /// Plays the current or next chosen surah [times] times
+  /// ([RecitationState.endless] = no limit).
   Future<void> setSurahRepeat(int times) async {
     final n = times.clamp(RecitationState.endless, RecitationState.maxSurahRepeat);
     if (state.repeatOne && n != 1) await toggleRepeat(); // a looping ayah never ends the surah
-    emit(state.copyWith(surahRepeat: n));
+    emit(state.copyWith(surahRepeat: n, onward: false));
     await _repo.setSurahRepeat(n);
   }
 
@@ -167,13 +174,18 @@ class RecitationCubit extends Cubit<RecitationState> {
     await _repo.setAutoNext(on);
   }
 
+  Future<void> setRepeatEach(bool on) async {
+    emit(state.copyWith(repeatEach: on));
+    await _repo.setRepeatEach(on);
+  }
+
   Future<void> setReciter(Reciter reciter) async {
     if (reciter == state.reciter) return;
     await _repo.setReciter(reciter);
     final resume = state.active ? state.current : null;
     final surah = state.surah;
     emit(state.copyWith(reciter: reciter));
-    if (surah != null) await _start(surah, fromAyah: resume?.ayah ?? 1, pass: state.pass);
+    if (surah != null) await _start(surah, fromAyah: resume?.ayah ?? 1, pass: state.pass, onward: state.onward);
   }
 
   Future<void> stop() async {
@@ -185,6 +197,7 @@ class RecitationCubit extends Cubit<RecitationState> {
       repeatOne: state.repeatOne,
       surahRepeat: state.surahRepeat,
       autoNext: state.autoNext,
+      repeatEach: state.repeatEach,
     ));
     await _player.stop();
   }

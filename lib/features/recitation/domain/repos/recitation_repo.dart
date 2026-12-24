@@ -7,13 +7,17 @@ abstract interface class RecitationRepo {
   Reciter get reciter;
   Future<void> setReciter(Reciter reciter);
 
-  /// Times each surah is played; 0 = endless.
+  /// Times the chosen surah is played; 0 = endless.
   int get surahRepeat;
   Future<void> setSurahRepeat(int times);
 
   /// Continue to the next surah when one ends.
   bool get autoNext;
   Future<void> setAutoNext(bool on);
+
+  /// Repeat the surahs that follow too, not only the chosen one.
+  bool get repeatEach;
+  Future<void> setRepeatEach(bool on);
 
   /// Local file if the ayah was downloaded, otherwise the online address.
   Future<Uri> ayahUri(Reciter reciter, int surah, int ayah);

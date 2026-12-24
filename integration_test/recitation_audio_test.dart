@@ -20,7 +20,7 @@ void main() {
   /// Plays [surah] [times] times and follows it into the next surah.
   Future<void> repeatThenNext(int surah, int times) async {
     final cubit = AppDI.recitationCubit;
-    final (repeat, autoNext) = (cubit.state.surahRepeat, cubit.state.autoNext);
+    final (repeat, autoNext, each) = (cubit.state.surahRepeat, cubit.state.autoNext, cubit.state.repeatEach);
     var last = '';
     final log = cubit.stream.listen((s) {
       final line = '${s.surah}:${s.current?.ayah} pass=${s.pass} playing=${s.playing}';
@@ -33,6 +33,7 @@ void main() {
     try {
       await cubit.setSurahRepeat(times);
       await cubit.setAutoNext(true);
+      await cubit.setRepeatEach(false);
       await cubit.playSurah(surah);
       for (var pass = 2; pass <= times; pass++) {
         await until((s) => s.pass == pass && s.current?.ayah == 2);
@@ -42,12 +43,17 @@ void main() {
       await until((s) => s.current?.ayah == 2, seconds: 10);
       await cubit.previous();
       await until((s) => s.current?.ayah == 1, seconds: 10);
+      if (surah == 112) {
+        // The next surah plays once, then moves on.
+        await until((s) => s.surah == 114 && s.current?.ayah == 1);
+      }
       await cubit.toggle();
       expect(cubit.state.playing, isFalse);
     } finally {
       await cubit.stop();
       await cubit.setSurahRepeat(repeat);
       await cubit.setAutoNext(autoNext);
+      await cubit.setRepeatEach(each);
       await log.cancel();
     }
     debugPrint('AUDIO DONE $surah x$times');
