@@ -115,6 +115,7 @@ Notes:
   - Android 10+: copied to MediaStore `Alarms/Warif`, plays in full. iOS: first 29 s converted to `Library/Sounds`.
   - Full adhan / takbir choices are hidden until `Muezzin.all` has recordings we may ship.
 - [x] Tafsir source shows its QuranEnc version.
+- [x] iOS: player froze after the second pass of a repeated surah (engine stuck on `completed`); real-audio test in `integration_test/recitation_audio_test.dart`.
 - [ ] Bundled muezzins: old Egyptian recordings (user is choosing); Nasser Al-Qatami only with his permission.
 
 ## Plan 12 — QuranEnc translations

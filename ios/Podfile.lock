@@ -1,19 +1,25 @@
 PODS:
+  - adhan_sound (1.0.0):
+    - Flutter
   - Flutter (1.0.0)
   - flutter_compass (0.0.1):
     - Flutter
 
 DEPENDENCIES:
+  - adhan_sound (from `.symlinks/plugins/adhan_sound/ios`)
   - Flutter (from `Flutter`)
   - flutter_compass (from `.symlinks/plugins/flutter_compass/ios`)
 
 EXTERNAL SOURCES:
+  adhan_sound:
+    :path: ".symlinks/plugins/adhan_sound/ios"
   Flutter:
     :path: Flutter
   flutter_compass:
     :path: ".symlinks/plugins/flutter_compass/ios"
 
 SPEC CHECKSUMS:
+  adhan_sound: 659747350c1c85da7ca79ddb105bed1e0d8813e0
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   flutter_compass: b236ab69b61545cce89fd58527f401a7587d5cc1
 

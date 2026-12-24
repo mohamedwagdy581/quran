@@ -44,7 +44,15 @@ class JustAudioAyahPlayer implements AyahPlayer {
   Future<void> pause() => _p.pause();
 
   @override
-  Future<void> seekToIndex(int index) => _p.seek(Duration.zero, index: index);
+  Future<void> seekToIndex(int index) async {
+    // On iOS, jumping to another track after the end while still "playing"
+    // leaves the engine reporting `completed` for good, so the next end is
+    // never seen. Pausing around the jump resets it.
+    final resume = _p.playing && _p.processingState == ProcessingState.completed;
+    if (resume) await _p.pause();
+    await _p.seek(Duration.zero, index: index);
+    if (resume) await play();
+  }
 
   @override
   Future<void> setRepeatOne(bool on) => _p.setLoopMode(on ? LoopMode.one : LoopMode.off);
