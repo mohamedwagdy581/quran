@@ -122,9 +122,17 @@ Notes:
 - [ ] iPhone: muezzins are hidden (`Muezzin.supported`) until IslamHouse agrees to cutting under 30 s. Takbir-only alerts need the same agreement.
 - [ ] Nasser Al-Qatami: not on IslamHouse, needs his own permission.
 
-## Plan 12 — QuranEnc translations
-- QuranEnc/IslamHouse allowed API use by email (Dec 2026) while the app is free and ad-free.
-- Show translation name and version where it appears; check versions before each release.
+## Plan 12 — 1.0.4+5
+- [x] Mushaf page styles: «وارِف» (default, unchanged) and «مزخرف», a full page inside our own ornamented frame. Chosen in Settings or from the reader's palette button.
+- [x] QuranEnc translations: English, French, Urdu, Indonesian, Turkish. Off by default, downloaded per surah, with footnotes and credit.
+  - Allowed by email (Dec 2026) while the app is free and ad-free. `tool/check_quranenc.sh` checks the versions before each release.
+- [x] Reader: the أ− / أ+ buttons take the bar's text colour (they were nearly black on green).
+- Known: a translation that finishes downloading while the user scrolls can shift the ayah being read, once per surah.
+
+## Plan 13 — 1.0.5 «مصحف التجويد»
+- The ornamented page with tajweed colours. Must not show in the app before a qualified reviewer approves it.
+- Source: `cpfair/quran-tajweed` (CC BY 4.0, credit needed). It has no tafkheem. Our own colours, not those of any printed mushaf.
+- [ ] Find a qualified tajweed reviewer (owner).
 
 ## Ideas — later versions (after 1.0.2)
 - [ ] Stories of the prophets (قصص الأنبياء): text and/or audio.
