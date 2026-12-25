@@ -24,7 +24,7 @@
 ## الاتصال بالإنترنت
 يتصل التطبيق بالإنترنت فقط عندما تطلب ذلك:
 - **EveryAyah.com**: لتشغيل أو تحميل تلاوة آية أو سورة.
-- **QuranEnc.com**: لتحميل التفسير أول مرة تفتح تفسير سورة.
+- **QuranEnc.com**: لتحميل التفسير أول مرة تفتح تفسير سورة، ولو اخترت ترجمة: لتحميل ترجمة كل سورة أول مرة تفتحها.
 - **IslamHouse.com**: للاستماع إلى أذان مؤذن أو تحميله.
 
 لا نرسل إلى هذه الخدمات أي بيانات عنك، وإنما رقم السورة أو الآية أو التسجيل المطلوب فقط.
@@ -45,11 +45,11 @@ Last updated: 25 December 2026
 The app has no accounts, ads, analytics or tracking. It does not collect, sell or share personal data.
 
 - **Stored on your device only:** reading position, bookmarks, khatma progress, tasbeeh and azkar counts, settings,
-  and the recitations or tafsir you download. Uninstalling the app deletes them.
+  and the recitations, tafsir or translations you download. Uninstalling the app deletes them.
 - **Location:** approximate (city level) location is used on the device only, to calculate prayer times and the qibla direction.
   It is never sent to any server. You can pick your city by hand instead.
   "Nearest mosque" opens Google Maps, which works under Google's own policy.
 - **Notifications:** adhan, daily wird and azkar reminders are scheduled locally. You can turn them off in Settings.
-- **Network:** the app contacts EveryAyah.com (recitation audio), QuranEnc.com (tafsir) and IslamHouse.com (adhan recordings) only when you ask for that content.
+- **Network:** the app contacts EveryAyah.com (recitation audio), QuranEnc.com (tafsir, and translations if you turn them on) and IslamHouse.com (adhan recordings) only when you ask for that content.
   Only the number of the surah, ayah or recording is sent. Like any website, those servers see your IP address.
 - **Contact:** mohamedwagdy4153@gmail.com

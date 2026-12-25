@@ -93,6 +93,7 @@ class _SourcesSheet extends StatelessWidget {
   static final _sources = [
     ('نص المصحف وخطه', 'مجمع الملك فهد لطباعة المصحف الشريف — رواية حفص عن عاصم', null),
     ('التفسير', 'المختصر في تفسير القرآن الكريم — مركز تفسير للدراسات القرآنية، منشور على QuranEnc.com بدون تعديل', 'https://quranenc.com'),
+    ('الترجمات', 'ترجمات معاني القرآن الكريم منشورة على QuranEnc.com بدون تعديل، واسم كل ترجمة وإصدارها مكتوبين معاها', 'https://quranenc.com'),
     ('التلاوات', 'تسجيلات آية آية من EveryAyah.com', 'https://everyayah.com'),
     if (Muezzin.supported)
       ('الأذان', 'تسجيلات المؤذنين من IslamHouse.com، منشورة بإذنهم وبدون تعديل', Muezzin.sourceUrl),
