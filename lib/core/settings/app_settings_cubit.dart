@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/translation/domain/translation.dart';
 import '../storage/prefs_storage.dart';
 import 'app_settings_state.dart';
 
@@ -16,6 +17,7 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
   static const _kFontSize = 'settings.quran_font_size';
   static const _kReadingMode = 'settings.reading_mode';
   static const _kMushafStyle = 'settings.mushaf_style';
+  static const _kTranslation = 'settings.translation';
 
   void _load() {
     final theme = ThemeMode.values.asNameMap()[_storage.getString(_kThemeMode)];
@@ -25,6 +27,7 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
       themeMode: theme,
       readingMode: mode,
       mushafStyle: MushafStyle.values.asNameMap()[_storage.getString(_kMushafStyle)],
+      translation: () => Translation.values.asNameMap()[_storage.getString(_kTranslation)],
       quranFontSize: size?.clamp(
         AppSettingsState.minFontSize,
         AppSettingsState.maxFontSize,
@@ -50,6 +53,14 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
   Future<void> setMushafStyle(MushafStyle style) async {
     emit(state.copyWith(mushafStyle: style));
     await _storage.setString(_kMushafStyle, style.name);
+  }
+
+  /// Null turns translations off.
+  Future<void> setTranslation(Translation? translation) async {
+    emit(state.copyWith(translation: () => translation));
+    translation == null
+        ? await _storage.remove(_kTranslation)
+        : await _storage.setString(_kTranslation, translation.name);
   }
 
   Future<void> resetQuranFont() => setQuranFontSize(AppSettingsState.defaultFontSize);

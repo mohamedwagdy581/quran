@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quran/core/settings/app_settings_cubit.dart';
 import 'package:quran/core/settings/app_settings_state.dart';
 import 'package:quran/core/storage/prefs_storage.dart';
+import 'package:quran/features/translation/domain/translation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<PrefsStorage> _storage([Map<String, Object> values = const {}]) {
@@ -55,5 +56,18 @@ void main() {
 
     final unknown = AppSettingsCubit(await _storage({'settings.mushaf_style': 'tajweed'}));
     expect(unknown.state.mushafStyle, MushafStyle.warif);
+  });
+
+  test('translation is off by default, persists, and can be turned off again', () async {
+    final storage = await _storage();
+    final cubit = AppSettingsCubit(storage);
+    expect(cubit.state.translation, isNull);
+    await cubit.setTranslation(Translation.french);
+    await cubit.setQuranFontSize(30);
+    expect(cubit.state.translation, Translation.french);
+    expect(AppSettingsCubit(storage).state.translation, Translation.french);
+    await cubit.setTranslation(null);
+    expect(cubit.state.translation, isNull);
+    expect(AppSettingsCubit(storage).state.translation, isNull);
   });
 }

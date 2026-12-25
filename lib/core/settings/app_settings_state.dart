@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/translation/domain/translation.dart';
+
 enum ReadingMode { verses, mushaf }
 
 /// Look of a page in mushaf mode.
@@ -12,6 +14,7 @@ class AppSettingsState extends Equatable {
     required this.quranFontSize,
     required this.readingMode,
     required this.mushafStyle,
+    this.translation,
   });
 
   static const minFontSize = 20.0;
@@ -36,20 +39,25 @@ class AppSettingsState extends Equatable {
   /// Page look in mushaf mode.
   final MushafStyle mushafStyle;
 
+  /// Shown under each ayah in verses mode; null when translations are off.
+  final Translation? translation;
+
   AppSettingsState copyWith({
     ThemeMode? themeMode,
     double? quranFontSize,
     ReadingMode? readingMode,
     MushafStyle? mushafStyle,
+    Translation? Function()? translation,
   }) {
     return AppSettingsState(
       themeMode: themeMode ?? this.themeMode,
       quranFontSize: quranFontSize ?? this.quranFontSize,
       readingMode: readingMode ?? this.readingMode,
       mushafStyle: mushafStyle ?? this.mushafStyle,
+      translation: translation == null ? this.translation : translation(),
     );
   }
 
   @override
-  List<Object?> get props => [themeMode, quranFontSize, readingMode, mushafStyle];
+  List<Object?> get props => [themeMode, quranFontSize, readingMode, mushafStyle, translation];
 }

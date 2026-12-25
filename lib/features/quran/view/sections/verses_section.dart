@@ -3,10 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../../../../core/settings/app_settings_cubit.dart';
+import '../../../../core/settings/app_settings_state.dart';
 import '../../../../core/ui/app_spacing.dart';
+import '../../../translation/domain/translation.dart';
+import '../../../translation/view/translation_cubit.dart';
 import '../../domain/models/ayah.dart';
 import '../../domain/models/ayah_ref.dart';
 import '../cubit/reader_cubit.dart';
+import '../cubit/reader_state.dart';
 import '../widgets/ayah_tile.dart';
 import '../widgets/surah_header.dart';
 
@@ -34,6 +38,13 @@ class _VersesSectionState extends State<VersesSection> {
   void initState() {
     super.initState();
     _positions.itemPositions.addListener(_onScroll);
+    _loadTranslation();
+  }
+
+  void _loadTranslation() {
+    final surah = context.read<ReaderCubit>().state.surah;
+    if (surah == null) return;
+    context.read<TranslationCubit>().load(context.read<AppSettingsCubit>().state.translation, surah.number);
   }
 
   @override
@@ -64,11 +75,16 @@ class _VersesSectionState extends State<VersesSection> {
   Widget build(BuildContext context) {
     final state = context.watch<ReaderCubit>().state;
     final fontSize = context.select((AppSettingsCubit c) => c.state.quranFontSize);
+    final language = context.select((AppSettingsCubit c) => c.state.translation);
     final surah = state.surah!;
     final focus = state.focus;
     final anchor = state.anchor;
     final start = anchor != null && anchor.surah == surah.number ? anchor.ayah : 0;
-    return ScrollablePositionedList.builder(
+    // What is loaded may still belong to the language or surah before.
+    final loaded = context.watch<TranslationCubit>().state;
+    final translation =
+        loaded.translation == language && loaded.surah == surah.number ? loaded : const TranslationState();
+    final list = ScrollablePositionedList.builder(
       key: PageStorageKey('verses-${surah.number}'),
       itemScrollController: _scroll,
       itemPositionsListener: _positions,
@@ -80,10 +96,17 @@ class _VersesSectionState extends State<VersesSection> {
         if (i == 0) {
           return Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: SurahHeader(surah: surah, basmala: state.basmala, fontSize: fontSize),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SurahHeader(surah: surah, basmala: state.basmala, fontSize: fontSize),
+                if (language != null) _TranslationStatus(language: language, state: translation),
+              ],
+            ),
           );
         }
         final ayah = state.ayahs[i - 1];
+        final translated = translation.ayahs[ayah.number];
         return AyahTile(
           ayah: ayah,
           fontSize: fontSize,
@@ -91,8 +114,64 @@ class _VersesSectionState extends State<VersesSection> {
           highlighted: focus == ayah.ref,
           playing: widget.playing == ayah.ref,
           onTap: () => widget.onAyahTap(ayah),
+          translation: translated == null
+              ? null
+              : Text(
+                  translated.text,
+                  textDirection: language!.direction,
+                  style: TextStyle(fontSize: 15, height: 1.6, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                ),
         );
       },
+    );
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<AppSettingsCubit, AppSettingsState>(
+          listenWhen: (old, now) => old.translation != now.translation,
+          listener: (_, _) => _loadTranslation(),
+        ),
+        BlocListener<ReaderCubit, ReaderState>(
+          listenWhen: (old, now) => old.surah != now.surah,
+          listener: (_, _) => _loadTranslation(),
+        ),
+      ],
+      child: list,
+    );
+  }
+}
+
+/// Under the surah title: the source, and how the download is going.
+class _TranslationStatus extends StatelessWidget {
+  const _TranslationStatus({required this.language, required this.state});
+
+  final Translation language;
+  final TranslationState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant);
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: Column(
+        children: [
+          Text(language.credit, textAlign: TextAlign.center, textDirection: TextDirection.ltr, style: muted),
+          if (state.loading)
+            const Padding(
+              padding: EdgeInsets.only(top: AppSpacing.sm),
+              child: LinearProgressIndicator(minHeight: 2, semanticsLabel: 'الترجمة بتتحمّل'),
+            ),
+          if (state.failed)
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacing.sm,
+              children: [
+                Text('الترجمة ماتحمّلتش', style: muted.copyWith(fontSize: 13)),
+                TextButton(onPressed: context.read<TranslationCubit>().retry, child: const Text('حاول تاني')),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }

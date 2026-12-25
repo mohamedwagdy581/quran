@@ -13,6 +13,7 @@ class AyahTile extends StatelessWidget {
     required this.highlighted,
     required this.playing,
     required this.onTap,
+    this.translation,
   });
 
   final Ayah ayah;
@@ -21,6 +22,9 @@ class AyahTile extends StatelessWidget {
   final bool highlighted;
   final bool playing;
   final VoidCallback onTap;
+
+  /// Shown under the ayah.
+  final Widget? translation;
 
   @override
   Widget build(BuildContext context) {
@@ -47,10 +51,16 @@ class AyahTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text(
-                    ayah.text,
-                    textAlign: TextAlign.start,
-                    style: TextStyle(fontFamily: AppText.quranFont, fontSize: fontSize, height: 1.9),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        ayah.text,
+                        textAlign: TextAlign.start,
+                        style: TextStyle(fontFamily: AppText.quranFont, fontSize: fontSize, height: 1.9),
+                      ),
+                      ?translation,
+                    ],
                   ),
                 ),
                 if (bookmarked)

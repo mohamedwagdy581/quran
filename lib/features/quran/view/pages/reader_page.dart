@@ -15,6 +15,8 @@ import '../../../recitation/view/cubit/recitation_cubit.dart';
 import '../../../recitation/view/cubit/recitation_state.dart';
 import '../../../share_image/ayah_image_sheet.dart';
 import '../../../tafsir/view/tafsir_sheet.dart';
+import '../../../translation/view/translation_cubit.dart';
+import '../../../translation/view/translation_sheet.dart';
 import '../../../recitation/view/widgets/player_bar.dart';
 import '../cubit/reader_cubit.dart';
 import '../sections/mushaf_section.dart';
@@ -36,13 +38,16 @@ class ReaderPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) {
-        final cubit = ReaderCubit(AppDI.quranRepo, AppDI.readingRepo);
-        final p = page;
-        p == null ? cubit.load(surah, ayah: ayah) : cubit.loadPage(p);
-        return cubit;
-      },
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) {
+          final cubit = ReaderCubit(AppDI.quranRepo, AppDI.readingRepo);
+          final p = page;
+          p == null ? cubit.load(surah, ayah: ayah) : cubit.loadPage(p);
+          return cubit;
+        }),
+        BlocProvider(create: (_) => TranslationCubit(AppDI.translationRepo)),
+      ],
       child: const _ReaderView(),
     );
   }
@@ -58,6 +63,7 @@ class _ReaderView extends StatelessWidget {
   void _showActions(BuildContext context, Ayah ayah) {
     final cubit = context.read<ReaderCubit>()..select(ayah);
     final surahName = cubit.state.surahs[ayah.surahNumber - 1].nameAr;
+    final translation = context.read<AppSettingsCubit>().state.translation;
     final marked = cubit.state.bookmarks.contains(ayah.ref);
 
     showModalBottomSheet<void>(
@@ -83,6 +89,12 @@ class _ReaderView extends StatelessWidget {
             label: 'تفسير',
             onTap: () => TafsirSheet.show(context, ayah, surahName),
           ),
+          if (translation != null)
+            AyahAction(
+              icon: Icons.translate,
+              label: 'ترجمة',
+              onTap: () => TranslationSheet.show(context, ayah, surahName, translation),
+            ),
           AyahAction(
             icon: Icons.image_outlined,
             label: 'صورة',
