@@ -4,6 +4,11 @@
 `pubspec.yaml` → `version: <name>+<build>`. Raise the build number on every upload
 (Play rejects a versionCode it has seen; if an older version of this package is already on Play, start above its versionCode).
 
+## Before every release
+QuranEnc lets us show its texts while the app is free and ad-free, and asks us to keep them current:
+run `tool/check_quranenc.sh`. If a version changed, update it in `lib/features/translation/domain/translation.dart`
+(or `TafsirRepo.version`); translations are downloaded again by themselves.
+
 ## Android — signed AAB
 1. Upload keystore (never committed; `android/.gitignore` ignores `key.properties`, `*.jks`, `*.keystore`).
    - Existing app on Play: use the same upload key.

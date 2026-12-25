@@ -26,6 +26,8 @@ import '../../features/reminders/data/reminders_repo.dart';
 import '../../features/reminders/domain/reminder.dart';
 import '../../features/tafsir/data/tafsir_repo_impl.dart';
 import '../../features/tafsir/domain/tafsir_repo.dart';
+import '../../features/translation/data/translation_repo_impl.dart';
+import '../../features/translation/domain/translation_repo.dart';
 import '../notifications/local_notifications.dart';
 import '../routing/app_router.dart';
 import '../settings/app_settings_cubit.dart';
@@ -45,6 +47,7 @@ abstract final class AppDI {
   /// App-wide player, so recitation continues across screens.
   static late final RecitationCubit recitationCubit;
   static late final TafsirRepo tafsirRepo;
+  static late final TranslationRepo translationRepo;
   static late final KhatmaRepo khatmaRepo;
   static late final RemindersRepo remindersRepo;
   static late final ReminderScheduler reminderScheduler;
@@ -73,6 +76,7 @@ abstract final class AppDI {
     recitationRepo = RecitationRepoImpl(storage, rootDir: getApplicationDocumentsDirectory);
     recitationCubit = RecitationCubit(recitationRepo, quranRepo, JustAudioAyahPlayer());
     tafsirRepo = TafsirRepoImpl(rootDir: getApplicationSupportDirectory);
+    translationRepo = TranslationRepoImpl(rootDir: getApplicationSupportDirectory);
     khatmaRepo = KhatmaRepo(storage);
     remindersRepo = RemindersRepo(storage);
     // Tapping a notification opens its screen (khatma, azkar, prayer).
