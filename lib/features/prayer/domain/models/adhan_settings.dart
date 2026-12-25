@@ -1,33 +1,17 @@
 import 'package:equatable/equatable.dart';
 
+import 'muezzin.dart';
 import 'prayer.dart';
 
 /// How a prayer is announced.
 enum AdhanMode {
-  full('أذان كامل', 'صوت الأذان كامل'),
-  takbir('تكبيرة', 'أول الأذان بس (الله أكبر)'),
+  full('أذان بصوت مؤذن', 'الأذان كامل بصوت المؤذن اللي تختاره'),
   custom('أذان من موبايلك', 'اختار أي ملف صوت عندك'),
   notification('إشعار', 'إشعار بصوت الموبايل العادي'),
   silent('صامت', 'إشعار من غير صوت');
 
   const AdhanMode(this.label, this.hint);
   final String label, hint;
-
-  bool get needsAudio => this == full || this == takbir;
-}
-
-/// A muezzin recording bundled with the app.
-///
-/// Files: Android `android/app/src/main/res/raw/<file>.mp3`,
-/// iOS `ios/Runner/<file>.caf` (iOS plays at most 30 s of a notification sound).
-class Muezzin {
-  const Muezzin(this.id, this.name, {required this.fullFile, required this.takbirFile});
-
-  final String id, name, fullFile, takbirFile;
-
-  /// Recordings shipped with the app. Empty until licensed audio is added;
-  /// full/takbir modes stay disabled while it is empty.
-  static const all = <Muezzin>[];
 }
 
 /// A sound file the user picked. [sound] is what the OS plays: a content URI
@@ -50,8 +34,10 @@ class CustomAdhan extends Equatable {
 class AdhanSettings extends Equatable {
   const AdhanSettings({
     this.active = false,
-    this.mode = AdhanMode.notification,
+    this.mode = AdhanMode.full,
     this.muezzinId,
+    this.fajrMuezzinId,
+    this.downloads = const {},
     this.custom,
     this.preAlertMinutes = 0,
     this.perPrayer = const {Prayer.fajr: true, Prayer.dhuhr: true, Prayer.asr: true, Prayer.maghrib: true, Prayer.isha: true},
@@ -62,7 +48,15 @@ class AdhanSettings extends Equatable {
   /// Master switch; turned on after the user allows notifications.
   final bool active;
   final AdhanMode mode;
+
+  /// Null = the bundled muezzin.
   final String? muezzinId;
+
+  /// Null = the same muezzin as the other prayers.
+  final String? fajrMuezzinId;
+
+  /// Downloaded recordings: [Muezzin.id] → the sound the OS plays.
+  final Map<String, String> downloads;
 
   /// Used by [AdhanMode.custom].
   final CustomAdhan? custom;
@@ -73,20 +67,38 @@ class AdhanSettings extends Equatable {
 
   bool isOn(Prayer p) => active && p.hasAdhan && (perPrayer[p] ?? true);
 
-  Muezzin? get muezzin => Muezzin.all.where((m) => m.id == muezzinId).firstOrNull ?? Muezzin.all.firstOrNull;
+  bool isAvailable(Muezzin m) => m.isBundled || downloads.containsKey(m.id);
 
-  /// Mode actually used: audio modes fall back to a plain notification
-  /// when their recording is missing.
+  /// Who calls the adhan; the bundled muezzin when the chosen recording is gone.
+  Muezzin muezzin({bool fajr = false}) {
+    for (final id in [if (fajr) fajrMuezzinId, muezzinId]) {
+      final m = Muezzin.byId(id);
+      if (m != null && isAvailable(m)) return m;
+    }
+    return Muezzin.bundled;
+  }
+
+  /// Mode actually used: falls back to a plain notification when the sound
+  /// cannot be played.
   AdhanMode get effectiveMode =>
-      (mode.needsAudio && muezzin == null) || (mode == AdhanMode.custom && custom == null)
+      (mode == AdhanMode.full && !Muezzin.supported) || (mode == AdhanMode.custom && custom == null)
           ? AdhanMode.notification
           : mode;
 
-  AdhanSettings copyWith({bool? active, AdhanMode? mode, String? muezzinId, CustomAdhan? custom, int? preAlertMinutes, Map<Prayer, bool>? perPrayer}) =>
+  /// Without the recording [id].
+  AdhanSettings withoutDownload(String id) => copyWith(
+        downloads: {...downloads}..remove(id),
+        muezzinId: muezzinId == id ? () => null : null,
+        fajrMuezzinId: fajrMuezzinId == id ? () => null : null,
+      );
+
+  AdhanSettings copyWith({bool? active, AdhanMode? mode, String? Function()? muezzinId, String? Function()? fajrMuezzinId, Map<String, String>? downloads, CustomAdhan? custom, int? preAlertMinutes, Map<Prayer, bool>? perPrayer}) =>
       AdhanSettings(
         active: active ?? this.active,
         mode: mode ?? this.mode,
-        muezzinId: muezzinId ?? this.muezzinId,
+        muezzinId: muezzinId != null ? muezzinId() : this.muezzinId,
+        fajrMuezzinId: fajrMuezzinId != null ? fajrMuezzinId() : this.fajrMuezzinId,
+        downloads: downloads ?? this.downloads,
         custom: custom ?? this.custom,
         preAlertMinutes: preAlertMinutes ?? this.preAlertMinutes,
         perPrayer: perPrayer ?? this.perPrayer,
@@ -96,6 +108,8 @@ class AdhanSettings extends Equatable {
         'active': active,
         'mode': mode.name,
         'muezzin': muezzinId,
+        'fajr': fajrMuezzinId,
+        'downloads': downloads,
         'custom': custom?.toJson(),
         'pre': preAlertMinutes,
         'per': {for (final e in perPrayer.entries) e.key.name: e.value},
@@ -105,10 +119,17 @@ class AdhanSettings extends Equatable {
     if (j is! Map) return const AdhanSettings();
     final per = j['per'];
     final pre = j['pre'];
+    final downloads = j['downloads'];
     return AdhanSettings(
       active: j['active'] == true,
       mode: AdhanMode.values.where((m) => m.name == j['mode']).firstOrNull ?? AdhanMode.notification,
       muezzinId: j['muezzin'] is String ? j['muezzin'] as String : null,
+      fajrMuezzinId: j['fajr'] is String ? j['fajr'] as String : null,
+      downloads: {
+        if (downloads is Map)
+          for (final e in downloads.entries)
+            if (e.key is String && e.value is String) e.key as String: e.value as String,
+      },
       custom: CustomAdhan.fromJson(j['custom']),
       preAlertMinutes: pre is int && preAlertChoices.contains(pre) ? pre : 0,
       perPrayer: {
@@ -119,5 +140,5 @@ class AdhanSettings extends Equatable {
   }
 
   @override
-  List<Object?> get props => [active, mode, muezzinId, custom, preAlertMinutes, perPrayer];
+  List<Object?> get props => [active, mode, muezzinId, fajrMuezzinId, downloads, custom, preAlertMinutes, perPrayer];
 }

@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran/core/storage/prefs_storage.dart';
 import 'package:quran/features/prayer/data/repos/prayer_repo_impl.dart';
@@ -7,6 +10,8 @@ import 'package:quran/features/prayer/domain/adhan_sound_picker.dart';
 import 'package:quran/features/prayer/domain/models/adhan_settings.dart';
 import 'package:quran/features/prayer/domain/models/calc_settings.dart';
 import 'package:quran/features/prayer/domain/models/city.dart';
+import 'package:quran/features/prayer/domain/models/muezzin.dart';
+import 'package:quran/features/prayer/domain/muezzin_sounds.dart';
 import 'package:quran/features/prayer/domain/models/prayer.dart';
 import 'package:quran/features/prayer/domain/prayer_alerts.dart';
 import 'package:quran/features/prayer/domain/repos/prayer_repo.dart';
@@ -43,6 +48,36 @@ class FakeSounds implements AdhanSoundPicker {
   Future<bool> exists(CustomAdhan sound) async => !deleted.contains(sound);
   @override
   Future<void> delete(CustomAdhan sound) async => deleted.add(sound);
+}
+
+class FakeMuezzins implements MuezzinSounds {
+  bool offline = false;
+  Completer<void>? gate, _playing;
+  final deleted = <String>[];
+  @override
+  Future<String> download(Muezzin m, {void Function(double p)? onProgress}) async {
+    onProgress?.call(.5);
+    await gate?.future;
+    if (offline) throw Exception('offline');
+    return 'content://media/external_primary/audio/media/${m.id}';
+  }
+
+  @override
+  Future<bool> exists(String sound) async => !deleted.contains(sound);
+  @override
+  Future<void> delete(String sound) async => deleted.add(sound);
+  @override
+  Future<void> listen(Muezzin m, AdhanSettings settings) async {
+    if (offline) throw Exception('offline');
+    await stop();
+    await (_playing = Completer<void>()).future;
+  }
+
+  @override
+  Future<void> stop() async {
+    _playing?.complete();
+    _playing = null;
+  }
 }
 
 class FakeGps implements LocationService {
@@ -103,13 +138,27 @@ void main() {
       expect(alerts.where((a) => a.title.contains('الجمعة')), hasLength(1)); // Fri 18 Dec
     });
 
-    test('audio modes fall back to a notification while no muezzin is bundled', () {
-      expect(const AdhanSettings(mode: AdhanMode.full).effectiveMode, AdhanMode.notification);
+    test('the bundled muezzin is the default; iOS falls back to a notification', () {
+      const a = AdhanSettings();
+      expect(a.effectiveMode, AdhanMode.full);
+      expect(a.muezzin().name, 'علي بن أحمد ملا');
+      expect(a.muezzin(fajr: true), Muezzin.bundled);
       expect(const AdhanSettings(mode: AdhanMode.silent).effectiveMode, AdhanMode.silent);
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      expect(a.effectiveMode, AdhanMode.notification);
+    });
+
+    test('41 IslamHouse recordings, 3 of them for Fajr', () {
+      expect(Muezzin.all, hasLength(41));
+      expect(Muezzin.all.map((m) => m.id).toSet(), hasLength(41));
+      expect(Muezzin.all.where((m) => m.isFajr).map((m) => m.id), ['020', '039', '040']);
+      expect(Muezzin.byId('031')!.url.toString(),
+          'https://d1.islamhouse.com/data/ar/ih_sounds/chain/Athan/ar_031_Athan.mp3');
     });
 
     test('settings json round trip and bad data', () {
-      const a = AdhanSettings(active: true, mode: AdhanMode.silent, preAlertMinutes: 15, perPrayer: {
+      const a = AdhanSettings(active: true, mode: AdhanMode.silent, muezzinId: '031', fajrMuezzinId: '039', downloads: {'031': 'content://x/1'}, preAlertMinutes: 15, perPrayer: {
         Prayer.fajr: false, Prayer.dhuhr: true, Prayer.asr: true, Prayer.maghrib: true, Prayer.isha: true,
       });
       expect(AdhanSettings.fromJson(a.toJson()), a);
@@ -194,7 +243,7 @@ void main() {
 
     test('settings: enabling asks permission; changes reschedule', () async {
       await repo.setLocation(cairo);
-      final cubit = PrayerSettingsCubit(repo, scheduler, alerts, FakeSounds());
+      final cubit = PrayerSettingsCubit(repo, scheduler, alerts, FakeSounds(), FakeMuezzins());
       await cubit.load();
       expect(cubit.state.exact, isFalse);
       scheduler.allow = false;
@@ -214,16 +263,16 @@ void main() {
       const first = CustomAdhan(sound: 'content://media/external_primary/audio/media/7', name: 'القطامي');
       const second = CustomAdhan(sound: 'content://media/external_primary/audio/media/9', name: 'الحصري');
       final sounds = FakeSounds();
-      final cubit = PrayerSettingsCubit(repo, scheduler, alerts, sounds);
+      final cubit = PrayerSettingsCubit(repo, scheduler, alerts, sounds, FakeMuezzins());
       await cubit.load();
       await cubit.setAdhan(cubit.state.adhan.copyWith(active: true));
 
       await cubit.setMode(AdhanMode.custom); // cancelled
-      expect(cubit.state.adhan.mode, AdhanMode.notification);
+      expect(cubit.state.adhan.mode, AdhanMode.full);
       sounds.bad = true;
       await cubit.setMode(AdhanMode.custom);
       expect(cubit.state.badFile, isTrue);
-      expect(cubit.state.adhan.mode, AdhanMode.notification);
+      expect(cubit.state.adhan.mode, AdhanMode.full);
 
       sounds
         ..bad = false
@@ -253,6 +302,98 @@ void main() {
       expect(d.android!.sound!.sound, custom.sound);
       expect(d.iOS!.sound, custom.sound);
       expect(const AdhanSettings(mode: AdhanMode.custom).effectiveMode, AdhanMode.notification);
+    });
+
+    test('muezzin: download then use, separate Fajr, delete falls back', () async {
+      await repo.setLocation(cairo);
+      final sounds = FakeMuezzins()..gate = Completer<void>();
+      final cubit = PrayerSettingsCubit(repo, scheduler, alerts, FakeSounds(), sounds);
+      await cubit.load();
+      await cubit.setAdhan(cubit.state.adhan.copyWith(active: true));
+      final basit = Muezzin.byId('031')!, fajr = Muezzin.byId('039')!;
+
+      final downloading = cubit.selectMuezzin(basit);
+      await pumpEventQueue();
+      expect(cubit.state.progress, {'031': .5});
+      expect(cubit.state.adhan.muezzin(), Muezzin.bundled);
+      sounds.gate!.complete();
+      await downloading;
+      expect(cubit.state.progress, isEmpty);
+      expect(repo.adhan.muezzin(), basit);
+      expect(repo.adhan.muezzin(fajr: true), basit);
+
+      await cubit.selectMuezzin(fajr, fajr: true);
+      expect(repo.adhan.muezzin(fajr: true), fajr);
+      expect(repo.adhan.muezzin(), basit);
+      expect(scheduler.scheduled.where((a) => a.fajr), isNotEmpty);
+
+      await cubit.selectMuezzin(null, fajr: true);
+      expect(repo.adhan.fajrMuezzinId, isNull);
+      await cubit.deleteMuezzin(basit);
+      expect(repo.adhan.muezzin(), Muezzin.bundled);
+      expect(sounds.deleted, ['content://media/external_primary/audio/media/031']);
+      await cubit.close();
+    });
+
+    test('muezzin: a failed download changes nothing; leaving the page keeps a good one', () async {
+      final sounds = FakeMuezzins()..offline = true;
+      final cubit = PrayerSettingsCubit(repo, scheduler, alerts, FakeSounds(), sounds);
+      await cubit.load();
+      await cubit.selectMuezzin(Muezzin.byId('034'));
+      expect(cubit.state.soundFailed, isTrue);
+      expect(repo.adhan.downloads, isEmpty);
+
+      sounds
+        ..offline = false
+        ..gate = Completer<void>();
+      final downloading = cubit.selectMuezzin(Muezzin.byId('034'));
+      await cubit.close();
+      sounds.gate!.complete();
+      await downloading;
+      expect(repo.adhan.muezzin().id, '034');
+    });
+
+    test('muezzin: listening to another one stops the first', () async {
+      final sounds = FakeMuezzins();
+      final cubit = PrayerSettingsCubit(repo, scheduler, alerts, FakeSounds(), sounds);
+      await cubit.load();
+      cubit.toggleListen(Muezzin.byId('031')!).ignore();
+      cubit.toggleListen(Muezzin.byId('034')!).ignore();
+      await pumpEventQueue();
+      expect(cubit.state.listening, '034');
+      await cubit.toggleListen(Muezzin.byId('034')!);
+      await pumpEventQueue();
+      expect(cubit.state.listening, isNull);
+      sounds.offline = true;
+      await cubit.toggleListen(Muezzin.byId('034')!);
+      expect(cubit.state.soundFailed, isTrue);
+      await cubit.close();
+    });
+
+    test('every alert is grouped, or Android 16 mutes it next to an older one', () {
+      const custom = CustomAdhan(sound: 'content://media/external_primary/audio/media/7', name: 'القطامي');
+      for (final mode in AdhanMode.values) {
+        final s = AdhanSettings(active: true, mode: mode, custom: custom);
+        for (final pre in [true, false]) {
+          expect(AdhanNotificationScheduler.details(s, preAlert: pre).android!.groupKey, isNotNull, reason: '$mode $pre');
+        }
+      }
+    });
+
+    test('muezzin sound, channel and IslamHouse credit', () {
+      const s = AdhanSettings(active: true, muezzinId: '031', fajrMuezzinId: '039', downloads: {
+        '031': 'content://media/external_primary/audio/media/70',
+        '039': 'content://media/external_primary/audio/media/71',
+      });
+      final d = AdhanNotificationScheduler.details(s, preAlert: false);
+      expect(d.android!.channelId, 'adhan_custom_70');
+      expect(d.android!.sound!.sound, s.downloads['031']);
+      expect(AdhanNotificationScheduler.details(s, preAlert: false, fajr: true).android!.channelId, 'adhan_custom_71');
+      final bundled = AdhanNotificationScheduler.details(const AdhanSettings(), preAlert: false).android!;
+      expect((bundled.channelId, bundled.sound!.sound), ('adhan_full_008', 'adhan_008'));
+      expect(AdhanNotificationScheduler.credited('القاهرة', s, preAlert: false, fajr: false),
+          'القاهرة\nبصوت عبد الباسط عبد الصمد · المصدر: IslamHouse.com');
+      expect(AdhanNotificationScheduler.credited('القاهرة', s, preAlert: true, fajr: false), 'القاهرة');
     });
   });
 }

@@ -46,6 +46,7 @@ class LocalReminderScheduler implements ReminderScheduler {
         android: AndroidNotificationDetails(
           'daily_reminders',
           'التذكيرات اليومية',
+          groupKey: LocalNotifications.remindersGroup,
           channelDescription: 'ورد القرآن والأذكار وصيام السنة',
           importance: Importance.high,
           priority: Priority.high,

@@ -3,6 +3,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/utils/app_links.dart';
+import '../../../prayer/domain/models/muezzin.dart';
 import 'settings_card.dart';
 
 /// Contact, rating, sharing, privacy, sources and the app version.
@@ -89,10 +90,12 @@ class _Version extends StatelessWidget {
 class _SourcesSheet extends StatelessWidget {
   const _SourcesSheet();
 
-  static const _sources = [
+  static final _sources = [
     ('نص المصحف وخطه', 'مجمع الملك فهد لطباعة المصحف الشريف — رواية حفص عن عاصم', null),
     ('التفسير', 'المختصر في تفسير القرآن الكريم — مركز تفسير للدراسات القرآنية، منشور على QuranEnc.com بدون تعديل', 'https://quranenc.com'),
     ('التلاوات', 'تسجيلات آية آية من EveryAyah.com', 'https://everyayah.com'),
+    if (Muezzin.supported)
+      ('الأذان', 'تسجيلات المؤذنين من IslamHouse.com، منشورة بإذنهم وبدون تعديل', Muezzin.sourceUrl),
     ('مواقيت الصلاة', 'محسوبة على الموبايل بطرق الحساب المعتمدة (أم القرى، الهيئة المصرية، رابطة العالم الإسلامي وغيرها)', null),
     ('التاريخ الهجري', 'تقويم أم القرى، مع إمكانية تعديله يوم أو اتنين', null),
   ];

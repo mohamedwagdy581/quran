@@ -25,8 +25,9 @@
 يتصل التطبيق بالإنترنت فقط عندما تطلب ذلك:
 - **EveryAyah.com**: لتشغيل أو تحميل تلاوة آية أو سورة.
 - **QuranEnc.com**: لتحميل التفسير أول مرة تفتح تفسير سورة.
+- **IslamHouse.com**: للاستماع إلى أذان مؤذن أو تحميله.
 
-لا نرسل إلى هذه الخدمات أي بيانات عنك، وإنما رقم السورة أو الآية المطلوبة فقط.
+لا نرسل إلى هذه الخدمات أي بيانات عنك، وإنما رقم السورة أو الآية أو التسجيل المطلوب فقط.
 لكن هذه الخوادم، مثل أي موقع، ترى عنوان IP الخاص بجهازك أثناء الطلب.
 
 ## الأطفال
@@ -39,7 +40,7 @@
 
 # Privacy Policy — "Warif" app
 
-Last updated: 15 December 2026
+Last updated: 25 December 2026
 
 The app has no accounts, ads, analytics or tracking. It does not collect, sell or share personal data.
 
@@ -49,6 +50,6 @@ The app has no accounts, ads, analytics or tracking. It does not collect, sell o
   It is never sent to any server. You can pick your city by hand instead.
   "Nearest mosque" opens Google Maps, which works under Google's own policy.
 - **Notifications:** adhan, daily wird and azkar reminders are scheduled locally. You can turn them off in Settings.
-- **Network:** the app contacts EveryAyah.com (recitation audio) and QuranEnc.com (tafsir) only when you ask for that content.
-  Only the surah or ayah number is sent. Like any website, those servers see your IP address.
+- **Network:** the app contacts EveryAyah.com (recitation audio), QuranEnc.com (tafsir) and IslamHouse.com (adhan recordings) only when you ask for that content.
+  Only the number of the surah, ayah or recording is sent. Like any website, those servers see your IP address.
 - **Contact:** mohamedwagdy4153@gmail.com

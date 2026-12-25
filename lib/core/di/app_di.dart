@@ -6,7 +6,9 @@ import '../../features/khatma/data/khatma_repo.dart';
 import '../../features/prayer/data/repos/prayer_repo_impl.dart';
 import '../../features/prayer/data/services/adhan_notification_scheduler.dart';
 import '../../features/prayer/data/services/device_adhan_sound_picker.dart';
+import '../../features/prayer/data/services/device_muezzin_sounds.dart';
 import '../../features/prayer/domain/adhan_sound_picker.dart';
+import '../../features/prayer/domain/muezzin_sounds.dart';
 import '../../features/prayer/domain/prayer_alerts.dart';
 import '../../features/prayer/data/services/gps_location_service.dart';
 import '../../features/prayer/domain/repos/prayer_repo.dart';
@@ -51,6 +53,7 @@ abstract final class AppDI {
   static late final LocalNotifications notifications;
   static late final AdhanNotificationScheduler adhanScheduler;
   static const AdhanSoundPicker adhanSounds = DeviceAdhanSoundPicker();
+  static final MuezzinSounds muezzinSounds = DeviceMuezzinSounds(tempDir: getTemporaryDirectory);
 
   /// Reschedules adhan alerts; call after prayer settings change.
   static late final PrayerAlerts prayerAlerts;

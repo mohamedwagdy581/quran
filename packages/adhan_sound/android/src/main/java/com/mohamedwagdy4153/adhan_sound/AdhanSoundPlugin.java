@@ -6,7 +6,11 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.media.MediaMetadataRetriever;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -17,6 +21,7 @@ import android.webkit.MimeTypeMap;
 
 import androidx.annotation.NonNull;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -48,6 +53,9 @@ public class AdhanSoundPlugin implements FlutterPlugin, ActivityAware, MethodCha
     private MethodChannel channel;
     private ActivityPluginBinding activity;
     private MethodChannel.Result pending;
+    private MediaPlayer player;
+    private MethodChannel.Result listening;
+    private AudioFocusRequest focus;
 
     @Override
     public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
@@ -59,6 +67,7 @@ public class AdhanSoundPlugin implements FlutterPlugin, ActivityAware, MethodCha
     @Override
     public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
         channel.setMethodCallHandler(null);
+        stop();
         io.shutdown();
     }
 
@@ -71,6 +80,25 @@ public class AdhanSoundPlugin implements FlutterPlugin, ActivityAware, MethodCha
                 break;
             case "pick":
                 pick(result);
+                break;
+            case "import":
+                String path = call.argument("path");
+                io.execute(() -> {
+                    try {
+                        File file = new File(path);
+                        String uri = (String) importSound(Uri.fromFile(file), file.getName()).get("sound");
+                        main.post(() -> result.success(uri));
+                    } catch (Exception e) {
+                        main.post(() -> result.error("bad_file", e.getMessage(), null));
+                    }
+                });
+                break;
+            case "listen":
+                listen(call.argument("uri"), call.argument("resource"), result);
+                break;
+            case "stop":
+                stop();
+                result.success(null);
                 break;
             case "exists":
                 io.execute(() -> {
@@ -124,7 +152,7 @@ public class AdhanSoundPlugin implements FlutterPlugin, ActivityAware, MethodCha
         }
         io.execute(() -> {
             try {
-                Map<String, Object> picked = importSound(source);
+                Map<String, Object> picked = importSound(source, displayName(source));
                 main.post(() -> result.success(picked));
             } catch (Exception e) {
                 main.post(() -> result.error("bad_file", e.getMessage(), null));
@@ -133,10 +161,73 @@ public class AdhanSoundPlugin implements FlutterPlugin, ActivityAware, MethodCha
         return true;
     }
 
-    private Map<String, Object> importSound(Uri source) throws IOException {
+    /** Plays one recording at a time; [result] completes when it ends or is stopped. */
+    private void listen(String uri, String resource, MethodChannel.Result result) {
+        stop();
+        MediaPlayer p = new MediaPlayer();
+        player = p;
+        listening = result;
+        try {
+            AudioAttributes attributes = new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build();
+            p.setAudioAttributes(attributes);
+            p.setDataSource(context, Uri.parse(resource == null ? uri
+                    : "android.resource://" + context.getPackageName() + "/raw/" + resource));
+            p.setOnPreparedListener(ready -> {
+                if (player != ready) return;
+                takeFocus(attributes);
+                ready.start();
+            });
+            p.setOnCompletionListener(done -> {
+                if (player == done) stop();
+            });
+            p.setOnErrorListener((failed, what, extra) -> {
+                if (player == failed) {
+                    MethodChannel.Result r = listening;
+                    listening = null;
+                    stop();
+                    if (r != null) r.error("playback", what + "/" + extra, null);
+                }
+                return true;
+            });
+            p.prepareAsync();
+        } catch (IOException | RuntimeException e) {
+            listening = null;
+            stop();
+            result.error("playback", e.getMessage(), null);
+        }
+    }
+
+    /** Pauses a running recitation, and stops when another app takes over. */
+    private void takeFocus(AudioAttributes attributes) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                .setAudioAttributes(attributes)
+                .setOnAudioFocusChangeListener(change -> {
+                    if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stop();
+                }, main)
+                .build();
+        context.getSystemService(AudioManager.class).requestAudioFocus(focus);
+    }
+
+    private void stop() {
+        MediaPlayer p = player;
+        player = null;
+        if (p != null) p.release();
+        if (focus != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.getSystemService(AudioManager.class).abandonAudioFocusRequest(focus);
+            focus = null;
+        }
+        MethodChannel.Result r = listening;
+        listening = null;
+        if (r != null) r.success(null);
+    }
+
+    private Map<String, Object> importSound(Uri source, String fileName) throws IOException {
         requireAudio(source);
         ContentResolver resolver = context.getContentResolver();
-        String fileName = displayName(source);
         int dot = fileName.lastIndexOf('.');
         boolean hasExt = dot > 0 && fileName.length() - dot <= 6;
         String mime = resolver.getType(source);

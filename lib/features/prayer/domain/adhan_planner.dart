@@ -7,12 +7,15 @@ import 'prayer_calculator.dart';
 
 /// One notification to schedule.
 class PrayerAlert {
-  const PrayerAlert({required this.id, required this.at, required this.title, required this.body, required this.preAlert});
+  const PrayerAlert({required this.id, required this.at, required this.title, required this.body, required this.preAlert, this.fajr = false});
 
   final int id;
   final DateTime at;
   final String title, body;
   final bool preAlert;
+
+  /// Fajr may have its own muezzin.
+  final bool fajr;
 
   @override
   String toString() => 'PrayerAlert($id, $at, $title)';
@@ -60,6 +63,7 @@ abstract final class AdhanPlanner {
             title: 'حان الآن موعد أذان $name',
             body: p == Prayer.fajr ? 'الصلاة خير من النوم · ${location.name}' : location.name,
             preAlert: false,
+            fajr: p == Prayer.fajr,
           ));
         }
       }

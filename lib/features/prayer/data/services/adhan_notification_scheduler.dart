@@ -5,6 +5,7 @@ import '../../../../core/notifications/local_notifications.dart';
 import '../../domain/adhan_planner.dart';
 import '../../domain/adhan_sound_picker.dart';
 import '../../domain/models/adhan_settings.dart';
+import '../../domain/models/muezzin.dart';
 
 class AdhanNotificationScheduler implements AdhanScheduler {
   AdhanNotificationScheduler(this._n, this._sounds);
@@ -30,19 +31,20 @@ class AdhanNotificationScheduler implements AdhanScheduler {
 
   /// Android channels fix their sound when created, so each mode/muezzin
   /// gets its own channel.
-  static NotificationDetails details(AdhanSettings s, {required bool preAlert}) {
+  static NotificationDetails details(AdhanSettings s, {required bool preAlert, bool fajr = false, String body = ''}) {
     if (preAlert) {
       return const NotificationDetails(
         android: AndroidNotificationDetails('prayer_pre', 'تنبيه قبل الصلاة',
+            groupKey: LocalNotifications.prayerGroup,
             channelDescription: 'تنبيه قبل الأذان بدقايق', importance: Importance.high, priority: Priority.high),
         iOS: DarwinNotificationDetails(),
       );
     }
     final mode = s.effectiveMode;
-    final m = s.muezzin;
     if (mode == AdhanMode.silent) {
       return const NotificationDetails(
         android: AndroidNotificationDetails('adhan_silent', 'الأذان (صامت)',
+            groupKey: LocalNotifications.prayerGroup,
             importance: Importance.defaultImportance, playSound: false, enableVibration: false),
         iOS: DarwinNotificationDetails(presentSound: false),
       );
@@ -51,8 +53,9 @@ class AdhanNotificationScheduler implements AdhanScheduler {
     if (mode == AdhanMode.custom && custom != null) {
       return NotificationDetails(
         android: AndroidNotificationDetails(
-          customChannelId(custom),
+          _soundChannelId(custom.sound),
           'الأذان (${custom.name})',
+          groupKey: LocalNotifications.prayerGroup,
           importance: Importance.max,
           priority: Priority.max,
           category: AndroidNotificationCategory.alarm,
@@ -62,44 +65,65 @@ class AdhanNotificationScheduler implements AdhanScheduler {
         iOS: DarwinNotificationDetails(sound: custom.sound),
       );
     }
-    if (mode == AdhanMode.notification || m == null) {
+    if (mode != AdhanMode.full) {
       return const NotificationDetails(
         android: AndroidNotificationDetails('adhan_notify', 'الأذان (إشعار)',
+            groupKey: LocalNotifications.prayerGroup,
             importance: Importance.max, priority: Priority.max, category: AndroidNotificationCategory.alarm),
         iOS: DarwinNotificationDetails(),
       );
     }
-    final file = mode == AdhanMode.full ? m.fullFile : m.takbirFile;
+    final m = s.muezzin(fajr: fajr);
+    final sound = s.downloads[m.id];
     return NotificationDetails(
       android: AndroidNotificationDetails(
-        'adhan_${mode.name}_${m.id}',
-        'الأذان (${mode.label} · ${m.name})',
+        m.isBundled ? 'adhan_full_${m.id}' : _soundChannelId(sound!),
+        'الأذان (${m.name})',
+        groupKey: LocalNotifications.prayerGroup,
         importance: Importance.max,
         priority: Priority.max,
         category: AndroidNotificationCategory.alarm,
-        sound: RawResourceAndroidNotificationSound(file),
+        styleInformation: BigTextStyleInformation(body),
+        sound: m.isBundled ? RawResourceAndroidNotificationSound(m.resource) : UriAndroidNotificationSound(sound!),
         audioAttributesUsage: AudioAttributesUsage.alarm,
       ),
-      iOS: DarwinNotificationDetails(sound: '$file.caf'),
+      iOS: const DarwinNotificationDetails(),
     );
   }
 
-  static String customChannelId(CustomAdhan c) => '$_customChannel${Uri.parse(c.sound).pathSegments.lastOrNull}';
+  /// [body] plus the credit IslamHouse asks for.
+  static String credited(String body, AdhanSettings s, {required bool preAlert, required bool fajr}) =>
+      preAlert || s.effectiveMode != AdhanMode.full
+          ? body
+          : '$body\nبصوت ${s.muezzin(fajr: fajr).name} · المصدر: ${Muezzin.source}';
 
-  /// [s], or a plain notification if the user deleted the picked file.
+  static String _soundChannelId(String sound) => '$_customChannel${Uri.parse(sound).pathSegments.lastOrNull}';
+
+  /// [s] without the sounds that were deleted from the phone: a missing own
+  /// file becomes a plain notification, a missing muezzin the bundled one.
   Future<AdhanSettings> _playable(AdhanSettings s) async {
     final custom = s.custom;
-    if (s.mode != AdhanMode.custom || custom == null || await _sounds.exists(custom)) return s;
-    return s.copyWith(mode: AdhanMode.notification);
+    if (s.mode == AdhanMode.custom && custom != null && !await _sounds.exists(custom)) {
+      return s.copyWith(mode: AdhanMode.notification);
+    }
+    if (s.mode == AdhanMode.full) {
+      for (final id in {s.muezzinId, s.fajrMuezzinId}.nonNulls) {
+        final sound = s.downloads[id];
+        if (sound != null && !await _sounds.exists(CustomAdhan(sound: sound, name: id))) s = s.withoutDownload(id);
+      }
+    }
+    return s;
   }
 
-  /// Each picked file has its own channel; drop those of earlier files.
+  /// Each sound file has its own channel; drop those of deleted files.
   Future<void> _dropOldChannels(AdhanSettings s) async {
     final android = _n.plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     final custom = s.custom;
-    final keep = custom == null ? null : customChannelId(custom);
+    final keep = {if (custom != null) _soundChannelId(custom.sound), ...s.downloads.values.map(_soundChannelId)};
     for (final c in await android?.getNotificationChannels() ?? const <AndroidNotificationChannel>[]) {
-      if (c.id.startsWith(_customChannel) && c.id != keep) await android?.deleteNotificationChannel(channelId: c.id);
+      if (c.id.startsWith(_customChannel) && !keep.contains(c.id)) {
+        await android?.deleteNotificationChannel(channelId: c.id);
+      }
     }
   }
 
@@ -107,12 +131,14 @@ class AdhanNotificationScheduler implements AdhanScheduler {
   Future<void> preview(AdhanSettings settings) async {
     await _n.ready();
     await _n.plugin.cancel(id: _previewId); // stops one still playing
+    final playable = await _playable(settings);
+    final body = credited('اسحب الإشعار عشان توقف الصوت', playable, preAlert: false, fajr: false);
     await _n.plugin.show(
       id: _previewId,
       title: 'تجربة تنبيه الأذان',
-      body: 'اسحب الإشعار عشان توقف الصوت',
+      body: body,
       payload: _route,
-      notificationDetails: details(await _playable(settings), preAlert: false),
+      notificationDetails: details(playable, preAlert: false, body: body),
     );
   }
 
@@ -128,14 +154,15 @@ class AdhanNotificationScheduler implements AdhanScheduler {
     final playable = await _playable(settings);
     final mode = await _n.scheduleMode();
     for (final a in alerts) {
+      final body = credited(a.body, playable, preAlert: a.preAlert, fajr: a.fajr);
       await _n.plugin.zonedSchedule(
         id: a.id,
         title: a.title,
-        body: a.body,
+        body: body,
         payload: _route,
         scheduledDate: tz.TZDateTime.from(a.at, tz.local),
         androidScheduleMode: mode,
-        notificationDetails: details(playable, preAlert: a.preAlert),
+        notificationDetails: details(playable, preAlert: a.preAlert, fajr: a.fajr, body: body),
       );
     }
   }

@@ -10,6 +10,11 @@ import 'package:timezone/timezone.dart' as tz;
 class LocalNotifications {
   LocalNotifications({this.onOpen});
 
+  /// Every Android notification needs a group: Android 16 bundles ungrouped
+  /// ones by itself and mutes each new one that joins, so an adhan would be
+  /// silent while an older alert is still in the shade.
+  static const prayerGroup = 'prayer', remindersGroup = 'reminders';
+
   /// Called with a notification's payload (a route) when the user taps it.
   final void Function(String route)? onOpen;
 

@@ -44,3 +44,11 @@ abstract interface class ReminderScheduler {
   Future<void> scheduleDaily(Reminder r);
   Future<void> cancel(ReminderKind kind);
 }
+
+/// Puts the enabled reminders back into the OS. Called on every launch, so
+/// ones scheduled by an older version pick up changes such as the group.
+Future<void> rescheduleReminders(Iterable<Reminder> reminders, ReminderScheduler scheduler) async {
+  for (final r in reminders.where((r) => r.enabled)) {
+    await scheduler.scheduleDaily(r);
+  }
+}

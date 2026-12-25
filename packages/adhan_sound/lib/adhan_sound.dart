@@ -16,6 +16,18 @@ abstract final class AdhanSound {
     return m == null ? null : (sound: m['sound']! as String, name: m['name']! as String);
   }
 
+  /// Android 10+: copies the audio file at [path] like [pick] does and
+  /// returns its content URI.
+  static Future<String> import(String path) async =>
+      (await _channel.invokeMethod<String>('import', {'path': path}))!;
+
+  /// Android: plays a [uri] (content or https) or a raw [resource]. Completes
+  /// when it ends or [stop] is called.
+  static Future<void> listen({String? uri, String? resource}) =>
+      _channel.invokeMethod<void>('listen', {'uri': uri, 'resource': resource});
+
+  static Future<void> stop() => _channel.invokeMethod<void>('stop');
+
   static Future<bool> exists(String sound) async =>
       await _channel.invokeMethod<bool>('exists', {'sound': sound}) ?? false;
 

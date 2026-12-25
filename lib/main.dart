@@ -6,6 +6,7 @@ import 'app/my_app.dart';
 import 'core/di/app_di.dart';
 import 'core/routing/app_router.dart';
 import 'features/home_widgets/data/home_widget_sync.dart';
+import 'features/reminders/domain/reminder.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +20,7 @@ Future<void> main() async {
   runApp(const MyApp());
   // Prayer alerts are planned ~10 days ahead: top them up on every launch.
   AppDI.prayerAlerts.refresh().ignore();
+  rescheduleReminders(AppDI.remindersRepo.all(), AppDI.reminderScheduler).ignore();
   _homeWidgets();
 }
 

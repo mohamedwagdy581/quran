@@ -114,6 +114,7 @@ Release builds on Android need `android/key.properties`, which points to your ow
 
 - Quran text: the Hafs script, bundled with the app.
 - Tafsir: **Al-Mukhtasar fi Tafsir al-Quran** from [QuranEnc.com](https://quranenc.com). The text is shown unchanged.
+- Adhan: recordings from [IslamHouse.com](https://islamhouse.com/ar/audios/808260/), used unchanged with their permission.
 - Recitations: [EveryAyah.com](https://everyayah.com).
 - Azkar: *Hisn al-Muslim*.
 

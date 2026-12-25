@@ -62,7 +62,7 @@ Status: ✅ done · 🟡 written, not yet built · ⬜ not started
 | Phase | Scope | Status |
 |---|---|---|
 | 7.1 | Location (GPS + manual city fallback), prayer times by calculation method, next-prayer countdown | ✅ |
-| 7.2 | Adhan notifications: full adhan / takbir / notification / silent, muezzin choice, pre-alert, per-prayer toggle (Android exact alarms) | ✅ plumbing — full/takbir wait for licensed audio |
+| 7.2 | Adhan notifications: full adhan / takbir / notification / silent, muezzin choice, pre-alert, per-prayer toggle (Android exact alarms) | ✅ full adhan by a chosen muezzin on Android; takbir dropped (recordings must stay uncut) |
 | 7.3 | Qibla compass with calibration hint and distance to Makkah | ✅ |
 | 7.4 | Hijri calendar: occasions, white days, Mon/Thu fasting reminder, ±1 day offset | ✅ |
 | 7.5 | Nearest mosque: opens Google Maps (no API key, no cost) | ✅ |
@@ -73,7 +73,6 @@ Notes:
 - Alerts are planned 10 days ahead (≤56 pending, iOS keeps 64) and topped up on every launch and settings change.
   If the app isn't opened for 10+ days the alerts stop — acceptable for v1; a background refresh can come later.
 - Android asks for `SCHEDULE_EXACT_ALARM` only from the adhan settings; without it alerts are inexact.
-- Full adhan / takbir: add files to `Muezzin.all` (Android `res/raw/*.mp3`, iOS `Runner/*.caf` ≤30 s). Until then those choices are disabled.
 - Imsak = fajr − 10 min (common practice, labelled as precaution).
 
 ## Plan 8 — Settings & home widgets
@@ -113,11 +112,15 @@ Notes:
 - [x] 15 more reciters from EveryAyah (12 murattal, 3 mujawwad): 23 in total.
 - [x] «أذان من موبايلك»: the user picks an audio file; local plugin `packages/adhan_sound`.
   - Android 10+: copied to MediaStore `Alarms/Warif`, plays in full. iOS: first 29 s converted to `Library/Sounds`.
-  - Full adhan / takbir choices are hidden until `Muezzin.all` has recordings we may ship.
 - [x] Tafsir source shows its QuranEnc version.
 - [x] iOS: player froze after the second pass of a repeated surah (engine stuck on `completed`); real-audio test in `integration_test/recitation_audio_test.dart`.
 - [x] Surah repeat applies to the chosen surah only; «كرر كل السور بنفس العدد» repeats the following ones too (off by default).
-- [ ] Bundled muezzins: old Egyptian recordings (user is choosing); Nasser Al-Qatami only with his permission.
+- [x] Android: adhan by a muezzin. Ali Mulla is bundled and the default; the other 40 IslamHouse recordings are downloaded on demand (separate choice for Fajr).
+  - Written permission (Dec 2026): recordings unmodified, muezzin and "Source: IslamHouse.com" named. `Muezzin.all` lists them.
+  - `res/raw/keep.xml` stops the release build from stripping the bundled sound.
+- [x] Android 16 muted every new alert while an older one was in the shade (it auto-groups ungrouped notifications and marks them silent): all notifications now set a `groupKey`.
+- [ ] iPhone: muezzins are hidden (`Muezzin.supported`) until IslamHouse agrees to cutting under 30 s. Takbir-only alerts need the same agreement.
+- [ ] Nasser Al-Qatami: not on IslamHouse, needs his own permission.
 
 ## Plan 12 — QuranEnc translations
 - QuranEnc/IslamHouse allowed API use by email (Dec 2026) while the app is free and ad-free.
@@ -158,4 +161,4 @@ Notes:
 - The privacy-policy link points at `docs/PRIVACY.md` on GitHub `main`: it works once this branch is merged and pushed.
 - Audio: v1 streams/downloads per-ayah MP3s from everyayah.com (8 reciters). The site publishes no licence page;
   before release, confirm with the site (or switch to a source with written terms).
-- Adhan audio: need recordings we may redistribute (muezzin name + licence) for full adhan and takbir.
+- Adhan audio: ✅ IslamHouse (see Plan 11).

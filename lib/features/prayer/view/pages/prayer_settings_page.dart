@@ -10,8 +10,10 @@ import '../../../../core/utils/arabic_text.dart';
 import '../../../settings/view/sections/settings_card.dart';
 import '../../domain/models/adhan_settings.dart';
 import '../../domain/models/calc_settings.dart';
+import '../../domain/models/muezzin.dart';
 import '../../domain/models/prayer.dart';
 import '../cubit/prayer_settings_cubit.dart';
+import '../widgets/muezzins_sheet.dart';
 
 class PrayerSettingsPage extends StatelessWidget {
   const PrayerSettingsPage({super.key});
@@ -24,6 +26,7 @@ class PrayerSettingsPage extends StatelessWidget {
         AppDI.adhanScheduler,
         AppDI.prayerAlerts,
         AppDI.adhanSounds,
+        AppDI.muezzinSounds,
       )..load(),
       child: const _PrayerSettingsView(),
     );
@@ -56,7 +59,6 @@ class _PrayerSettingsView extends StatelessWidget {
       ),
       builder: (context, s) {
         final a = s.adhan;
-        final noAudio = Muezzin.all.isEmpty;
         return Scaffold(
           appBar: AppBar(title: const Text('الأذان والمواقيت')),
           body: ListView(
@@ -76,13 +78,12 @@ class _PrayerSettingsView extends StatelessWidget {
                     ),
                   if (a.active) ...[
                     RadioGroup<AdhanMode>(
-                      groupValue: a.mode,
+                      groupValue: a.effectiveMode,
                       onChanged: (v) => v == null ? null : cubit.setMode(v),
                       child: Column(
                         children: [
-                          // Muezzin modes wait for recordings we may ship.
                           for (final m in AdhanMode.values.where(
-                            (m) => !(m.needsAudio && noAudio),
+                            (m) => m != AdhanMode.full || Muezzin.supported,
                           ))
                             RadioListTile<AdhanMode>(
                               contentPadding: EdgeInsets.zero,
@@ -101,19 +102,28 @@ class _PrayerSettingsView extends StatelessWidget {
                         ],
                       ),
                     ),
-                    if (!noAudio && a.mode.needsAudio)
-                      DropdownMenu<String>(
-                        expandedInsets: EdgeInsets.zero,
-                        label: const Text('المؤذن'),
-                        initialSelection: a.muezzin?.id,
-                        onSelected: (id) => id == null
-                            ? null
-                            : cubit.setAdhan(a.copyWith(muezzinId: id)),
-                        dropdownMenuEntries: [
-                          for (final m in Muezzin.all)
-                            DropdownMenuEntry(value: m.id, label: m.name),
-                        ],
+                    if (a.effectiveMode == AdhanMode.full) ...[
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.record_voice_over_outlined),
+                        title: const Text('المؤذن'),
+                        subtitle: Text(a.muezzin().name),
+                        trailing: const Icon(Icons.chevron_left),
+                        onTap: () => MuezzinsSheet.show(context, fajr: false),
                       ),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.wb_twilight),
+                        title: const Text('أذان الفجر'),
+                        subtitle: Text(
+                          a.fajrMuezzinId == null
+                              ? 'نفس المؤذن'
+                              : a.muezzin(fajr: true).name,
+                        ),
+                        trailing: const Icon(Icons.chevron_left),
+                        onTap: () => MuezzinsSheet.show(context, fajr: true),
+                      ),
+                    ],
                     Wrap(
                       spacing: AppSpacing.sm,
                       children: [
@@ -131,8 +141,7 @@ class _PrayerSettingsView extends StatelessWidget {
                       ],
                     ),
                     if (Platform.isIOS &&
-                        (a.mode == AdhanMode.full ||
-                            a.mode == AdhanMode.custom))
+                        a.effectiveMode == AdhanMode.custom)
                       Text(
                         'على الآيفون الإشعار بيشغّل أول ٣٠ ثانية بس من الأذان (حد من آبل).',
                         style: muted,

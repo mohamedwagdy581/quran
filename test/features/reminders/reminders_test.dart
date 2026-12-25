@@ -55,4 +55,11 @@ void main() {
     expect(repo.get(ReminderKind.morning).enabled, isFalse);
     expect(scheduler.scheduled, isEmpty);
   });
+
+  test('launch reschedules only the enabled reminders', () async {
+    await RemindersCubit(repo, scheduler).setEnabled(ReminderKind.morning, true);
+    scheduler.scheduled.clear();
+    await rescheduleReminders(ReminderKind.values.map(repo.get), scheduler);
+    expect(scheduler.scheduled.keys, [ReminderKind.morning]);
+  });
 }
