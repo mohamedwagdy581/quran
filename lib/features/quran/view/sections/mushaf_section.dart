@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/settings/app_settings_cubit.dart';
+import '../../../../core/settings/app_settings_state.dart';
 import '../../../../core/ui/app_spacing.dart';
 import '../../../../core/ui/app_text.dart';
 import '../../../../core/utils/arabic_text.dart';
@@ -10,6 +11,8 @@ import '../../domain/models/ayah.dart';
 import '../../domain/models/ayah_ref.dart';
 import '../../domain/repos/quran_repo.dart';
 import '../cubit/reader_cubit.dart';
+import '../cubit/reader_state.dart';
+import '../widgets/ornamented_page.dart';
 import '../widgets/surah_header.dart';
 
 /// Page-by-page reading, like the printed Madinah Mushaf (604 pages).
@@ -92,9 +95,22 @@ class _MushafPageState extends State<_MushafPage> {
     return r;
   }
 
+  /// Text of one ayah in a page: tappable, and highlighted while it is recited
+  /// or when the reader was opened on it.
+  TextSpan _span(Ayah a, ReaderState state, ColorScheme scheme) => TextSpan(
+        text: '${a.text} ',
+        recognizer: _tap(a),
+        style: widget.playing == a.ref
+            ? TextStyle(backgroundColor: scheme.tertiaryContainer)
+            : state.focus == a.ref
+                ? TextStyle(backgroundColor: scheme.primaryContainer.withValues(alpha: .6))
+                : null,
+      );
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<ReaderCubit>().state;
+    final style = context.select((AppSettingsCubit c) => c.state.mushafStyle);
     final fontSize = context.select((AppSettingsCubit c) => c.state.quranFontSize);
     final scheme = Theme.of(context).colorScheme;
     final muted = TextStyle(color: scheme.onSurfaceVariant, fontSize: 12);
@@ -108,6 +124,16 @@ class _MushafPageState extends State<_MushafPage> {
           r.dispose();
         }
         _recognizers.clear();
+
+        if (style == MushafStyle.ornamented) {
+          return OrnamentedPage(
+            page: widget.page,
+            ayahs: ayahs,
+            surahs: state.surahs,
+            basmala: state.basmala,
+            span: (a) => _span(a, state, scheme),
+          );
+        }
 
         // Split the page into blocks: a surah header wherever a surah starts,
         // and runs of continuous text between them.
@@ -131,17 +157,7 @@ class _MushafPageState extends State<_MushafPage> {
               child: SurahHeader(surah: state.surahs[a.surahNumber - 1], basmala: state.basmala, fontSize: fontSize),
             ));
           }
-          final playing = widget.playing == a.ref;
-          final focused = state.focus == a.ref;
-          run.add(TextSpan(
-            text: '${a.text} ',
-            recognizer: _tap(a),
-            style: playing
-                ? TextStyle(backgroundColor: scheme.tertiaryContainer)
-                : focused
-                    ? TextStyle(backgroundColor: scheme.primaryContainer.withValues(alpha: .6))
-                    : null,
-          ));
+          run.add(_span(a, state, scheme));
         }
         flush();
 
