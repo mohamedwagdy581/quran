@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quran/core/settings/app_settings_cubit.dart';
 import 'package:quran/core/settings/app_settings_state.dart';
 import 'package:quran/core/storage/prefs_storage.dart';
+import 'package:quran/core/ui/app_theme.dart';
 import 'package:quran/features/quran/data/datasources/quran_local_source.dart';
 import 'package:quran/features/quran/data/repos/quran_repo_impl.dart';
 import 'package:quran/features/quran/data/repos/reading_progress_repo_impl.dart';
@@ -28,7 +29,7 @@ void main() {
           BlocProvider.value(value: cubit),
           if (reader != null) BlocProvider.value(value: reader),
         ],
-        child: MaterialApp(home: Directionality(textDirection: TextDirection.rtl, child: child)),
+        child: MaterialApp(theme: AppTheme.light(), home: Directionality(textDirection: TextDirection.rtl, child: child)),
       );
 
   testWidgets('picker offers the two styles and applies a tap', (t) async {
@@ -70,9 +71,15 @@ void main() {
     expect(find.byTooltip('شكل الصفحة'), findsNothing);
     expect(find.byTooltip('تكبير الخط'), findsOneWidget);
 
+    Color colorOf(String label) =>
+        t.widget<RichText>(find.descendant(of: find.text(label), matching: find.byType(RichText))).text.style!.color!;
+    expect(colorOf('أ+'), AppTheme.light().appBarTheme.foregroundColor);
+
     await cubit.setReadingMode(ReadingMode.mushaf);
     await t.pump();
     expect(find.byTooltip('تكبير الخط'), findsOneWidget);
+    await t.pumpAndSettle();
+    expect(colorOf('أ+'), AppTheme.light().appBarTheme.foregroundColor);
     await t.tap(find.byTooltip('شكل الصفحة'));
     await t.pumpAndSettle();
     await t.tap(find.text('مزخرف'));

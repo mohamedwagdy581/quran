@@ -24,6 +24,7 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
     final mode = settings.state.readingMode;
     final size = settings.state.quranFontSize;
     final surah = state.surah;
+    final onBar = Theme.of(context).appBarTheme.foregroundColor ?? Colors.white;
     final inMushaf = mode == ReadingMode.mushaf;
     // The ornamented page fits its own text size.
     final sizeButtons = !inMushaf || settings.state.mushafStyle != MushafStyle.ornamented;
@@ -35,7 +36,10 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           )
         : null;
-    final onBar = Theme.of(context).appBarTheme.foregroundColor ?? Colors.white;
+    // The size buttons are text, which does not take the bar's icon colour.
+    final canShrink = size > AppSettingsState.minFontSize;
+    final canGrow = size < AppSettingsState.maxFontSize;
+    Color sizeColor(bool enabled) => enabled ? onBar : onBar.withValues(alpha: .4);
 
     void setSize(double v) =>
         settings.setQuranFontSize(v.clamp(AppSettingsState.minFontSize, AppSettingsState.maxFontSize));
@@ -94,14 +98,14 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
           IconButton(
             style: buttonStyle,
             tooltip: 'تصغير الخط',
-            onPressed: size <= AppSettingsState.minFontSize ? null : () => setSize(size - _fontStep),
-            icon: const Text('أ−', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            onPressed: canShrink ? () => setSize(size - _fontStep) : null,
+            icon: Text('أ−', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: sizeColor(canShrink))),
           ),
           IconButton(
             style: buttonStyle,
             tooltip: 'تكبير الخط',
-            onPressed: size >= AppSettingsState.maxFontSize ? null : () => setSize(size + _fontStep),
-            icon: const Text('أ+', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+            onPressed: canGrow ? () => setSize(size + _fontStep) : null,
+            icon: Text('أ+', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: sizeColor(canGrow))),
           ),
         ] else
           const SizedBox(width: 8),
