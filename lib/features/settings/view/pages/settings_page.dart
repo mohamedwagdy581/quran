@@ -7,6 +7,7 @@ import '../../../reminders/view/reminders_section.dart';
 import '../../../../core/ui/app_spacing.dart';
 import '../sections/about_section.dart';
 import '../sections/appearance_section.dart';
+import '../sections/mushaf_style_section.dart';
 import '../sections/quran_font_section.dart';
 import '../sections/reading_mode_section.dart';
 
@@ -25,6 +26,8 @@ class SettingsPage extends StatelessWidget {
           const QuranFontSection(),
           const SizedBox(height: AppSpacing.md),
           const ReadingModeSection(),
+          const SizedBox(height: AppSpacing.md),
+          const MushafStyleSection(),
           const SizedBox(height: AppSpacing.md),
           const RemindersSection(),
           const SizedBox(height: AppSpacing.md),

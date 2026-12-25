@@ -1,0 +1,147 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/settings/app_settings_cubit.dart';
+import '../../../../core/settings/app_settings_state.dart';
+import '../../../../core/ui/app_spacing.dart';
+
+/// Two cards to choose how a mushaf page looks. Used in Settings and in the reader.
+class MushafStylePicker extends StatelessWidget {
+  const MushafStylePicker({super.key});
+
+  static Future<void> showSheet(BuildContext context) => showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        isScrollControlled: true,
+        builder: (context) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.md,
+              children: [
+                Text('شكل الصفحة', style: Theme.of(context).textTheme.titleMedium),
+                const MushafStylePicker(),
+              ],
+            ),
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = context.select((AppSettingsCubit c) => c.state.mushafStyle);
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          for (final style in MushafStyle.values)
+            Expanded(
+              child: _StyleCard(
+                style: style,
+                selected: style == selected,
+                onTap: () => context.read<AppSettingsCubit>().setMushafStyle(style),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StyleCard extends StatelessWidget {
+  const _StyleCard({required this.style, required this.selected, required this.onTap});
+
+  final MushafStyle style;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final (title, subtitle) = switch (style) {
+      MushafStyle.warif => ('وارِف', 'الأساسي'),
+      MushafStyle.ornamented => ('مزخرف', 'بإطار المصحف'),
+    };
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: Material(
+          color: selected ? scheme.primaryContainer.withValues(alpha: .45) : scheme.surfaceContainerHighest,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(color: selected ? scheme.primary : Colors.transparent, width: 2),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                spacing: AppSpacing.xs,
+                children: [
+                  CustomPaint(
+                    size: const Size(60, 78),
+                    painter: _ThumbPainter(
+                      framed: style == MushafStyle.ornamented,
+                      paper: scheme.surface,
+                      line: scheme.onSurfaceVariant.withValues(alpha: .55),
+                      band: scheme.primary,
+                      gold: scheme.tertiary,
+                    ),
+                  ),
+                  Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                  Text(
+                    subtitle,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A tiny page: plain lines, with or without a frame.
+class _ThumbPainter extends CustomPainter {
+  const _ThumbPainter({
+    required this.framed,
+    required this.paper,
+    required this.line,
+    required this.band,
+    required this.gold,
+  });
+
+  final bool framed;
+  final Color paper, line, band, gold;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final page = Offset.zero & size;
+    canvas.drawRRect(RRect.fromRectAndRadius(page, const Radius.circular(4)), Paint()..color = paper);
+    if (framed) {
+      canvas
+        ..drawRect(page.deflate(2.5), Paint()..color = band..style = PaintingStyle.stroke..strokeWidth = 5)
+        ..drawRect(page.deflate(6), Paint()..color = gold..style = PaintingStyle.stroke..strokeWidth = 1);
+    }
+    final inset = framed ? 12.0 : 8.0;
+    final pen = Paint()
+      ..color = line
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+    for (var y = inset + 1; y <= size.height - inset; y += 7.5) {
+      canvas.drawLine(Offset(inset, y), Offset(size.width - inset, y), pen);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ThumbPainter old) =>
+      old.framed != framed || old.paper != paper || old.line != line || old.band != band || old.gold != gold;
+}

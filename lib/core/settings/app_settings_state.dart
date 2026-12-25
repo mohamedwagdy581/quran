@@ -3,11 +3,15 @@ import 'package:material_ui/material_ui.dart';
 
 enum ReadingMode { verses, mushaf }
 
+/// Look of a page in mushaf mode.
+enum MushafStyle { warif, ornamented }
+
 class AppSettingsState extends Equatable {
   const AppSettingsState({
     required this.themeMode,
     required this.quranFontSize,
     required this.readingMode,
+    required this.mushafStyle,
   });
 
   static const minFontSize = 20.0;
@@ -18,6 +22,7 @@ class AppSettingsState extends Equatable {
     themeMode: ThemeMode.system,
     quranFontSize: defaultFontSize,
     readingMode: ReadingMode.verses,
+    mushafStyle: MushafStyle.warif,
   );
 
   final ThemeMode themeMode;
@@ -28,18 +33,23 @@ class AppSettingsState extends Equatable {
   /// Last reading mode the user picked in the reader.
   final ReadingMode readingMode;
 
+  /// Page look in mushaf mode.
+  final MushafStyle mushafStyle;
+
   AppSettingsState copyWith({
     ThemeMode? themeMode,
     double? quranFontSize,
     ReadingMode? readingMode,
+    MushafStyle? mushafStyle,
   }) {
     return AppSettingsState(
       themeMode: themeMode ?? this.themeMode,
       quranFontSize: quranFontSize ?? this.quranFontSize,
       readingMode: readingMode ?? this.readingMode,
+      mushafStyle: mushafStyle ?? this.mushafStyle,
     );
   }
 
   @override
-  List<Object?> get props => [themeMode, quranFontSize, readingMode];
+  List<Object?> get props => [themeMode, quranFontSize, readingMode, mushafStyle];
 }

@@ -6,6 +6,7 @@ import '../../../../core/settings/app_settings_state.dart';
 import '../../../../core/utils/arabic_text.dart';
 import '../../../recitation/view/cubit/recitation_cubit.dart';
 import '../cubit/reader_cubit.dart';
+import '../widgets/mushaf_style_picker.dart';
 
 /// Surah title, reading-mode switch and font size buttons.
 class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -23,6 +24,17 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
     final mode = settings.state.readingMode;
     final size = settings.state.quranFontSize;
     final surah = state.surah;
+    final inMushaf = mode == ReadingMode.mushaf;
+    // The ornamented page fits its own text size.
+    final sizeButtons = !inMushaf || settings.state.mushafStyle != MushafStyle.ornamented;
+    // One button more in mushaf mode: narrower ones leave room for the title.
+    final buttonStyle = inMushaf
+        ? IconButton.styleFrom(
+            minimumSize: const Size(40, 48),
+            padding: EdgeInsets.zero,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          )
+        : null;
     final onBar = Theme.of(context).appBarTheme.foregroundColor ?? Colors.white;
 
     void setSize(double v) =>
@@ -48,6 +60,7 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
       actions: [
         IconButton(
+          style: buttonStyle,
           tooltip: 'استمع للسورة',
           icon: const Icon(Icons.headphones),
           onPressed: surah == null
@@ -59,6 +72,13 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
                   recitation.playSurah(surah.number, fromAyah: from);
                 },
         ),
+        if (inMushaf)
+          IconButton(
+            style: buttonStyle,
+            tooltip: 'شكل الصفحة',
+            icon: const Icon(Icons.palette_outlined),
+            onPressed: () => MushafStylePicker.showSheet(context),
+          ),
         OutlinedButton(
           style: OutlinedButton.styleFrom(
             foregroundColor: onBar,
@@ -70,16 +90,21 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           child: Text(mode == ReadingMode.verses ? 'مصحف' : 'آيات'),
         ),
-        IconButton(
-          tooltip: 'تصغير الخط',
-          onPressed: size <= AppSettingsState.minFontSize ? null : () => setSize(size - _fontStep),
-          icon: const Text('أ−', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-        ),
-        IconButton(
-          tooltip: 'تكبير الخط',
-          onPressed: size >= AppSettingsState.maxFontSize ? null : () => setSize(size + _fontStep),
-          icon: const Text('أ+', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
-        ),
+        if (sizeButtons) ...[
+          IconButton(
+            style: buttonStyle,
+            tooltip: 'تصغير الخط',
+            onPressed: size <= AppSettingsState.minFontSize ? null : () => setSize(size - _fontStep),
+            icon: const Text('أ−', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+          ),
+          IconButton(
+            style: buttonStyle,
+            tooltip: 'تكبير الخط',
+            onPressed: size >= AppSettingsState.maxFontSize ? null : () => setSize(size + _fontStep),
+            icon: const Text('أ+', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+          ),
+        ] else
+          const SizedBox(width: 8),
       ],
     );
   }

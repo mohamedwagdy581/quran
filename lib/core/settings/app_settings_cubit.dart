@@ -15,6 +15,7 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
   static const _kThemeMode = 'settings.theme_mode';
   static const _kFontSize = 'settings.quran_font_size';
   static const _kReadingMode = 'settings.reading_mode';
+  static const _kMushafStyle = 'settings.mushaf_style';
 
   void _load() {
     final theme = ThemeMode.values.asNameMap()[_storage.getString(_kThemeMode)];
@@ -23,6 +24,7 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
     emit(state.copyWith(
       themeMode: theme,
       readingMode: mode,
+      mushafStyle: MushafStyle.values.asNameMap()[_storage.getString(_kMushafStyle)],
       quranFontSize: size?.clamp(
         AppSettingsState.minFontSize,
         AppSettingsState.maxFontSize,
@@ -43,6 +45,11 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
   Future<void> setReadingMode(ReadingMode mode) async {
     emit(state.copyWith(readingMode: mode));
     await _storage.setString(_kReadingMode, mode.name);
+  }
+
+  Future<void> setMushafStyle(MushafStyle style) async {
+    emit(state.copyWith(mushafStyle: style));
+    await _storage.setString(_kMushafStyle, style.name);
   }
 
   Future<void> resetQuranFont() => setQuranFontSize(AppSettingsState.defaultFontSize);

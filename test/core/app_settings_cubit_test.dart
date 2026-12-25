@@ -45,4 +45,15 @@ void main() {
     await cubit.resetQuranFont();
     expect(cubit.state.quranFontSize, AppSettingsState.defaultFontSize);
   });
+
+  test('mushaf style defaults to warif, persists, and ignores unknown names', () async {
+    final storage = await _storage();
+    final cubit = AppSettingsCubit(storage);
+    expect(cubit.state.mushafStyle, MushafStyle.warif);
+    await cubit.setMushafStyle(MushafStyle.ornamented);
+    expect(AppSettingsCubit(storage).state.mushafStyle, MushafStyle.ornamented);
+
+    final unknown = AppSettingsCubit(await _storage({'settings.mushaf_style': 'tajweed'}));
+    expect(unknown.state.mushafStyle, MushafStyle.warif);
+  });
 }
