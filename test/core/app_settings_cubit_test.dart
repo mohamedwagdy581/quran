@@ -54,7 +54,7 @@ void main() {
     await cubit.setMushafStyle(MushafStyle.ornamented);
     expect(AppSettingsCubit(storage).state.mushafStyle, MushafStyle.ornamented);
 
-    final unknown = AppSettingsCubit(await _storage({'settings.mushaf_style': 'tajweed'}));
+    final unknown = AppSettingsCubit(await _storage({'settings.mushaf_style': 'nope'}));
     expect(unknown.state.mushafStyle, MushafStyle.warif);
   });
 

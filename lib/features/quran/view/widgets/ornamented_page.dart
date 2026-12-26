@@ -21,6 +21,7 @@ class OrnamentedPage extends StatefulWidget {
     required this.surahs,
     required this.basmala,
     required this.span,
+    this.legend,
   });
 
   final int page;
@@ -30,6 +31,9 @@ class OrnamentedPage extends StatefulWidget {
 
   /// Text of one ayah, with its tap and highlight.
   final InlineSpan Function(Ayah ayah) span;
+
+  /// Shown between the frame and the page number.
+  final Widget? legend;
 
   static const minFontSize = 17.0;
   static const maxFontSize = 30.0;
@@ -135,6 +139,7 @@ class _OrnamentedPageState extends State<OrnamentedPage> {
                 ],
               ),
             ),
+            ?widget.legend,
             Center(child: Text(ArabicText.digits(widget.page), style: muted.copyWith(fontSize: 14))),
           ],
         ),

@@ -15,6 +15,7 @@ abstract final class AppAssets {
 
   static const _data = 'assets/data';
   static const quranData = '$_data/quran_hafs.json';
+  static const tajweedData = '$_data/tajweed.json';
   static const azkarData = '$_data/azkar.json';
   static const asmaaAllahData = '$_data/asmaa_allah.json';
   static const mobasharonData = '$_data/mobasharon.json';

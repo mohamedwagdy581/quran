@@ -129,10 +129,14 @@ Notes:
 - [x] Reader: the أ− / أ+ buttons take the bar's text colour (they were nearly black on green).
 - Known: a translation that finishes downloading while the user scrolls can shift the ayah being read, once per surah.
 
-## Plan 13 — 1.0.5 «مصحف التجويد»
-- The ornamented page with tajweed colours. Must not show in the app before a qualified reviewer approves it.
-- Source: `cpfair/quran-tajweed` (CC BY 4.0, credit needed). It has no tafkheem. Our own colours, not those of any printed mushaf.
-- [ ] Find a qualified tajweed reviewer (owner).
+## Plan 13 — «مصحف التجويد» (moved into 1.0.4 on the owner's decision, 2026-12-26)
+- The ornamented page with tajweed colours and a legend: a third, optional page style. The default is unchanged.
+- [x] Data: `assets/data/tajweed.json`, built by `tool/tajweed/build_tajweed.py` from `cpfair/quran-tajweed`
+  (CC BY 4.0, credited in the app and README). The Mushaf text is not changed.
+- [x] Our own colours, not those of any printed mushaf.
+- Not coloured: tafkheem (not in the source), a natural madd written with a full letter, rules between two
+  ayahs, and the words drawn as one glyph under the sajdah line. A glyph that joins letters takes one colour.
+- [ ] Review by a qualified tajweed reader, before the release goes to users (owner).
 
 ## Ideas — later versions (after 1.0.2)
 - [ ] Stories of the prophets (قصص الأنبياء): text and/or audio.

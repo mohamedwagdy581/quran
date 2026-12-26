@@ -3,13 +3,16 @@ import '../../domain/models/ayah.dart';
 import '../../domain/models/ayah_match.dart';
 import '../../domain/models/juz.dart';
 import '../../domain/models/surah.dart';
+import '../../domain/models/tajweed.dart';
 import '../../domain/repos/quran_repo.dart';
 import '../datasources/quran_local_source.dart';
+import '../datasources/tajweed_local_source.dart';
 
 class QuranRepoImpl implements QuranRepo {
-  QuranRepoImpl(this._source);
+  QuranRepoImpl(this._source, {TajweedLocalSource? tajweed}) : _tajweed = tajweed ?? TajweedLocalSource();
 
   final QuranLocalSource _source;
+  final TajweedLocalSource _tajweed;
   Future<_Index>? _index;
 
   /// Madani surahs per the Madinah Mushaf (King Fahd Complex) headers.
@@ -54,6 +57,10 @@ class QuranRepoImpl implements QuranRepo {
 
   @override
   Future<List<Ayah>> getPageAyahs(int page) async => (await _get()).byPage[page] ?? const [];
+
+  @override
+  Future<Map<int, List<TajweedRun>>> getPageTajweed(int page) async =>
+      {for (final a in await getPageAyahs(page)) a.id: await _tajweed.ofAyah(a.id)};
 
   @override
   Future<Ayah?> getAyah(int surah, int ayah) async {

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/utils/load_status.dart';
 import '../../domain/models/ayah.dart';
 import '../../domain/models/ayah_ref.dart';
+import '../../domain/models/tajweed.dart';
 import '../../domain/repos/quran_repo.dart';
 import '../../domain/repos/reading_progress_repo.dart';
 import 'reader_state.dart';
@@ -69,6 +70,8 @@ class ReaderCubit extends Cubit<ReaderState> {
   /// Ayahs of one Mushaf page, cached.
   Future<List<Ayah>> pageAyahs(int page) async =>
       _pages[page] ??= await _quran.getPageAyahs(page);
+
+  Future<Map<int, List<TajweedRun>>> pageTajweed(int page) => _quran.getPageTajweed(page);
 
   /// Mushaf page that holds [ref], or null if it does not exist.
   Future<int?> pageOf(AyahRef ref) async => (await _quran.getAyah(ref.surah, ref.ayah))?.page;

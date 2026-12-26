@@ -17,6 +17,7 @@ class MushafStyleSection extends StatelessWidget {
         : switch (settings.mushafStyle) {
             MushafStyle.warif => 'الشكل الأساسي، والخط بالمقاس اللي تختاره.',
             MushafStyle.ornamented => 'الخط بيتظبط لوحده عشان الصفحة كلها تبان جوه الإطار.',
+            MushafStyle.tajweed => 'ألوان بتوضّح أحكام التجويد، ومعناها مكتوب تحت الصفحة. الألوان للمساعدة، والأصل التلقّي عن شيخ.',
           };
     return SettingsCard(
       title: 'شكل صفحة المصحف',

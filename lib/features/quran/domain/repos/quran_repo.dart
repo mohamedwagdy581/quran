@@ -2,6 +2,7 @@ import '../models/ayah.dart';
 import '../models/ayah_match.dart';
 import '../models/juz.dart';
 import '../models/surah.dart';
+import '../models/tajweed.dart';
 
 /// Domain contract for reading the Mushaf. Knows nothing about assets/JSON.
 abstract class QuranRepo {
@@ -15,6 +16,9 @@ abstract class QuranRepo {
 
   /// Ayahs printed on one Madinah Mushaf page (1..604), in order.
   Future<List<Ayah>> getPageAyahs(int page);
+
+  /// Tajweed rules of the ayahs on one page, by `Ayah.id`.
+  Future<Map<int, List<TajweedRun>>> getPageTajweed(int page);
 
   Future<Ayah?> getAyah(int surah, int ayah);
 

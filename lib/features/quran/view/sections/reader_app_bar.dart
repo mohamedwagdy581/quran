@@ -27,7 +27,7 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
     final onBar = Theme.of(context).appBarTheme.foregroundColor ?? Colors.white;
     final inMushaf = mode == ReadingMode.mushaf;
     // The ornamented page fits its own text size.
-    final sizeButtons = !inMushaf || settings.state.mushafStyle != MushafStyle.ornamented;
+    final sizeButtons = !inMushaf || !settings.state.mushafStyle.framed;
     // One button more in mushaf mode: narrower ones leave room for the title.
     final buttonStyle = inMushaf
         ? IconButton.styleFrom(

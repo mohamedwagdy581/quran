@@ -4,8 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/settings/app_settings_cubit.dart';
 import '../../../../core/settings/app_settings_state.dart';
 import '../../../../core/ui/app_spacing.dart';
+import '../../domain/models/tajweed.dart';
+import 'tajweed_colors.dart';
 
-/// Two cards to choose how a mushaf page looks. Used in Settings and in the reader.
+/// Cards to choose how a mushaf page looks. Used in Settings and in the reader.
 class MushafStylePicker extends StatelessWidget {
   const MushafStylePicker({super.key});
 
@@ -35,7 +37,7 @@ class MushafStylePicker extends StatelessWidget {
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.md,
+        spacing: AppSpacing.sm,
         children: [
           for (final style in MushafStyle.values)
             Expanded(
@@ -64,6 +66,7 @@ class _StyleCard extends StatelessWidget {
     final (title, subtitle) = switch (style) {
       MushafStyle.warif => ('وارِف', 'الأساسي'),
       MushafStyle.ornamented => ('مزخرف', 'بإطار المصحف'),
+      MushafStyle.tajweed => ('التجويد', 'إطار وألوان'),
     };
     return MergeSemantics(
       child: Semantics(
@@ -79,14 +82,15 @@ class _StyleCard extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs, vertical: AppSpacing.md),
               child: Column(
                 spacing: AppSpacing.xs,
                 children: [
                   CustomPaint(
                     size: const Size(60, 78),
                     painter: _ThumbPainter(
-                      framed: style == MushafStyle.ornamented,
+                      framed: style.framed,
+                      marks: style == MushafStyle.tajweed ? TajweedColors.forBrightness(Theme.of(context).brightness) : null,
                       paper: scheme.surface,
                       line: scheme.onSurfaceVariant.withValues(alpha: .55),
                       band: scheme.primary,
@@ -109,7 +113,7 @@ class _StyleCard extends StatelessWidget {
   }
 }
 
-/// A tiny page: plain lines, with or without a frame.
+/// A tiny page of lines, with or without a frame and colours.
 class _ThumbPainter extends CustomPainter {
   const _ThumbPainter({
     required this.framed,
@@ -117,10 +121,14 @@ class _ThumbPainter extends CustomPainter {
     required this.line,
     required this.band,
     required this.gold,
+    this.marks,
   });
 
   final bool framed;
   final Color paper, line, band, gold;
+
+  /// Colours some of the lines, for the tajweed page.
+  final TajweedColors? marks;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -136,12 +144,25 @@ class _ThumbPainter extends CustomPainter {
       ..color = line
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round;
-    for (var y = inset + 1; y <= size.height - inset; y += 7.5) {
+    var row = 0;
+    for (var y = inset + 1; y <= size.height - inset; y += 7.5, row++) {
       canvas.drawLine(Offset(inset, y), Offset(size.width - inset, y), pen);
+      if (marks case final marks?) {
+        final x = inset + 2 + (row * 11) % 24;
+        final rule = TajweedRule.values[row % (TajweedRule.values.length - 1)];
+        canvas.drawLine(
+          Offset(x, y),
+          Offset(x + 9, y),
+          Paint()
+            ..color = marks.of(rule)
+            ..strokeWidth = 2.6
+            ..strokeCap = StrokeCap.round,
+        );
+      }
     }
   }
 
   @override
   bool shouldRepaint(_ThumbPainter old) =>
-      old.framed != framed || old.paper != paper || old.line != line || old.band != band || old.gold != gold;
+      old.framed != framed || old.marks != marks || old.paper != paper || old.line != line || old.band != band || old.gold != gold;
 }

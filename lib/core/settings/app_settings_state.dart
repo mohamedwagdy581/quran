@@ -6,7 +6,14 @@ import '../../features/translation/domain/translation.dart';
 enum ReadingMode { verses, mushaf }
 
 /// Look of a page in mushaf mode.
-enum MushafStyle { warif, ornamented }
+enum MushafStyle {
+  warif,
+  ornamented,
+  tajweed;
+
+  /// The page sits in the ornamented frame and fits its own text size.
+  bool get framed => this != warif;
+}
 
 class AppSettingsState extends Equatable {
   const AppSettingsState({

@@ -32,12 +32,12 @@ void main() {
         child: MaterialApp(theme: AppTheme.light(), home: Directionality(textDirection: TextDirection.rtl, child: child)),
       );
 
-  testWidgets('picker offers the two styles and applies a tap', (t) async {
+  testWidgets('picker offers the three styles and applies a tap', (t) async {
     final semantics = t.ensureSemantics();
     await t.pumpWidget(app(const Scaffold(body: MushafStylePicker())));
     expect(find.text('وارِف'), findsOneWidget);
     expect(find.text('مزخرف'), findsOneWidget);
-    expect(find.textContaining('التجويد'), findsNothing);
+    expect(find.text('التجويد'), findsOneWidget);
 
     await t.tap(find.text('مزخرف'));
     await t.pump();

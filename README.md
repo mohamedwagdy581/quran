@@ -28,7 +28,7 @@ The full Hafs Mushaf works offline. Around it: recitations from 23 reciters, the
 - Many bookmarks, and the last-read position saved automatically.
 - Share an ayah as an image, with several backgrounds.
 - **Translations** of the meanings under each ayah (off by default): English, French, Urdu, Indonesian and Turkish, from QuranEnc, with their footnotes.
-- **Two mushaf page styles**: the plain page, or a full page inside an ornamented frame.
+- **Three mushaf page styles**: the plain page, a full page inside an ornamented frame, or the frame with tajweed colours and their legend.
 - **Tafsir** under every ayah, from Al-Mukhtasar (QuranEnc). Each surah is cached after its first open.
 - A **khatma planner** (15, 30, 60 or 90 days) with a daily wird, a progress grid, a streak and a reminder.
 
@@ -116,6 +116,7 @@ Release builds on Android need `android/key.properties`, which points to your ow
 
 - Quran text: the Hafs script, bundled with the app.
 - Tafsir: **Al-Mukhtasar fi Tafsir al-Quran** from [QuranEnc.com](https://quranenc.com). The text is shown unchanged.
+- Tajweed rules: [cpfair/quran-tajweed](https://github.com/cpfair/quran-tajweed), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), moved onto this app's Mushaf font by `tool/tajweed/build_tajweed.py`.
 - Translations: [QuranEnc.com](https://quranenc.com), shown unchanged with their title and version.
 - Adhan: recordings from [IslamHouse.com](https://islamhouse.com/ar/audios/808260/), used unchanged with their permission.
 - Recitations: [EveryAyah.com](https://everyayah.com).
