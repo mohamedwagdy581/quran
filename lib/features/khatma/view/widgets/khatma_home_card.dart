@@ -46,7 +46,7 @@ class KhatmaHomeCard extends StatelessWidget {
                   ),
             title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
             subtitle: Text(subtitle),
-            trailing: const Icon(Icons.chevron_left),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () async {
               final cubit = context.read<KhatmaCubit>();
               await context.push(AppRoutes.khatma);

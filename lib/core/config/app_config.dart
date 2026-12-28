@@ -11,7 +11,7 @@ abstract final class AppConfig {
   /// Numeric App Store id; fill it in after the iOS app is created.
   static const appStoreId = '';
 
-  static const supportEmail = 'mohamedwagdy4153@gmail.com';
+  static const supportEmail = 'mohamedwagdy.apps@gmail.com';
 
   /// International format without "+" or spaces, e.g. 201001234567.
   /// Leave empty to hide the WhatsApp button.

@@ -47,7 +47,7 @@ class RecitersSheet extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.download_for_offline_outlined),
               title: const Text('التحميلات (استماع من غير نت)'),
-              trailing: const Icon(Icons.chevron_left),
+              trailing: const Icon(Icons.chevron_right),
               onTap: () {
                 Navigator.of(context).pop();
                 context.push(AppRoutes.downloads);

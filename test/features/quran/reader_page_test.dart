@@ -11,6 +11,7 @@ import 'package:quran/features/quran/data/datasources/quran_local_source.dart';
 import 'package:quran/features/quran/data/repos/quran_repo_impl.dart';
 import 'package:quran/features/quran/data/repos/reading_progress_repo_impl.dart';
 import 'package:quran/features/quran/view/pages/reader_page.dart';
+import 'package:quran/features/quran/view/widgets/mushaf_page.dart';
 import 'package:quran/features/recitation/data/repos/recitation_repo_impl.dart';
 import 'package:quran/features/recitation/view/cubit/recitation_cubit.dart';
 import 'package:quran/features/recitation/view/widgets/player_bar.dart';
@@ -20,7 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../recitation/recitation_test.dart' show FakePlayer;
 
 void main() {
-  testWidgets('ornamented page stays clear of the system bar and of the player', (t) async {
+  testWidgets('a mushaf page stays clear of the system bar and of the player', (t) async {
     const screen = Size(390, 844);
     const systemBar = 48.0;
     t.view
@@ -64,14 +65,16 @@ void main() {
     }
 
     final pageNumber = find.text('٢٨٧');
-    double fontSize() => t
-        .widgetList<RichText>(find.byType(RichText))
-        .firstWhere((w) => w.text.style?.fontFamily == AppText.quranFont)
-        .text
-        .style!
-        .fontSize!;
-    expect(t.getRect(pageNumber).bottom, lessThanOrEqualTo(screen.height - systemBar));
-    final full = fontSize();
+    double hidden() => t
+        .state<ScrollableState>(find.descendant(of: find.byType(MushafPage), matching: find.byType(Scrollable)))
+        .position
+        .maxScrollExtent;
+    for (final style in MushafStyle.values) {
+      await t.runAsync(() => settings.setMushafStyle(style));
+      await t.pump();
+      expect(t.getRect(pageNumber).bottom, lessThanOrEqualTo(screen.height - systemBar), reason: style.name);
+      expect(hidden(), 0, reason: style.name);
+    }
 
     await t.runAsync(() => recitation.playSurah(17, fromAyah: 50));
     await t.pump();
@@ -81,7 +84,7 @@ void main() {
     expect(t.getRect(pageNumber).bottom, lessThanOrEqualTo(player.top));
     // No gap left for the system bar twice, and the text fits the new height.
     expect(player.top - t.getRect(pageNumber).bottom, lessThan(systemBar / 2));
-    expect(fontSize(), lessThan(full));
+    expect(hidden(), 0);
     expect(t.takeException(), isNull);
 
     await t.pumpWidget(const SizedBox());

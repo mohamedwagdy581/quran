@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/utils/load_status.dart';
 import '../../domain/models/ayah.dart';
 import '../../domain/models/ayah_ref.dart';
+import '../../domain/models/mushaf_line.dart';
 import '../../domain/models/tajweed.dart';
 import '../../domain/repos/quran_repo.dart';
 import '../../domain/repos/reading_progress_repo.dart';
@@ -22,6 +23,7 @@ class ReaderCubit extends Cubit<ReaderState> {
   final Duration saveDelay;
 
   final _pages = <int, List<Ayah>>{};
+  final _lines = <int, List<MushafLine>>{};
   Timer? _saveTimer;
 
   Future<void> load(int surahNumber, {int? ayah}) async {
@@ -70,6 +72,10 @@ class ReaderCubit extends Cubit<ReaderState> {
   /// Ayahs of one Mushaf page, cached.
   Future<List<Ayah>> pageAyahs(int page) async =>
       _pages[page] ??= await _quran.getPageAyahs(page);
+
+  /// The same page in the lines of the print, cached.
+  Future<List<MushafLine>> pageLines(int page) async =>
+      _lines[page] ??= await _quran.getPageLines(page);
 
   Future<Map<int, List<TajweedRun>>> pageTajweed(int page) => _quran.getPageTajweed(page);
 

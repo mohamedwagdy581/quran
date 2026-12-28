@@ -75,7 +75,7 @@ class RamadanView extends StatelessWidget {
               leading: Icon(Icons.menu_book_outlined, color: scheme.primary),
               title: Text(s.hasKhatma ? 'ختمتك شغالة' : 'ختمة رمضان', style: const TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(s.hasKhatma ? 'كمّل وردك من صفحة الختمة' : 'جزء كل يوم وتختم مع آخر الشهر'),
-              trailing: const Icon(Icons.chevron_left),
+              trailing: const Icon(Icons.chevron_right),
               onTap: () async {
                 if (!s.hasKhatma) {
                   await cubit.startKhatma();
@@ -92,7 +92,7 @@ class RamadanView extends StatelessWidget {
               leading: Icon(Icons.notifications_active_outlined, color: scheme.primary),
               title: const Text('تنبيهات رمضان', style: TextStyle(fontWeight: FontWeight.w700)),
               subtitle: const Text('السحور والإفطار والتراويح والعشر الأواخر'),
-              trailing: const Icon(Icons.chevron_left),
+              trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.seasonalAlerts),
             ),
           ),
@@ -105,7 +105,7 @@ class RamadanView extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.location_on_outlined),
                 title: const Text('حدد موقعك عشان نطلعلك الإمساكية'),
-                trailing: const Icon(Icons.chevron_left),
+                trailing: const Icon(Icons.chevron_right),
                 onTap: () async {
                   await context.push(AppRoutes.prayerLocation);
                   cubit.load();

@@ -87,6 +87,7 @@ void main() {
       reader = ReaderCubit(quran, ReadingProgressRepoImpl(storage));
       await reader.loadPage(page);
       await reader.pageAyahs(page);
+      await reader.pageLines(page);
       await reader.pageTajweed(page);
     });
     await t.pumpWidget(MultiBlocProvider(
@@ -105,20 +106,26 @@ void main() {
     await t.pump();
   }
 
-  RichText quranText(WidgetTester t) => t.widget<RichText>(find
-      .byWidgetPredicate((w) => w is RichText && w.text.style?.fontFamily == AppText.quranFont)
-      .first);
+  List<RichText> quranText(WidgetTester t) => t
+      .widgetList<RichText>(
+        find.byWidgetPredicate((w) => w is RichText && w.text.style?.fontFamily == AppText.quranFont),
+      )
+      .toList();
 
   testWidgets('the page is coloured and its text is untouched', (t) async {
     await pumpPage(t, 287);
     final ayahs = (await t.runAsync(() => quran.getPageAyahs(287)))!;
-    final text = quranText(t).text;
-    expect(text.toPlainText(), ayahs.map((a) => '${a.text} ').join());
+    final lines = quranText(t);
+    expect(lines.map((l) => l.text.toPlainText()).join(' '), ayahs.map((a) => a.text).join(' '));
     final used = <Color>{};
-    text.visitChildren((s) {
-      if (s.style?.color case final c?) used.add(c);
-      return true;
-    });
+    for (final l in lines) {
+      l.text.visitChildren((s) {
+        if (s.style?.color case final c?) used.add(c);
+        // The heavier letters are drawn in the letters' own colour.
+        if (s.style?.shadows case final shadows?) expect(shadows.map((x) => x.color).toSet(), {s.style!.color});
+        return true;
+      });
+    }
     const colors = TajweedColors.light;
     expect(used, containsAll([colors.of(TajweedRule.ghunnah), colors.of(TajweedRule.qalqalah)]));
     expect(find.byType(TajweedLegend), findsOneWidget);
@@ -127,10 +134,9 @@ void main() {
 
   testWidgets('plain and coloured letters both report the tapped ayah', (t) async {
     await pumpPage(t, 287);
-    final finder = find.byWidget(quranText(t));
-    final box = t.getRect(finder);
-    for (var x = 20.0; x < 200; x += 15) {
-      await t.tapAt(box.topRight + Offset(-x, 15));
+    final box = t.getRect(find.byWidget(quranText(t).first));
+    for (var x = 40.0; x < 220; x += 15) {
+      await t.tapAt(box.centerRight + Offset(-x, 0));
     }
     expect(tapped, hasLength(12));
     expect(tapped.map((a) => a.number).toSet(), {50});

@@ -108,7 +108,7 @@ class _PrayerSettingsView extends StatelessWidget {
                         leading: const Icon(Icons.record_voice_over_outlined),
                         title: const Text('المؤذن'),
                         subtitle: Text(a.muezzin().name),
-                        trailing: const Icon(Icons.chevron_left),
+                        trailing: const Icon(Icons.chevron_right),
                         onTap: () => MuezzinsSheet.show(context, fajr: false),
                       ),
                       ListTile(
@@ -120,7 +120,7 @@ class _PrayerSettingsView extends StatelessWidget {
                               ? 'نفس المؤذن'
                               : a.muezzin(fajr: true).name,
                         ),
-                        trailing: const Icon(Icons.chevron_left),
+                        trailing: const Icon(Icons.chevron_right),
                         onTap: () => MuezzinsSheet.show(context, fajr: true),
                       ),
                     ],

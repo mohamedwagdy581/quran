@@ -54,13 +54,13 @@ void main() {
     expect(find.text('هيظهر لما تختار «صفحات المصحف».'), findsOneWidget);
     await cubit.setReadingMode(ReadingMode.mushaf);
     await t.pump();
-    expect(find.text('الشكل الأساسي، والخط بالمقاس اللي تختاره.'), findsOneWidget);
+    expect(find.text('نفس سطور المصحف المطبوع. لو عايز الخط أكبر، دوس «أ+» وإنت بتقرا.'), findsOneWidget);
     await cubit.setMushafStyle(MushafStyle.ornamented);
     await t.pump();
-    expect(find.text('الخط بيتظبط لوحده عشان الصفحة كلها تبان جوه الإطار.'), findsOneWidget);
+    expect(find.text('نفس سطور المصحف المطبوع، جوه إطار مزخرف. لو عايز الخط أكبر، دوس «أ+» وإنت بتقرا.'), findsOneWidget);
   });
 
-  testWidgets('reader bar: palette in mushaf mode only, no size buttons when ornamented', (t) async {
+  testWidgets('reader bar: palette in mushaf mode only, size buttons zoom the page', (t) async {
     t.view
       ..physicalSize = const Size(320, 568)
       ..devicePixelRatio = 1;
@@ -85,8 +85,18 @@ void main() {
     await t.tap(find.text('مزخرف'));
     await t.pumpAndSettle();
     expect(cubit.state.mushafStyle, MushafStyle.ornamented);
-    expect(find.byTooltip('تكبير الخط'), findsNothing);
-    expect(find.byTooltip('تصغير الخط'), findsNothing);
+    await t.tapAt(const Offset(10, 10)); // Closes the sheet.
+    await t.pumpAndSettle();
+    final size = cubit.state.quranFontSize;
+    await t.tap(find.byTooltip('تصغير الخط'), warnIfMissed: false);
+    expect(cubit.state.mushafZoom, 1);
+    await t.tap(find.byTooltip('تكبير الخط'));
+    await t.pump();
+    expect(cubit.state.mushafZoom, closeTo(1.2, .001));
+    await t.tap(find.byTooltip('تصغير الخط'));
+    await t.pump();
+    expect(cubit.state.mushafZoom, 1);
+    expect(cubit.state.quranFontSize, size);
     expect(t.takeException(), isNull);
   });
 }

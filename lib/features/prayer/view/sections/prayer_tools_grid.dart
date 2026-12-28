@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/ui/app_spacing.dart';
 
-/// Qibla, mosques, Hijri, Ramadan, zakat, adhan settings.
+/// Shortcuts to the screens people open most.
 class PrayerToolsGrid extends StatelessWidget {
   const PrayerToolsGrid({super.key, required this.onReturn});
 
@@ -18,6 +18,9 @@ class PrayerToolsGrid extends StatelessWidget {
     (Icons.nightlight_outlined, 'وضع رمضان', AppRoutes.ramadan),
     (Icons.calculate_outlined, 'حاسبة الزكاة', AppRoutes.zakat),
     (Icons.notifications_active_outlined, 'الأذان', AppRoutes.prayerSettings),
+    (Icons.swap_horiz, 'محوّل التاريخ', AppRoutes.dateConverter),
+    (Icons.event_available_outlined, 'تنبيهات الصيام', AppRoutes.seasonalAlerts),
+    (Icons.download_outlined, 'تحميل التلاوات', AppRoutes.downloads),
   ];
 
   @override
@@ -29,7 +32,7 @@ class PrayerToolsGrid extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: AppSpacing.sm,
       crossAxisSpacing: AppSpacing.sm,
-      childAspectRatio: 1.08,
+      childAspectRatio: 1.15,
       children: [
         for (final (icon, label, route) in _tools)
           Material(

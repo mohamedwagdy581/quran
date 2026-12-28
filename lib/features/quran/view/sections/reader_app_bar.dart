@@ -26,8 +26,6 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
     final surah = state.surah;
     final onBar = Theme.of(context).appBarTheme.foregroundColor ?? Colors.white;
     final inMushaf = mode == ReadingMode.mushaf;
-    // The ornamented page fits its own text size.
-    final sizeButtons = !inMushaf || !settings.state.mushafStyle.framed;
     // One button more in mushaf mode: narrower ones leave room for the title.
     final buttonStyle = inMushaf
         ? IconButton.styleFrom(
@@ -37,12 +35,16 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
           )
         : null;
     // The size buttons are text, which does not take the bar's icon colour.
-    final canShrink = size > AppSettingsState.minFontSize;
-    final canGrow = size < AppSettingsState.maxFontSize;
+    final zoom = settings.state.mushafZoom;
+    final canShrink = inMushaf ? zoom > 1 : size > AppSettingsState.minFontSize;
+    final canGrow = inMushaf ? zoom < AppSettingsState.maxMushafZoom : size < AppSettingsState.maxFontSize;
     Color sizeColor(bool enabled) => enabled ? onBar : onBar.withValues(alpha: .4);
 
-    void setSize(double v) =>
-        settings.setQuranFontSize(v.clamp(AppSettingsState.minFontSize, AppSettingsState.maxFontSize));
+    void step(int by) => inMushaf
+        ? settings.setMushafZoom(zoom + by * AppSettingsState.mushafZoomStep)
+        : settings.setQuranFontSize(
+            (size + by * _fontStep).clamp(AppSettingsState.minFontSize, AppSettingsState.maxFontSize),
+          );
 
     return AppBar(
       toolbarHeight: 64,
@@ -94,21 +96,18 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           child: Text(mode == ReadingMode.verses ? 'مصحف' : 'آيات'),
         ),
-        if (sizeButtons) ...[
           IconButton(
             style: buttonStyle,
             tooltip: 'تصغير الخط',
-            onPressed: canShrink ? () => setSize(size - _fontStep) : null,
+            onPressed: canShrink ? () => step(-1) : null,
             icon: Text('أ−', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: sizeColor(canShrink))),
           ),
           IconButton(
             style: buttonStyle,
             tooltip: 'تكبير الخط',
-            onPressed: canGrow ? () => setSize(size + _fontStep) : null,
+            onPressed: canGrow ? () => step(1) : null,
             icon: Text('أ+', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: sizeColor(canGrow))),
           ),
-        ] else
-          const SizedBox(width: 8),
       ],
     );
   }

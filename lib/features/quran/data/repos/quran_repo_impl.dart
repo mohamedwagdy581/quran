@@ -2,17 +2,22 @@ import '../../../../core/utils/arabic_text.dart';
 import '../../domain/models/ayah.dart';
 import '../../domain/models/ayah_match.dart';
 import '../../domain/models/juz.dart';
+import '../../domain/models/mushaf_line.dart';
 import '../../domain/models/surah.dart';
 import '../../domain/models/tajweed.dart';
 import '../../domain/repos/quran_repo.dart';
+import '../datasources/mushaf_lines_source.dart';
 import '../datasources/quran_local_source.dart';
 import '../datasources/tajweed_local_source.dart';
 
 class QuranRepoImpl implements QuranRepo {
-  QuranRepoImpl(this._source, {TajweedLocalSource? tajweed}) : _tajweed = tajweed ?? TajweedLocalSource();
+  QuranRepoImpl(this._source, {TajweedLocalSource? tajweed, MushafLinesSource? lines})
+      : _tajweed = tajweed ?? TajweedLocalSource(),
+        _lines = lines ?? MushafLinesSource();
 
   final QuranLocalSource _source;
   final TajweedLocalSource _tajweed;
+  final MushafLinesSource _lines;
   Future<_Index>? _index;
 
   /// Madani surahs per the Madinah Mushaf (King Fahd Complex) headers.
@@ -57,6 +62,10 @@ class QuranRepoImpl implements QuranRepo {
 
   @override
   Future<List<Ayah>> getPageAyahs(int page) async => (await _get()).byPage[page] ?? const [];
+
+  @override
+  Future<List<MushafLine>> getPageLines(int page) async =>
+      MushafLine.layOut(await getPageAyahs(page), await _lines.ofPage(page));
 
   @override
   Future<Map<int, List<TajweedRun>>> getPageTajweed(int page) async =>

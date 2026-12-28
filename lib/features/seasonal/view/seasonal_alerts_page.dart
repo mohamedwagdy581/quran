@@ -61,7 +61,7 @@ class SeasonalAlertsView extends StatelessWidget {
                   leading: const Icon(Icons.schedule),
                   title: const Text('وقت التنبيه'),
                   subtitle: Text('${settings.hour >= 4 && settings.hour < 16 ? 'اليوم اللي قبله' : 'الليلة اللي قبله'}، الساعة ${RemindersSection.time(settings.hour, settings.minute)}'),
-                  trailing: const Icon(Icons.chevron_left),
+                  trailing: const Icon(Icons.chevron_right),
                   onTap: () async {
                     final t = await showTimePicker(
                       context: context,
@@ -80,7 +80,7 @@ class SeasonalAlertsView extends StatelessWidget {
                     leading: Icon(Icons.location_on_outlined, color: scheme.primary),
                     title: const Text('حدد موقعك الأول'),
                     subtitle: const Text('عشان نحسب الفجر والمغرب والعشا عندك'),
-                    trailing: const Icon(Icons.chevron_left),
+                    trailing: const Icon(Icons.chevron_right),
                     onTap: () async {
                       await context.push(AppRoutes.prayerLocation);
                       await cubit.load();

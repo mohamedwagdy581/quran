@@ -1,20 +1,20 @@
+import 'dart:math' as math;
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/settings/app_settings_cubit.dart';
 import '../../../../core/settings/app_settings_state.dart';
-import '../../../../core/ui/app_spacing.dart';
 import '../../../../core/ui/app_text.dart';
-import '../../../../core/utils/arabic_text.dart';
 import '../../domain/models/ayah.dart';
 import '../../domain/models/ayah_ref.dart';
+import '../../domain/models/mushaf_line.dart';
 import '../../domain/models/tajweed.dart';
 import '../../domain/repos/quran_repo.dart';
 import '../cubit/reader_cubit.dart';
 import '../cubit/reader_state.dart';
-import '../widgets/ornamented_page.dart';
-import '../widgets/surah_header.dart';
+import '../widgets/mushaf_page.dart';
 import '../widgets/tajweed_colors.dart';
 import '../widgets/tajweed_legend.dart';
 
@@ -81,130 +81,92 @@ class _MushafPage extends StatefulWidget {
 }
 
 class _MushafPageState extends State<_MushafPage> {
-  late final Future<List<Ayah>> _ayahs = context.read<ReaderCubit>().pageAyahs(widget.page);
+  late final _page = _load(context.read<ReaderCubit>());
   late final _tajweed = context.read<ReaderCubit>().pageTajweed(widget.page);
-  final _recognizers = <TapGestureRecognizer>[];
+  final _recognizers = <Ayah, TapGestureRecognizer>{};
+
+  Future<(List<Ayah>, List<MushafLine>)> _load(ReaderCubit cubit) async =>
+      (await cubit.pageAyahs(widget.page), await cubit.pageLines(widget.page));
 
   @override
   void dispose() {
-    for (final r in _recognizers) {
+    for (final r in _recognizers.values) {
       r.dispose();
     }
     super.dispose();
   }
 
-  TapGestureRecognizer _tap(Ayah a) {
-    final r = TapGestureRecognizer()..onTap = () => widget.onAyahTap(a);
-    _recognizers.add(r);
-    return r;
-  }
-
-  /// Text of one ayah in a page: tappable, and highlighted while it is recited
-  /// or when the reader was opened on it.
+  /// Some words of an ayah: tappable, and highlighted while it is recited or
+  /// when the reader was opened on it.
   /// With [tajweed], its letters are coloured by rule; the text stays the same.
-  TextSpan _span(Ayah a, ReaderState state, ColorScheme scheme, [List<TajweedRun>? tajweed]) {
-    final tap = _tap(a);
+  TextSpan _span(AyahPart part, ReaderState state, ColorScheme scheme, bool bold, [List<TajweedRun>? tajweed]) {
+    final (ayah: a, :start, :end) = part;
+    final tap = _recognizers[a] ??= TapGestureRecognizer()..onTap = () => widget.onAyahTap(a);
     final style = widget.playing == a.ref
         ? TextStyle(backgroundColor: scheme.tertiaryContainer)
         : state.focus == a.ref
             ? TextStyle(backgroundColor: scheme.primaryContainer.withValues(alpha: .6))
             : null;
-    final text = '${a.text} ';
-    if (tajweed == null || tajweed.isEmpty) return TextSpan(text: text, recognizer: tap, style: style);
+    TextSpan plain(int from, int to, [TextStyle? style]) =>
+        TextSpan(text: a.text.substring(from, to), recognizer: tap, style: style);
+
+    final runs = [
+      for (final r in tajweed ?? const <TajweedRun>[])
+        if (r.end > start && r.start < end) r,
+    ];
+    if (runs.isEmpty) return plain(start, end, style);
 
     final colors = TajweedColors.forBrightness(scheme.brightness);
-    var at = 0;
+    var at = start;
     final parts = <TextSpan>[];
-    for (final r in tajweed) {
-      if (r.start > at) parts.add(TextSpan(text: text.substring(at, r.start), recognizer: tap));
-      parts.add(TextSpan(
-        text: text.substring(r.start, r.end),
-        recognizer: tap,
-        style: TextStyle(color: colors.of(r.rule)),
-      ));
-      at = r.end;
+    for (final r in runs) {
+      final (from, to) = (math.max(r.start, start), math.min(r.end, end));
+      if (from > at) parts.add(plain(at, from));
+      final color = colors.of(r.rule);
+      parts.add(plain(from, to, TextStyle(color: color, shadows: bold ? AppText.heavier(color) : null)));
+      at = to;
     }
-    parts.add(TextSpan(text: text.substring(at), recognizer: tap));
+    if (at < end) parts.add(plain(at, end));
     return TextSpan(style: style, children: parts);
   }
 
   @override
   Widget build(BuildContext context) {
     final state = context.watch<ReaderCubit>().state;
-    final style = context.select((AppSettingsCubit c) => c.state.mushafStyle);
-    final fontSize = context.select((AppSettingsCubit c) => c.state.quranFontSize);
+    final settings = context.watch<AppSettingsCubit>().state;
+    final style = settings.mushafStyle;
     final scheme = Theme.of(context).colorScheme;
-    final muted = TextStyle(color: scheme.onSurfaceVariant, fontSize: 12);
 
-    return FutureBuilder<List<Ayah>>(
-      future: _ayahs,
+    return FutureBuilder(
+      future: _page,
       builder: (context, snap) {
-        final ayahs = snap.data;
-        if (ayahs == null || ayahs.isEmpty) return const Center(child: CircularProgressIndicator());
-        for (final r in _recognizers) {
-          r.dispose();
-        }
-        _recognizers.clear();
+        final (ayahs, lines) = snap.data ?? (const <Ayah>[], const <MushafLine>[]);
+        if (ayahs.isEmpty) return const Center(child: CircularProgressIndicator());
 
-        if (style.framed) {
-          Widget framed([Map<int, List<TajweedRun>>? tajweed]) => OrnamentedPage(
-                page: widget.page,
-                ayahs: ayahs,
-                surahs: state.surahs,
-                basmala: state.basmala,
-                span: (a) => _span(a, state, scheme, tajweed?[a.id]),
-                legend: style == MushafStyle.tajweed ? const TajweedLegend() : null,
-              );
-          if (style != MushafStyle.tajweed) return framed();
-          return FutureBuilder(future: _tajweed, builder: (_, snap) => framed(snap.data));
-        }
-
-        // Split the page into blocks: a surah header wherever a surah starts,
-        // and runs of continuous text between them.
-        final blocks = <Widget>[];
-        var run = <InlineSpan>[];
-        void flush() {
-          if (run.isEmpty) return;
-          blocks.add(Text.rich(
-            TextSpan(children: run),
-            textAlign: TextAlign.justify,
-            style: TextStyle(fontFamily: AppText.quranFont, fontSize: fontSize, height: 2.0, color: scheme.onSurface),
-          ));
-          run = [];
-        }
-
-        for (final a in ayahs) {
-          if (a.number == 1) {
-            flush();
-            blocks.add(Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-              child: SurahHeader(surah: state.surahs[a.surahNumber - 1], basmala: state.basmala, fontSize: fontSize),
-            ));
+        Widget view([Map<int, List<TajweedRun>>? tajweed]) {
+          for (final r in _recognizers.values) {
+            r.dispose();
           }
-          run.add(_span(a, state, scheme));
+          _recognizers.clear();
+          return MushafPage(
+            page: widget.page,
+            lines: lines,
+            ayahs: ayahs,
+            surahs: state.surahs,
+            basmala: state.basmala,
+            span: (part) => _span(part, state, scheme, settings.boldMushaf, tajweed?[part.ayah.id]),
+            framed: style.framed,
+            style: TextStyle(
+              color: scheme.onSurface,
+              shadows: settings.boldMushaf ? AppText.heavier(scheme.onSurface) : null,
+            ),
+            zoom: settings.mushafZoom,
+            legend: style == MushafStyle.tajweed ? const TajweedLegend() : null,
+          );
         }
-        flush();
 
-        final first = ayahs.first;
-        return SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('سورة ${state.surahs[first.surahNumber - 1].nameAr}', style: muted),
-                  Text('الجزء ${ArabicText.digits(first.juz)}', style: muted),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              ...blocks,
-              const SizedBox(height: AppSpacing.md),
-              Center(child: Text(ArabicText.digits(widget.page), style: muted.copyWith(fontSize: 14))),
-            ],
-          ),
-        );
+        if (style != MushafStyle.tajweed) return view();
+        return FutureBuilder(future: _tajweed, builder: (_, snap) => view(snap.data));
       },
     );
   }

@@ -131,11 +131,10 @@ class _ReaderView extends StatelessWidget {
     final state = context.watch<ReaderCubit>().state;
     final mode = context.select((AppSettingsCubit c) => c.state.readingMode);
     final playing = context.select((RecitationCubit c) => c.state.active ? c.state.current : null);
-    // The ornamented page is fixed to the screen, so it must end above the
+    // A mushaf page is fixed to the screen, so it must end above the
     // system bar. The player covers that space itself while it shows.
-    final framed = context.select((AppSettingsCubit c) => c.state.mushafStyle.framed);
     final playerShown = context.select((RecitationCubit c) => c.state.active);
-    final bottomInset = framed && !playerShown ? MediaQuery.paddingOf(context).bottom : 0.0;
+    final bottomInset = !playerShown ? MediaQuery.paddingOf(context).bottom : 0.0;
     return BlocListener<RecitationCubit, RecitationState>(
       // Verses mode shows one surah: open the next one when auto-next moves on.
       // (Mushaf mode follows page by page on its own.)

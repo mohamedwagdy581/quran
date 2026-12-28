@@ -34,7 +34,7 @@
 التطبيق مناسب لكل الأعمار، ولا يجمع بيانات من أي مستخدم.
 
 ## التواصل
-لأي سؤال عن الخصوصية: mohamedwagdy4153@gmail.com
+لأي سؤال عن الخصوصية: mohamedwagdy.apps@gmail.com
 
 ---
 
@@ -52,4 +52,4 @@ The app has no accounts, ads, analytics or tracking. It does not collect, sell o
 - **Notifications:** adhan, daily wird and azkar reminders are scheduled locally. You can turn them off in Settings.
 - **Network:** the app contacts EveryAyah.com (recitation audio), QuranEnc.com (tafsir, and translations if you turn them on) and IslamHouse.com (adhan recordings) only when you ask for that content.
   Only the number of the surah, ayah or recording is sent. Like any website, those servers see your IP address.
-- **Contact:** mohamedwagdy4153@gmail.com
+- **Contact:** mohamedwagdy.apps@gmail.com

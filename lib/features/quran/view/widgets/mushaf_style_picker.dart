@@ -34,7 +34,8 @@ class MushafStylePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selected = context.select((AppSettingsCubit c) => c.state.mushafStyle);
-    return IntrinsicHeight(
+    final bold = context.select((AppSettingsCubit c) => c.state.boldMushaf);
+    final styles = IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.sm,
@@ -49,6 +50,20 @@ class MushafStylePicker extends StatelessWidget {
             ),
         ],
       ),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.sm,
+      children: [
+        styles,
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('خط أوضح'),
+          subtitle: const Text('حروف المصحف أتقل شوية'),
+          value: bold,
+          onChanged: context.read<AppSettingsCubit>().setBoldMushaf,
+        ),
+      ],
     );
   }
 }

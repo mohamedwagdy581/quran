@@ -60,7 +60,7 @@ class ContinueReadingCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_left, color: onPrimary),
+              Icon(Icons.chevron_right, color: onPrimary),
             ],
           ),
         ),

@@ -20,6 +20,9 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
   static const _kTranslation = 'settings.translation';
   static const _kGregorianDate = 'settings.gregorian_date';
 
+  static const _kMushafZoom = 'settings.mushaf_zoom';
+  static const _kBoldMushaf = 'settings.bold_mushaf';
+
   void _load() {
     final theme = ThemeMode.values.asNameMap()[_storage.getString(_kThemeMode)];
     final mode = ReadingMode.values.asNameMap()[_storage.getString(_kReadingMode)];
@@ -30,6 +33,8 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
       mushafStyle: MushafStyle.values.asNameMap()[_storage.getString(_kMushafStyle)],
       translation: () => Translation.values.asNameMap()[_storage.getString(_kTranslation)],
       gregorianDate: _storage.getBool(_kGregorianDate),
+      mushafZoom: _storage.getDouble(_kMushafZoom)?.clamp(1, AppSettingsState.maxMushafZoom),
+      boldMushaf: _storage.getBool(_kBoldMushaf),
       quranFontSize: size?.clamp(
         AppSettingsState.minFontSize,
         AppSettingsState.maxFontSize,
@@ -68,6 +73,20 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
   Future<void> setGregorianDate(bool on) async {
     emit(state.copyWith(gregorianDate: on));
     await _storage.setBool(_kGregorianDate, on);
+  }
+
+  Future<void> setMushafZoom(double zoom) async {
+    // Whole steps, so going back down always ends at the printed page.
+    const step = AppSettingsState.mushafZoomStep;
+    final snapped = 1 + ((zoom - 1) / step).round() * step;
+    final value = snapped.clamp(1.0, AppSettingsState.maxMushafZoom);
+    emit(state.copyWith(mushafZoom: value));
+    await _storage.setDouble(_kMushafZoom, value);
+  }
+
+  Future<void> setBoldMushaf(bool on) async {
+    emit(state.copyWith(boldMushaf: on));
+    await _storage.setBool(_kBoldMushaf, on);
   }
 
   Future<void> resetQuranFont() => setQuranFontSize(AppSettingsState.defaultFontSize);

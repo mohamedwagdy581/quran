@@ -11,7 +11,7 @@ enum MushafStyle {
   ornamented,
   tajweed;
 
-  /// The page sits in the ornamented frame and fits its own text size.
+  /// The page sits in the ornamented frame.
   bool get framed => this != warif;
 }
 
@@ -23,11 +23,16 @@ class AppSettingsState extends Equatable {
     required this.mushafStyle,
     this.translation,
     this.gregorianDate = false,
+    this.mushafZoom = 1,
+    this.boldMushaf = true,
   });
 
   static const minFontSize = 20.0;
   static const maxFontSize = 44.0;
   static const defaultFontSize = 28.0;
+
+  /// Steps of [mushafZoom]; 1 is the page as printed.
+  static const maxMushafZoom = 2.2, mushafZoomStep = .2;
 
   static const initial = AppSettingsState(
     themeMode: ThemeMode.system,
@@ -38,7 +43,7 @@ class AppSettingsState extends Equatable {
 
   final ThemeMode themeMode;
 
-  /// Font size of the Quran text in both reading modes.
+  /// Font size of the Quran text in verses mode, and of the azkar.
   final double quranFontSize;
 
   /// Last reading mode the user picked in the reader.
@@ -53,6 +58,13 @@ class AppSettingsState extends Equatable {
   /// The prayer card shows the Gregorian date instead of the Hijri one.
   final bool gregorianDate;
 
+  /// How much larger than the printed page the text of mushaf mode is. At 1
+  /// the page keeps the print's own lines.
+  final double mushafZoom;
+
+  /// Heavier letters in mushaf mode.
+  final bool boldMushaf;
+
   AppSettingsState copyWith({
     ThemeMode? themeMode,
     double? quranFontSize,
@@ -60,6 +72,8 @@ class AppSettingsState extends Equatable {
     MushafStyle? mushafStyle,
     Translation? Function()? translation,
     bool? gregorianDate,
+    double? mushafZoom,
+    bool? boldMushaf,
   }) {
     return AppSettingsState(
       themeMode: themeMode ?? this.themeMode,
@@ -68,9 +82,13 @@ class AppSettingsState extends Equatable {
       mushafStyle: mushafStyle ?? this.mushafStyle,
       translation: translation == null ? this.translation : translation(),
       gregorianDate: gregorianDate ?? this.gregorianDate,
+      mushafZoom: mushafZoom ?? this.mushafZoom,
+      boldMushaf: boldMushaf ?? this.boldMushaf,
     );
   }
 
   @override
-  List<Object?> get props => [themeMode, quranFontSize, readingMode, mushafStyle, translation, gregorianDate];
+  List<Object?> get props => [
+        themeMode, quranFontSize, readingMode, mushafStyle, translation, gregorianDate, mushafZoom, boldMushaf, //
+      ];
 }

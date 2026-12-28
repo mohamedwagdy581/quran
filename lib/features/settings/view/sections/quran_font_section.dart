@@ -22,7 +22,7 @@ class QuranFontSection extends StatelessWidget {
         );
 
     return SettingsCard(
-      title: 'حجم خط المصحف',
+      title: 'حجم خط الآيات والأذكار',
       trailing: Text(
         ArabicText.digits(size.round()),
         style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700, fontSize: 16),
