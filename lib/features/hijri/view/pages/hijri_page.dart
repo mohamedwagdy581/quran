@@ -52,6 +52,17 @@ class HijriView extends StatelessWidget {
               onTap: () => context.push(AppRoutes.seasonalAlerts),
             ),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          Card(
+            margin: EdgeInsets.zero,
+            child: ListTile(
+              leading: Icon(Icons.swap_horiz, color: scheme.primary),
+              title: const Text('محوّل التاريخ'),
+              subtitle: const Text('من ميلادي لهجري والعكس'),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => context.push(AppRoutes.dateConverter),
+            ),
+          ),
           const SizedBox(height: AppSpacing.lg),
           Text(
             'التواريخ تقريبية وممكن تفرق يوم حسب رؤية الهلال · تقدر تعدّل ±١ من إعدادات الصلاة',

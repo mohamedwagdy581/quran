@@ -7,6 +7,7 @@ import '../../features/azkar/view/pages/azkar_home_page.dart';
 import '../../features/prayer/view/pages/prayer_home_page.dart';
 import '../../features/home_widgets/data/home_widget_sync.dart';
 import '../../features/khatma/view/pages/khatma_page.dart';
+import '../../features/hijri/view/pages/date_converter_page.dart';
 import '../../features/hijri/view/pages/hijri_page.dart';
 import '../../features/prayer/view/pages/location_page.dart';
 import '../../features/qibla/view/pages/mosques_page.dart';
@@ -63,7 +64,9 @@ final appRouter = GoRouter(
           GoRoute(path: 'settings', parentNavigatorKey: _rootKey, builder: (_, _) => const PrayerSettingsPage()),
           GoRoute(path: 'qibla', parentNavigatorKey: _rootKey, builder: (_, _) => const QiblaPage()),
           GoRoute(path: 'mosques', parentNavigatorKey: _rootKey, builder: (_, _) => const MosquesPage()),
-          GoRoute(path: 'hijri', parentNavigatorKey: _rootKey, builder: (_, _) => const HijriPage()),
+          GoRoute(path: 'hijri', parentNavigatorKey: _rootKey, builder: (_, _) => const HijriPage(), routes: [
+            GoRoute(path: 'convert', parentNavigatorKey: _rootKey, builder: (_, _) => const DateConverterPage()),
+          ]),
           GoRoute(path: 'ramadan', parentNavigatorKey: _rootKey, builder: (_, _) => const RamadanPage()),
           GoRoute(path: 'zakat', parentNavigatorKey: _rootKey, builder: (_, _) => const ZakatPage()),
         ]),
