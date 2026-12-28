@@ -18,6 +18,7 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
   static const _kReadingMode = 'settings.reading_mode';
   static const _kMushafStyle = 'settings.mushaf_style';
   static const _kTranslation = 'settings.translation';
+  static const _kGregorianDate = 'settings.gregorian_date';
 
   void _load() {
     final theme = ThemeMode.values.asNameMap()[_storage.getString(_kThemeMode)];
@@ -28,6 +29,7 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
       readingMode: mode,
       mushafStyle: MushafStyle.values.asNameMap()[_storage.getString(_kMushafStyle)],
       translation: () => Translation.values.asNameMap()[_storage.getString(_kTranslation)],
+      gregorianDate: _storage.getBool(_kGregorianDate),
       quranFontSize: size?.clamp(
         AppSettingsState.minFontSize,
         AppSettingsState.maxFontSize,
@@ -61,6 +63,11 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
     translation == null
         ? await _storage.remove(_kTranslation)
         : await _storage.setString(_kTranslation, translation.name);
+  }
+
+  Future<void> setGregorianDate(bool on) async {
+    emit(state.copyWith(gregorianDate: on));
+    await _storage.setBool(_kGregorianDate, on);
   }
 
   Future<void> resetQuranFont() => setQuranFontSize(AppSettingsState.defaultFontSize);

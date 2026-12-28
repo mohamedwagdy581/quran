@@ -8,7 +8,6 @@ import '../../../../core/ui/app_spacing.dart';
 import '../../../../core/ui/feedback/app_snackbar.dart';
 import '../../../../core/utils/arabic_time.dart';
 import '../../../../core/widgets/settings_action.dart';
-import '../../../hijri/domain/hijri_date_service.dart';
 import '../cubit/prayer_home_cubit.dart';
 import '../sections/next_prayer_card.dart';
 import '../sections/prayer_tools_grid.dart';
@@ -73,10 +72,6 @@ class _PrayerHomeView extends StatelessWidget {
                 else ...[
                   NextPrayerCard(
                     state: s,
-                    hijri: HijriDateService.today(
-                      s.now!,
-                      offset: s.calc.hijriOffset,
-                    ).formatted,
                     onLocationChanged: cubit.load,
                   ),
                   if (!s.adhan.active) ...[

@@ -22,6 +22,7 @@ class AppSettingsState extends Equatable {
     required this.readingMode,
     required this.mushafStyle,
     this.translation,
+    this.gregorianDate = false,
   });
 
   static const minFontSize = 20.0;
@@ -49,12 +50,16 @@ class AppSettingsState extends Equatable {
   /// Shown under each ayah in verses mode; null when translations are off.
   final Translation? translation;
 
+  /// The prayer card shows the Gregorian date instead of the Hijri one.
+  final bool gregorianDate;
+
   AppSettingsState copyWith({
     ThemeMode? themeMode,
     double? quranFontSize,
     ReadingMode? readingMode,
     MushafStyle? mushafStyle,
     Translation? Function()? translation,
+    bool? gregorianDate,
   }) {
     return AppSettingsState(
       themeMode: themeMode ?? this.themeMode,
@@ -62,9 +67,10 @@ class AppSettingsState extends Equatable {
       readingMode: readingMode ?? this.readingMode,
       mushafStyle: mushafStyle ?? this.mushafStyle,
       translation: translation == null ? this.translation : translation(),
+      gregorianDate: gregorianDate ?? this.gregorianDate,
     );
   }
 
   @override
-  List<Object?> get props => [themeMode, quranFontSize, readingMode, mushafStyle, translation];
+  List<Object?> get props => [themeMode, quranFontSize, readingMode, mushafStyle, translation, gregorianDate];
 }

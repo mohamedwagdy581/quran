@@ -58,6 +58,14 @@ void main() {
     expect(unknown.state.mushafStyle, MushafStyle.warif);
   });
 
+  test('the date is Hijri by default and the choice persists', () async {
+    final storage = await _storage();
+    final cubit = AppSettingsCubit(storage);
+    expect(cubit.state.gregorianDate, isFalse);
+    await cubit.setGregorianDate(true);
+    expect(AppSettingsCubit(storage).state.gregorianDate, isTrue);
+  });
+
   test('translation is off by default, persists, and can be turned off again', () async {
     final storage = await _storage();
     final cubit = AppSettingsCubit(storage);

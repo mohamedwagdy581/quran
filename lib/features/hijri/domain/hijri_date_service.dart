@@ -93,9 +93,9 @@ abstract final class HijriDateService {
   /// Egyptian weekday name of [date], e.g. "الخميس".
   static String weekdayName(DateTime date) => _weekdays[date.weekday - 1];
 
-  /// "الخميس ١٠ ديسمبر ٢٠٢٦"
-  static String formatGregorian(DateTime date) =>
-      '${weekdayName(date)} ${ArabicText.digits(date.day)} ${gregorianMonthName(date.month)} ${ArabicText.digits(date.year)}';
+  /// "الخميس ١٠ ديسمبر ٢٠٢٦", or without the weekday.
+  static String formatGregorian(DateTime date, {bool weekday = true}) =>
+      '${weekday ? '${weekdayName(date)} ' : ''}${ArabicText.digits(date.day)} ${gregorianMonthName(date.month)} ${ArabicText.digits(date.year)}';
 
   /// Today's Hijri date for the local day of [now], honoring [offset].
   static HijriDate today(DateTime now, {int offset = 0}) => fromGregorian(now, offset: offset);
