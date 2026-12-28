@@ -19,8 +19,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 class FakeScheduler implements AdhanScheduler {
   bool allow = true, exact = true;
   int refreshes = 0;
+  Duration delay = Duration.zero;
   @override
-  Future<bool> requestPermission() async => allow;
+  Future<bool> requestPermission() => Future.delayed(delay, () => allow);
   @override
   Future<bool> canScheduleExact() async => exact;
   @override
@@ -110,6 +111,24 @@ void main() {
     }
     expect(repo.load().fasting, isEmpty);
     expect(os.refreshes, 0);
+  });
+
+  testWidgets('with notifications blocked, one can still be turned off', (tester) async {
+    await repo.save(const SeasonalSettings(ramadan: RamadanAlertSettings(suhoorBefore: 60, iftarBefore: 15)));
+    os.allow = false;
+    await show(tester);
+    await tester.tap(find.text('السحور'));
+    await tester.pumpAndSettle();
+    expect(repo.load().ramadan, const RamadanAlertSettings(iftarBefore: 15));
+  });
+
+  testWidgets('two quick taps keep both choices', (tester) async {
+    os.delay = const Duration(milliseconds: 50);
+    await show(tester);
+    await tester.tap(find.text('السحور'));
+    await tester.tap(find.text('الإفطار'));
+    await tester.pumpAndSettle();
+    expect(repo.load().ramadan, const RamadanAlertSettings(suhoorBefore: 60, iftarBefore: 15));
   });
 
   testWidgets('no location: Ramadan switches are disabled and say what is missing', (tester) async {

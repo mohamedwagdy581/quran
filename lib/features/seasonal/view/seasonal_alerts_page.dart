@@ -60,7 +60,7 @@ class SeasonalAlertsView extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.schedule),
                   title: const Text('وقت التنبيه'),
-                  subtitle: Text('الليلة اللي قبلها، الساعة ${RemindersSection.time(settings.hour, settings.minute)}'),
+                  subtitle: Text('${settings.hour >= 4 && settings.hour < 16 ? 'اليوم اللي قبله' : 'الليلة اللي قبله'}، الساعة ${RemindersSection.time(settings.hour, settings.minute)}'),
                   trailing: const Icon(Icons.chevron_left),
                   onTap: () async {
                     final t = await showTimePicker(
@@ -90,13 +90,13 @@ class SeasonalAlertsView extends StatelessWidget {
                   title: 'السحور',
                   subtitle: 'قبل الفجر',
                   value: r.suhoorBefore != null,
-                  onChanged: canRamadan ? (v) => cubit.setRamadan(r.copyWith(suhoorBefore: () => v ? 60 : null)) : null,
+                  onChanged: canRamadan ? (v) => cubit.setRamadan((r) => r.copyWith(suhoorBefore: () => v ? 60 : null), on: v) : null,
                 ),
                 if (r.suhoorBefore != null) ...[
                   _Minutes(
                     choices: RamadanAlertSettings.suhoorChoices,
                     value: r.suhoorBefore!,
-                    onPick: canRamadan ? (m) => cubit.setRamadan(r.copyWith(suhoorBefore: () => m)) : null,
+                    onPick: canRamadan ? (m) => cubit.setRamadan((r) => r.copyWith(suhoorBefore: () => m)) : null,
                   ),
                   Text('ده إشعار عادي مش منبّه. لو نومك تقيل اظبط منبّه الموبايل كمان.', style: muted),
                 ],
@@ -104,33 +104,33 @@ class SeasonalAlertsView extends StatelessWidget {
                   title: 'الإفطار',
                   subtitle: 'قبل المغرب',
                   value: r.iftarBefore != null,
-                  onChanged: canRamadan ? (v) => cubit.setRamadan(r.copyWith(iftarBefore: () => v ? 15 : null)) : null,
+                  onChanged: canRamadan ? (v) => cubit.setRamadan((r) => r.copyWith(iftarBefore: () => v ? 15 : null), on: v) : null,
                 ),
                 if (r.iftarBefore != null)
                   _Minutes(
                     choices: RamadanAlertSettings.iftarChoices,
                     value: r.iftarBefore!,
-                    onPick: canRamadan ? (m) => cubit.setRamadan(r.copyWith(iftarBefore: () => m)) : null,
+                    onPick: canRamadan ? (m) => cubit.setRamadan((r) => r.copyWith(iftarBefore: () => m)) : null,
                   ),
                 _Toggle(
                   title: 'التراويح',
                   subtitle: 'بعد أذان العشاء',
                   value: r.taraweehAfter != null,
                   onChanged:
-                      canRamadan ? (v) => cubit.setRamadan(r.copyWith(taraweehAfter: () => v ? 10 : null)) : null,
+                      canRamadan ? (v) => cubit.setRamadan((r) => r.copyWith(taraweehAfter: () => v ? 10 : null), on: v) : null,
                 ),
                 if (r.taraweehAfter != null)
                   _Minutes(
                     choices: RamadanAlertSettings.taraweehChoices,
                     value: r.taraweehAfter!,
                     zeroLabel: 'مع الأذان',
-                    onPick: canRamadan ? (m) => cubit.setRamadan(r.copyWith(taraweehAfter: () => m)) : null,
+                    onPick: canRamadan ? (m) => cubit.setRamadan((r) => r.copyWith(taraweehAfter: () => m)) : null,
                   ),
                 _Toggle(
                   title: 'العشر الأواخر',
                   subtitle: 'الليالي الوتر، بعد العشاء بساعة',
                   value: r.lastTen,
-                  onChanged: canRamadan ? (v) => cubit.setRamadan(r.copyWith(lastTen: v)) : null,
+                  onChanged: canRamadan ? (v) => cubit.setRamadan((r) => r.copyWith(lastTen: v), on: v) : null,
                 ),
                 if (!s.exact && r.anyOn) ...[
                   Text('التنبيهات ممكن تتأخر لأن الموبايل مش سامح بالمنبّهات الدقيقة.', style: muted),

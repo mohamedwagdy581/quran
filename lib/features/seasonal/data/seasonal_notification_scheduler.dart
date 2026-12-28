@@ -41,7 +41,7 @@ class SeasonalNotificationScheduler implements SeasonalScheduler {
     await _n.ready();
     final mode = await _n.scheduleMode();
     for (final (i, a) in alerts.indexed) {
-      await _n.plugin.zonedSchedule(
+      await LocalNotifications.ifStillAhead(a.at, () => _n.plugin.zonedSchedule(
         id: _firstId + i,
         title: a.title,
         body: a.body,
@@ -49,7 +49,7 @@ class SeasonalNotificationScheduler implements SeasonalScheduler {
         scheduledDate: tz.TZDateTime.from(a.at, tz.local),
         androidScheduleMode: mode,
         notificationDetails: _details,
-      );
+      ));
     }
   }
 }

@@ -71,6 +71,18 @@ class LocalNotifications {
     if (Platform.isAndroid) await _android?.requestExactAlarmsPermission();
   }
 
+  /// Runs [schedule] for an alert at [at], unless that moment has come while
+  /// others were being scheduled: the plugin throws for a past date, which
+  /// would lose every alert after it.
+  static Future<void> ifStillAhead(DateTime at, Future<void> Function() schedule) async {
+    if (!at.isAfter(DateTime.now())) return;
+    try {
+      await schedule();
+    } on ArgumentError {
+      // It fell due between the check and the call.
+    }
+  }
+
   /// Exact when allowed, otherwise the OS may delay by a few minutes.
   Future<AndroidScheduleMode> scheduleMode() async =>
       await canScheduleExact() ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle;

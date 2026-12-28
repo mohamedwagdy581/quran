@@ -21,6 +21,7 @@ class FakeOs implements SeasonalScheduler, AdhanScheduler {
   List<SeasonalAlert> seasonal = [];
   List<PrayerAlert> adhan = [];
   int peak = 0;
+  bool adhanFails = false;
   void _count() => peak = seasonal.length + adhan.length > peak ? seasonal.length + adhan.length : peak;
 
   @override
@@ -41,6 +42,7 @@ class FakeOs implements SeasonalScheduler, AdhanScheduler {
   @override
   Future<void> replaceAll(List<PrayerAlert> alerts, AdhanSettings settings) async {
     log.add('adhan');
+    if (adhanFails) throw StateError('no alarms');
     await Future<void>.delayed(Duration.zero);
     adhan = alerts;
     _count();
@@ -148,6 +150,22 @@ void main() {
     expect(firstSuhoor().day, 8);
     await prayer.setCalc(prayer.calc.copyWith(hijriOffset: 1));
     expect(firstSuhoor().day, 7);
+  });
+
+  test('changed in the middle of Ramadan, the offset moves what is left', () async {
+    now = DateTime(2027, 3, 1);
+    await prayer.setCalc(prayer.calc.copyWith(hijriOffset: -1));
+    await alerts(isIOS: false).refresh();
+    List<DateTime> days(String title) => [for (final a in os.seasonal) if (a.title.contains(title)) a.at];
+    expect(days('السحور').last.day, 9);
+    expect(days('التراويح').last.day, 8);
+    expect(days('ستة من شوال').first.day, 11);
+  });
+
+  test('a failing adhan does not take the seasonal reminders down', () async {
+    os.adhanFails = true;
+    await expectLater(alerts(isIOS: true).refresh(), throwsStateError);
+    expect(os.seasonal, hasLength(14));
   });
 
   test('no location: fasting still works, Ramadan is quiet', () async {

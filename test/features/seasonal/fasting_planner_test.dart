@@ -25,6 +25,8 @@ void main() {
     final a = evenings(plan(DateTime(2027, 2, 1), {FastingKind.mondayThursday}, days: 45));
     expect(a.first, at(2027, 2, 3));
     expect(a[1], at(2027, 3, 10));
+    // Thursday 2 Shawwal 1450 may still be Eid somewhere.
+    expect(FastingPlanner.isExcluded(const HijriDate(year: 1450, month: 10, day: 2)), isTrue);
   });
 
   test('no fast on the days of tashreeq', () {
@@ -42,8 +44,24 @@ void main() {
 
   test('six of Shawwal: a start and a later nudge', () {
     final a = plan(DateTime(2027, 3, 1), {FastingKind.shawwal});
-    expect(evenings(a), [at(2027, 3, 9), at(2027, 3, 27)]);
+    // Not on the evening of 1 Shawwal: a country that completed 30 days has Eid the next day.
+    expect(evenings(a), [at(2027, 3, 10), at(2027, 3, 27)]);
     expect(a.first.title, 'ستة من شوال');
+  });
+
+  test('the late Shawwal nudge survives a shared day', () {
+    // 20 Shawwal 1450 is a Monday.
+    final a = plan(DateTime(2029, 2, 20), {FastingKind.shawwal, FastingKind.mondayThursday});
+    final both = a.where((x) => x.body.contains('ستة') && x.body.contains('الاتنين')).toList();
+    expect(both, hasLength(1));
+    expect(both.single.body, contains('قرب يخلص'));
+  });
+
+  test('a time after midnight belongs to the fasting day itself', () {
+    final a = FastingPlanner.plan(
+        now: DateTime(2027, 5, 10), kinds: {FastingKind.ashuraArafah}, hour: 0, minute: 30, days: 10);
+    expect(a.single.at, DateTime(2027, 5, 15, 0, 30));
+    expect(a.single.title, isNot(contains('بكرة')));
   });
 
   test('moon offset moves Hijri days, not weekdays', () {
@@ -61,6 +79,6 @@ void main() {
   test('every excluded day', () {
     bool ex(int m, int d) => FastingPlanner.isExcluded(HijriDate(year: 1448, month: m, day: d));
     expect([ex(9, 1), ex(9, 29), ex(10, 1), ex(12, 10), ex(12, 13)], everyElement(isTrue));
-    expect([ex(8, 29), ex(10, 2), ex(12, 9), ex(12, 14)], everyElement(isFalse));
+    expect([ex(8, 29), ex(10, 3), ex(12, 9), ex(12, 14)], everyElement(isFalse));
   });
 }

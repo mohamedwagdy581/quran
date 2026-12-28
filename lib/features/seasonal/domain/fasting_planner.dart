@@ -17,10 +17,15 @@ enum FastingKind {
 /// Reminders on the evening before each voluntary fast.
 abstract final class FastingPlanner {
   static const _shawwalTitle = 'ستة من شوال';
+  static const _shawwalNudge = 'لو لسه فاضلك أيام من الستة، الشهر قرب يخلص';
 
   /// Days with no voluntary fast: Ramadan, Eid al-Fitr, Eid al-Adha and tashreeq.
+  /// 2 Shawwal too: it is Eid where Ramadan was completed to 30 days.
   static bool isExcluded(HijriDate d) =>
-      d.month == 9 || (d.month == 10 && d.day == 1) || (d.month == 12 && d.day >= 10 && d.day <= 13);
+      d.month == 9 || (d.month == 10 && d.day <= 2) || (d.month == 12 && d.day >= 10 && d.day <= 13);
+
+  /// Before this hour a time is part of the fasting day's own night.
+  static const _dawnHour = 4;
 
   /// Soonest first, at most one per evening. [offset] is the moon-sighting offset.
   static List<SeasonalAlert> plan({
@@ -36,7 +41,9 @@ abstract final class FastingPlanner {
     for (var i = 0; i < days; i++) {
       final at = DateTime(now.year, now.month, now.day + i, hour, minute);
       if (!at.isAfter(now)) continue;
-      final day = DateTime(now.year, now.month, now.day + i + 1);
+      final sameDay = hour < _dawnHour;
+      final day = DateTime(now.year, now.month, now.day + i + (sameDay ? 0 : 1));
+      final when = sameDay ? 'النهارده' : 'بكرة';
       final h = HijriDateService.fromGregorian(day, offset: offset);
       if (isExcluded(h)) continue;
       final reasons = [for (final k in FastingKind.values.where(kinds.contains)) ?_reason(k, day, h)];
@@ -45,13 +52,14 @@ abstract final class FastingPlanner {
           ? SeasonalAlert(
               at: at,
               title: _shawwalTitle,
-              body: h.day == 2 ? 'تقدر تبدأ صيام الستة من بكرة إن شاء الله' : 'لو لسه فاضلك أيام من الستة، الشهر قرب يخلص',
+              body: h.day == 3 ? 'تقدر تبدأ صيام الستة من $when إن شاء الله' : _shawwalNudge,
               route: AppRoutes.hijri,
             )
           : SeasonalAlert(
               at: at,
-              title: 'بكرة صيام سنة 🌙',
-              body: '${reasons.join(' و')} — متنساش السحور',
+              title: '$when صيام سنة 🌙',
+              body: '${reasons.join(' و')} — '
+                  '${reasons.contains(_shawwalTitle) && h.day == 20 ? _shawwalNudge : 'متنساش السحور'}',
               route: AppRoutes.hijri,
             ));
     }
@@ -66,7 +74,7 @@ abstract final class FastingPlanner {
         FastingKind.ashuraArafah when h.month == 1 && h.day == 9 => 'تاسوعاء',
         FastingKind.ashuraArafah when h.month == 1 && h.day == 10 => 'عاشوراء',
         FastingKind.ashuraArafah when h.month == 12 && h.day == 9 => 'يوم عرفة',
-        FastingKind.shawwal when h.month == 10 && (h.day == 2 || h.day == 20) => _shawwalTitle,
+        FastingKind.shawwal when h.month == 10 && (h.day == 3 || h.day == 20) => _shawwalTitle,
         _ => null,
       };
 }

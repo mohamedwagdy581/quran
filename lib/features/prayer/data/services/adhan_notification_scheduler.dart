@@ -155,7 +155,7 @@ class AdhanNotificationScheduler implements AdhanScheduler {
     final mode = await _n.scheduleMode();
     for (final a in alerts) {
       final body = credited(a.body, playable, preAlert: a.preAlert, fajr: a.fajr);
-      await _n.plugin.zonedSchedule(
+      await LocalNotifications.ifStillAhead(a.at, () => _n.plugin.zonedSchedule(
         id: a.id,
         title: a.title,
         body: body,
@@ -163,7 +163,7 @@ class AdhanNotificationScheduler implements AdhanScheduler {
         scheduledDate: tz.TZDateTime.from(a.at, tz.local),
         androidScheduleMode: mode,
         notificationDetails: details(playable, preAlert: a.preAlert, fajr: a.fajr, body: body),
-      );
+      ));
     }
   }
 }

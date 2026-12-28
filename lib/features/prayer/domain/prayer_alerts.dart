@@ -46,8 +46,11 @@ class PrayerAlerts {
           );
     // Clear first: iOS drops alerts above its limit, even for a moment.
     await _seasonal?.clear();
-    await _scheduler.replaceAll(alerts, adhan);
-    await _seasonal?.schedule(seasonal);
+    try {
+      await _scheduler.replaceAll(alerts, adhan);
+    } finally {
+      await _seasonal?.schedule(seasonal);
+    }
     _day = day;
   }
 }

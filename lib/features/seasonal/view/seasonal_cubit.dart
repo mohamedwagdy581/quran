@@ -65,9 +65,11 @@ class SeasonalCubit extends Cubit<SeasonalState> {
 
   Future<void> setTime(int hour, int minute) => _save(state.settings.copyWith(hour: hour, minute: minute));
 
-  Future<void> setRamadan(RamadanAlertSettings ramadan) async {
-    if (ramadan.anyOn && !await _allowed()) return;
-    await _save(state.settings.copyWith(ramadan: ramadan));
+  /// Applies [change] to the latest settings, so quick taps don't undo each
+  /// other. [on] when it switches a reminder on, which needs permission.
+  Future<void> setRamadan(RamadanAlertSettings Function(RamadanAlertSettings r) change, {bool on = false}) async {
+    if (on && !await _allowed()) return;
+    await _save(state.settings.copyWith(ramadan: change(state.settings.ramadan)));
   }
 
   /// Opens the exact-alarm permission screen, then reschedules.
