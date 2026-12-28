@@ -67,9 +67,10 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('the time sits at the far edge of the card', (tester) async {
+  testWidgets('the date and the time sit at the far edge of the card', (tester) async {
     await show(tester, scale: .5);
     final card = tester.getRect(find.byType(NextPrayerCard));
+    expect(tester.getRect(find.byIcon(Icons.swap_horiz)).left, closeTo(card.left + 16, 1));
     expect(tester.getRect(find.textContaining('١١:٥٦')).left, closeTo(card.left + 16, 1));
   });
 

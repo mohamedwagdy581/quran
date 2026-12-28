@@ -56,7 +56,7 @@ class SeasonalAlertsView extends StatelessWidget {
                     value: settings.fasting.contains(k),
                     onChanged: (v) => cubit.toggleFasting(k, v),
                   ),
-                ListTile(
+                Semantics(container: true, child: ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.schedule),
                   title: const Text('وقت التنبيه'),
@@ -69,13 +69,13 @@ class SeasonalAlertsView extends StatelessWidget {
                     );
                     if (t != null) await cubit.setTime(t.hour, t.minute);
                   },
-                ),
+                )),
                 Text('مفيش تنبيه صيام سنة في رمضان ولا العيدين ولا أيام التشريق.', style: muted),
               ]),
               const SizedBox(height: AppSpacing.md),
               SettingsCard(title: 'رمضان', children: [
                 if (!s.hasLocation)
-                  ListTile(
+                  Semantics(container: true, child: ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(Icons.location_on_outlined, color: scheme.primary),
                     title: const Text('حدد موقعك الأول'),
@@ -85,7 +85,7 @@ class SeasonalAlertsView extends StatelessWidget {
                       await context.push(AppRoutes.prayerLocation);
                       await cubit.load();
                     },
-                  ),
+                  )),
                 _Toggle(
                   title: 'السحور',
                   subtitle: 'قبل الفجر',

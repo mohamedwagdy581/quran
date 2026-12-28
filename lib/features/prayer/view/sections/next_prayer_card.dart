@@ -72,8 +72,11 @@ class NextPrayerCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Flexible(
-                  child: _DateSwitch(state: state, style: soft),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: _DateSwitch(state: state, style: soft),
+                  ),
                 ),
               ],
             ),
