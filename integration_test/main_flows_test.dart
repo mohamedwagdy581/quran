@@ -57,7 +57,9 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     await go(t, AppRoutes.prayer, find.widgetWithText(AppBar, 'الصلاة'));
     await go(t, AppRoutes.hijri, find.byType(Scaffold));
+    await go(t, AppRoutes.dateConverter, find.text('هجري لميلادي'));
     await go(t, AppRoutes.zakat, find.byType(Scaffold));
+    await go(t, AppRoutes.seasonalAlerts, find.text('الأيام البيض'));
 
     // Settings → about → sources.
     await go(t, AppRoutes.settings, find.text('المظهر'));

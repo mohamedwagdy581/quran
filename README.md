@@ -53,7 +53,8 @@ The full Hafs Mushaf works offline. Around it: recitations from 23 reciters, the
 - Prayer times computed **offline** from GPS or a chosen city, with a next-prayer countdown.
 - **Adhan alerts** per prayer, a choice of muezzin and a pre-alert.
 - A **qibla compass** with the distance to Makkah.
-- A Hijri calendar with occasions, white days and a Monday/Thursday fasting reminder.
+- A Hijri calendar with occasions, white days and a Hijri ⇄ Gregorian converter.
+- **Seasonal reminders**: Mondays and Thursdays, white days, Ashura, Arafah and Shawwal; suhoor, iftar, taraweeh and the last ten nights in Ramadan.
 - Ramadan mode (imsakiya, Ramadan khatma and duas), a zakat calculator and a nearest-mosque link.
 
 ### 📱 Home-screen widgets

@@ -138,6 +138,16 @@ Notes:
   ayahs, and the words drawn as one glyph under the sajdah line. A glyph that joins letters takes one colour.
 - [ ] Review by a qualified tajweed reader, before the release goes to users (owner).
 
+## Plan 14 — 1.0.5+6
+Spec and plan: `docs/superpowers/*/2026-12-28-warif-1.0.5*`. Upload before 2027-01-20 (Ramadan is expected 2027-02-08).
+- [x] Fasting reminders on Hijri dates; silent in Ramadan, on both Eids and in tashreeq.
+- [x] Ramadan reminders: suhoor, iftar, taraweeh, odd nights of the last ten.
+- [x] Friday: Surah Al-Kahf.
+- [x] Prayer card: tap the date for Hijri ⇄ Gregorian. Date converter in the Hijri calendar.
+- `PrayerAlerts.refresh()` plans adhan (ids 100–199) and seasonal (300–399) alerts together: iOS keeps 64 in all.
+- Known: when a country completes 30 days and Umm al-Qura has 29, day 30 has no reminders unless the offset is changed.
+- Next, 1.1: English interface.
+
 ## Ideas — later versions (after 1.0.2)
 - [ ] Stories of the prophets (قصص الأنبياء): text and/or audio.
 - [ ] Tajweed rules (الأحكام والتجويد).
