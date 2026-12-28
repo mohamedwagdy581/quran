@@ -47,7 +47,7 @@ class LocalReminderScheduler implements ReminderScheduler {
           'daily_reminders',
           'التذكيرات اليومية',
           groupKey: LocalNotifications.remindersGroup,
-          channelDescription: 'ورد القرآن والأذكار وصيام السنة',
+          channelDescription: 'ورد القرآن والأذكار وسورة الكهف',
           importance: Importance.high,
           priority: Priority.high,
         ),

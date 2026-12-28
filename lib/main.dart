@@ -31,7 +31,10 @@ void _homeWidgets() {
   // The binding keeps the listener for the life of the app.
   AppLifecycleListener(
     onHide: () => AppDI.homeWidgets.refresh().ignore(),
-    onResume: () => AppDI.homeWidgets.refresh().ignore(),
+    onResume: () {
+      AppDI.homeWidgets.refresh().ignore();
+      AppDI.prayerAlerts.refreshIfNewDay().ignore();
+    },
   );
   void open(Uri? uri) {
     final route = HomeWidgetSync.routeOf(uri);

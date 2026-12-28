@@ -27,6 +27,7 @@ abstract final class AdhanPlanner {
   static const firstId = 100;
 
   /// iOS keeps at most 64 pending notifications; leave room for reminders.
+  /// [plan] gets less when seasonal reminders are on.
   static const maxAlerts = 56;
 
   static List<PrayerAlert> plan({
@@ -35,10 +36,11 @@ abstract final class AdhanPlanner {
     required CalcSettings calc,
     required AdhanSettings adhan,
     int days = 10,
+    int max = maxAlerts,
   }) {
     if (!adhan.active) return const [];
     final out = <PrayerAlert>[];
-    for (var d = 0; d < days && out.length < maxAlerts; d++) {
+    for (var d = 0; d < days && out.length < max; d++) {
       final times = PrayerCalculator.day(now.add(Duration(days: d)), location, calc);
       for (final p in Prayer.values.where(adhan.isOn)) {
         final at = times[p];
@@ -46,7 +48,7 @@ abstract final class AdhanPlanner {
         final pre = adhan.preAlertMinutes;
         if (pre > 0) {
           final preAt = at.subtract(Duration(minutes: pre));
-          if (preAt.isAfter(now) && out.length < maxAlerts) {
+          if (preAt.isAfter(now) && out.length < max) {
             out.add(PrayerAlert(
               id: firstId + out.length,
               at: preAt,
@@ -56,7 +58,7 @@ abstract final class AdhanPlanner {
             ));
           }
         }
-        if (at.isAfter(now) && out.length < maxAlerts) {
+        if (at.isAfter(now) && out.length < max) {
           out.add(PrayerAlert(
             id: firstId + out.length,
             at: at,

@@ -62,4 +62,10 @@ void main() {
     await rescheduleReminders(ReminderKind.values.map(repo.get), scheduler);
     expect(scheduler.scheduled.keys, [ReminderKind.morning]);
   });
+
+  test('Al-Kahf is a Friday reminder', () {
+    expect(ReminderKind.kahf.weekdays, [DateTime.friday]);
+    expect(ReminderKind.kahf.ids, [50]);
+    expect(repo.get(ReminderKind.kahf).hour, 10);
+  });
 }

@@ -6,9 +6,8 @@ enum ReminderKind {
   morning(2, 'أذكار الصباح', 'أذكار الصباح ☀️ دقيقتين يحفظوك طول اليوم', '/azkar/category/morning', 6, 30),
   evening(3, 'أذكار المساء', 'أذكار المساء 🌙', '/azkar/category/evening', 17, 0),
 
-  /// The evening before Monday and Thursday (Sunday and Wednesday nights).
-  fasting(4, 'صيام الاتنين والخميس', 'بكرة يوم صيام سنة — متنساش السحور 🌙', '/prayer/hijri', 21, 0,
-      weekdays: [DateTime.sunday, DateTime.wednesday]);
+  /// Id 4 (and 40, 41) was the Monday/Thursday fast, now in the seasonal feature.
+  kahf(5, 'سورة الكهف', 'جمعة مباركة 🌿 متنساش سورة الكهف', '/quran/read/18', 10, 0, weekdays: [DateTime.friday]);
 
   const ReminderKind(this.id, this.title, this.body, this.route, this.defaultHour, this.defaultMinute,
       {this.weekdays = const []});
@@ -18,6 +17,9 @@ enum ReminderKind {
 
   /// Empty = every day; otherwise only on these weekdays ([DateTime.monday]..).
   final List<int> weekdays;
+
+  /// "كل يوم" / "كل جمعة".
+  String get days => weekdays.isEmpty ? 'كل يوم' : 'كل جمعة';
 
   /// Notification ids used by this reminder (one per weekday when weekly).
   List<int> get ids => weekdays.isEmpty ? [id] : [for (var i = 0; i < weekdays.length; i++) id * 10 + i];

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -24,6 +26,9 @@ import '../../features/recitation/view/cubit/recitation_cubit.dart';
 import '../../features/reminders/data/local_reminder_scheduler.dart';
 import '../../features/reminders/data/reminders_repo.dart';
 import '../../features/reminders/domain/reminder.dart';
+import '../../features/seasonal/data/seasonal_notification_scheduler.dart';
+import '../../features/seasonal/data/seasonal_repo.dart';
+import '../../features/seasonal/domain/seasonal_alerts.dart';
 import '../../features/tafsir/data/tafsir_repo_impl.dart';
 import '../../features/tafsir/domain/tafsir_repo.dart';
 import '../../features/translation/data/translation_repo_impl.dart';
@@ -51,6 +56,7 @@ abstract final class AppDI {
   static late final KhatmaRepo khatmaRepo;
   static late final RemindersRepo remindersRepo;
   static late final ReminderScheduler reminderScheduler;
+  static late final SeasonalRepo seasonalRepo;
   static late final PrayerRepo prayerRepo;
   static late final LocationService locationService;
   static late final LocalNotifications notifications;
@@ -58,7 +64,7 @@ abstract final class AppDI {
   static const AdhanSoundPicker adhanSounds = DeviceAdhanSoundPicker();
   static final MuezzinSounds muezzinSounds = DeviceMuezzinSounds(tempDir: getTemporaryDirectory);
 
-  /// Reschedules adhan alerts; call after prayer settings change.
+  /// Reschedules adhan and seasonal alerts; call after either's settings change.
   static late final PrayerAlerts prayerAlerts;
 
   /// Home-screen widgets (next prayer, wird, ayah of the day).
@@ -85,7 +91,17 @@ abstract final class AppDI {
     prayerRepo = PrayerRepoImpl(storage, timeZone: () => timeZone);
     locationService = GpsLocationService();
     adhanScheduler = AdhanNotificationScheduler(notifications, adhanSounds);
-    prayerAlerts = PrayerAlerts(prayerRepo, adhanScheduler);
+    seasonalRepo = SeasonalRepo(storage);
+    prayerAlerts = PrayerAlerts(
+      prayerRepo,
+      adhanScheduler,
+      seasonal: SeasonalAlerts(
+        seasonalRepo,
+        prayerRepo,
+        SeasonalNotificationScheduler(notifications),
+        isIOS: Platform.isIOS,
+      ),
+    );
     homeWidgets = HomeWidgetSync(prayerRepo, khatmaRepo, quranRepo);
     // Start parsing the Mushaf now so the first screen finds it ready.
     quranRepo.getSurahs().ignore();
