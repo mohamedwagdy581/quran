@@ -39,7 +39,7 @@ class AppSettingsState extends Equatable {
   static const initial = AppSettingsState(
     themeMode: ThemeMode.system,
     quranFontSize: defaultFontSize,
-    readingMode: ReadingMode.verses,
+    readingMode: ReadingMode.mushaf,
     mushafStyle: MushafStyle.warif,
   );
 

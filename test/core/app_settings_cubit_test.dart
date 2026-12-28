@@ -78,4 +78,14 @@ void main() {
     expect(cubit.state.translation, isNull);
     expect(AppSettingsCubit(storage).state.translation, isNull);
   });
+
+  test('a new user starts with the plain mushaf pages; a saved choice stays', () async {
+    SharedPreferences.setMockInitialValues({});
+    final fresh = AppSettingsCubit(await PrefsStorage.create()).state;
+    expect(fresh.readingMode, ReadingMode.mushaf);
+    expect(fresh.mushafStyle, MushafStyle.warif);
+
+    SharedPreferences.setMockInitialValues({'settings.reading_mode': 'verses'});
+    expect(AppSettingsCubit(await PrefsStorage.create()).state.readingMode, ReadingMode.verses);
+  });
 }

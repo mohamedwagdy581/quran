@@ -50,6 +50,7 @@ void main() {
   });
 
   testWidgets('settings card explains when the chosen style shows', (t) async {
+    await cubit.setReadingMode(ReadingMode.verses);
     await t.pumpWidget(app(const Scaffold(body: SingleChildScrollView(child: MushafStyleSection()))));
     expect(find.text('هيظهر لما تختار «صفحات المصحف».'), findsOneWidget);
     await cubit.setReadingMode(ReadingMode.mushaf);
@@ -61,6 +62,7 @@ void main() {
   });
 
   testWidgets('reader bar: palette in mushaf mode only, size buttons zoom the page', (t) async {
+    await cubit.setReadingMode(ReadingMode.verses);
     t.view
       ..physicalSize = const Size(320, 568)
       ..devicePixelRatio = 1;

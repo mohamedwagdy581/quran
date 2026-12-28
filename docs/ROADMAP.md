@@ -148,7 +148,7 @@ Spec and plan: `docs/superpowers/*/2026-12-28-warif-1.0.5*`. Upload before 2027-
 - Known: when a country completes 30 days and Umm al-Qura has 29, day 30 has no reminders unless the offset is changed.
 - [x] 1.0.5+7: printed 15-line pages in all three styles, heavier letters, A+ zoom, onward arrows, more prayer cards.
 - [x] 1.0.5+8: keep the screen on in the reader, go to page or juz, picture guide (`assets/images/guide`, retake when a screen changes).
-- Open: should new users start with mushaf pages («وارِف» style) instead of verse by verse?
+- [x] New users start with mushaf pages in the «وارِف» style (owner, 2026-12-29); a saved choice is kept.
 - Next, 1.1: English interface, fasting and qada log, backup of bookmarks and khatma. Later: memorisation mode.
 
 ## Ideas — later versions (after 1.0.2)
