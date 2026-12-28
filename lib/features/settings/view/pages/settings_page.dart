@@ -22,6 +22,16 @@ class SettingsPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.help_outline),
+              title: const Text('إزاي تستخدم التطبيق'),
+              subtitle: const Text('شرح سريع بالصور'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.guide),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
           const AppearanceSection(),
           const SizedBox(height: AppSpacing.md),
           const QuranFontSection(),

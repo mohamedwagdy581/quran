@@ -9,6 +9,13 @@ abstract final class ArabicText {
       .map((c) => _digits[int.parse(c)])
       .join();
 
+  /// Reads a number typed with Arabic, Persian or Latin digits; null if it is
+  /// anything else.
+  static int? parseInt(String input) => int.tryParse(input.trim().replaceAllMapped(
+        RegExp('[٠-٩۰-۹]'),
+        (m) => '${m[0]!.codeUnitAt(0) & 0xF}',
+      ));
+
   static final _diacritics = RegExp(
     '[ؐ-ًؚ-ٰٟۖ-ۭـ]',
   );

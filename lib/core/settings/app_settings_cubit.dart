@@ -22,6 +22,8 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
 
   static const _kMushafZoom = 'settings.mushaf_zoom';
   static const _kBoldMushaf = 'settings.bold_mushaf';
+  static const _kKeepAwake = 'settings.keep_awake';
+  static const _kGuideSeen = 'settings.guide_seen';
 
   void _load() {
     final theme = ThemeMode.values.asNameMap()[_storage.getString(_kThemeMode)];
@@ -35,6 +37,8 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
       gregorianDate: _storage.getBool(_kGregorianDate),
       mushafZoom: _storage.getDouble(_kMushafZoom)?.clamp(1, AppSettingsState.maxMushafZoom),
       boldMushaf: _storage.getBool(_kBoldMushaf),
+      keepAwake: _storage.getBool(_kKeepAwake),
+      guideSeen: _storage.getBool(_kGuideSeen),
       quranFontSize: size?.clamp(
         AppSettingsState.minFontSize,
         AppSettingsState.maxFontSize,
@@ -87,6 +91,16 @@ class AppSettingsCubit extends Cubit<AppSettingsState> {
   Future<void> setBoldMushaf(bool on) async {
     emit(state.copyWith(boldMushaf: on));
     await _storage.setBool(_kBoldMushaf, on);
+  }
+
+  Future<void> setKeepAwake(bool on) async {
+    emit(state.copyWith(keepAwake: on));
+    await _storage.setBool(_kKeepAwake, on);
+  }
+
+  Future<void> markGuideSeen() async {
+    emit(state.copyWith(guideSeen: true));
+    await _storage.setBool(_kGuideSeen, true);
   }
 
   Future<void> resetQuranFont() => setQuranFontSize(AppSettingsState.defaultFontSize);

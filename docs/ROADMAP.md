@@ -146,7 +146,10 @@ Spec and plan: `docs/superpowers/*/2026-12-28-warif-1.0.5*`. Upload before 2027-
 - [x] Prayer card: tap the date for Hijri ⇄ Gregorian. Date converter in the Hijri calendar.
 - `PrayerAlerts.refresh()` plans adhan (ids 100–199) and seasonal (300–399) alerts together: iOS keeps 64 in all.
 - Known: when a country completes 30 days and Umm al-Qura has 29, day 30 has no reminders unless the offset is changed.
-- Next, 1.1: English interface.
+- [x] 1.0.5+7: printed 15-line pages in all three styles, heavier letters, A+ zoom, onward arrows, more prayer cards.
+- [x] 1.0.5+8: keep the screen on in the reader, go to page or juz, picture guide (`assets/images/guide`, retake when a screen changes).
+- Open: should new users start with mushaf pages («وارِف» style) instead of verse by verse?
+- Next, 1.1: English interface, fasting and qada log, backup of bookmarks and khatma. Later: memorisation mode.
 
 ## Ideas — later versions (after 1.0.2)
 - [ ] Stories of the prophets (قصص الأنبياء): text and/or audio.

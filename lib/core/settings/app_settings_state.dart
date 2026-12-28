@@ -25,6 +25,8 @@ class AppSettingsState extends Equatable {
     this.gregorianDate = false,
     this.mushafZoom = 1,
     this.boldMushaf = true,
+    this.keepAwake = true,
+    this.guideSeen = false,
   });
 
   static const minFontSize = 20.0;
@@ -65,6 +67,12 @@ class AppSettingsState extends Equatable {
   /// Heavier letters in mushaf mode.
   final bool boldMushaf;
 
+  /// The screen stays on while the reader is open.
+  final bool keepAwake;
+
+  /// The user opened or closed the invitation to the app's guide.
+  final bool guideSeen;
+
   AppSettingsState copyWith({
     ThemeMode? themeMode,
     double? quranFontSize,
@@ -74,6 +82,8 @@ class AppSettingsState extends Equatable {
     bool? gregorianDate,
     double? mushafZoom,
     bool? boldMushaf,
+    bool? keepAwake,
+    bool? guideSeen,
   }) {
     return AppSettingsState(
       themeMode: themeMode ?? this.themeMode,
@@ -84,11 +94,14 @@ class AppSettingsState extends Equatable {
       gregorianDate: gregorianDate ?? this.gregorianDate,
       mushafZoom: mushafZoom ?? this.mushafZoom,
       boldMushaf: boldMushaf ?? this.boldMushaf,
+      keepAwake: keepAwake ?? this.keepAwake,
+      guideSeen: guideSeen ?? this.guideSeen,
     );
   }
 
   @override
   List<Object?> get props => [
         themeMode, quranFontSize, readingMode, mushafStyle, translation, gregorianDate, mushafZoom, boldMushaf, //
+        keepAwake, guideSeen,
       ];
 }

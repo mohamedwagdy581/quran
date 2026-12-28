@@ -16,6 +16,7 @@ class ReaderState extends Equatable {
     this.anchor,
     this.page = 1,
     this.bookmarks = const {},
+    this.jumps = 0,
   });
 
   final LoadStatus status;
@@ -41,6 +42,10 @@ class ReaderState extends Equatable {
   final int page;
   final Set<AyahRef> bookmarks;
 
+  /// Counts the times the user asked for another place in the open reader, so
+  /// the page or list on screen is built again there.
+  final int jumps;
+
   ReaderState copyWith({
     LoadStatus? status,
     List<Surah>? surahs,
@@ -51,6 +56,7 @@ class ReaderState extends Equatable {
     AyahRef? anchor,
     int? page,
     Set<AyahRef>? bookmarks,
+    int? jumps,
   }) {
     return ReaderState(
       status: status ?? this.status,
@@ -62,9 +68,10 @@ class ReaderState extends Equatable {
       anchor: anchor ?? this.anchor,
       page: page ?? this.page,
       bookmarks: bookmarks ?? this.bookmarks,
+      jumps: jumps ?? this.jumps,
     );
   }
 
   @override
-  List<Object?> get props => [status, surahs, surah, ayahs, basmala, focus, anchor, page, bookmarks];
+  List<Object?> get props => [status, surahs, surah, ayahs, basmala, focus, anchor, page, bookmarks, jumps];
 }

@@ -57,7 +57,7 @@ void main() {
         AppRoutes.azkar, '/azkar/list', '/azkar/category/morning', '/azkar/section/situational', '/azkar/section/prophetic', '/azkar/section/prayer', '/azkar/quran-duas', '/azkar/ruqyah', '/azkar/names', '/azkar/mobasharon', '/azkar/mobasharon/0', AppRoutes.sebha, //
         AppRoutes.prayer, AppRoutes.prayerSettings, AppRoutes.prayerLocation, AppRoutes.qibla, AppRoutes.mosques,
         AppRoutes.hijri, AppRoutes.dateConverter, AppRoutes.ramadan, AppRoutes.zakat, //
-        AppRoutes.settings, AppRoutes.seasonalAlerts,
+        AppRoutes.settings, AppRoutes.seasonalAlerts, AppRoutes.guide,
       ];
       for (final mode in [ThemeMode.light, ThemeMode.dark]) {
         await settings.setThemeMode(mode);

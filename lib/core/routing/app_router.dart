@@ -5,6 +5,7 @@ import '../../app/app_shell.dart';
 import '../../features/azkar/azkar_routes.dart';
 import '../../features/azkar/view/pages/azkar_home_page.dart';
 import '../../features/prayer/view/pages/prayer_home_page.dart';
+import '../../features/guide/view/guide_page.dart';
 import '../../features/home_widgets/data/home_widget_sync.dart';
 import '../../features/khatma/view/pages/khatma_page.dart';
 import '../../features/hijri/view/pages/date_converter_page.dart';
@@ -76,7 +77,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.settings,
       builder: (context, state) => const SettingsPage(),
-      routes: [GoRoute(path: 'seasonal', builder: (_, _) => const SeasonalAlertsPage())],
+      routes: [
+        GoRoute(path: 'seasonal', builder: (_, _) => const SeasonalAlertsPage()),
+        GoRoute(path: 'guide', builder: (_, _) => const GuidePage()),
+      ],
     ),
   ],
 );

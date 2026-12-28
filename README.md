@@ -25,6 +25,7 @@ The full Hafs Mushaf works offline. Around it: recitations from 23 reciters, the
 - The full Mushaf in the Hafs script. Read it **verse by verse** or **page by page** (604 pages), with a juz and page footer.
 - Index by surah and juz, plus a "continue where you stopped" card.
 - **Search** across all 6,236 ayahs and the surah names, with normalized Arabic.
+- A picture guide for new users, a jump to any page or juz, and a screen that stays on while reading.
 - Many bookmarks, and the last-read position saved automatically.
 - Share an ayah as an image, with several backgrounds.
 - **Translations** of the meanings under each ayah (off by default): English, French, Urdu, Indonesian and Turkish, from QuranEnc, with their footnotes.

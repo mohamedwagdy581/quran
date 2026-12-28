@@ -66,7 +66,24 @@ class ReaderCubit extends Cubit<ReaderState> {
       anchor: first.ref,
       page: first.page,
       bookmarks: state.bookmarks,
+      jumps: state.jumps,
     ));
+  }
+
+  /// Moves the open reader to the top of [page].
+  Future<void> goToPage(int page) => _jump(loadPage(page));
+
+  /// Moves the open reader to one ayah (the start of a juz).
+  Future<void> goToAyah(AyahRef ref) => _jump(load(ref.surah, ayah: ref.ayah));
+
+  Future<void> _jump(Future<void> loading) async {
+    // A position waiting to be saved belongs to the place being left.
+    _saveTimer?.cancel();
+    await loading;
+    final anchor = state.anchor;
+    if (isClosed || state.status != LoadStatus.success || anchor == null) return;
+    emit(state.copyWith(jumps: state.jumps + 1));
+    _scheduleSave(anchor, state.page);
   }
 
   /// Ayahs of one Mushaf page, cached.

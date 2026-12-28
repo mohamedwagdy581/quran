@@ -11,6 +11,7 @@ class ReadingModeSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mode = context.select((AppSettingsCubit c) => c.state.readingMode);
+    final keepAwake = context.select((AppSettingsCubit c) => c.state.keepAwake);
     return SettingsCard(
       title: 'طريقة القراءة',
       children: [
@@ -22,6 +23,13 @@ class ReadingModeSection extends StatelessWidget {
           ],
           selected: {mode},
           onSelectionChanged: (s) => context.read<AppSettingsCubit>().setReadingMode(s.first),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('الشاشة تفضل منوّرة'),
+          subtitle: const Text('طول ما المصحف مفتوح قدامك'),
+          value: keepAwake,
+          onChanged: context.read<AppSettingsCubit>().setKeepAwake,
         ),
       ],
     );
