@@ -40,7 +40,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('رجب ١٤٤٨ هـ'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('تذكير صيام الاتنين والخميس'), 200,
+    await tester.scrollUntilVisible(find.text('تنبيهات الصيام ورمضان'), 200,
         scrollable: find.byType(Scrollable).first);
     expect(find.text('أول رمضان'), findsOneWidget);
     expect(find.text('باقي ٥٥ يوم'), findsOneWidget);

@@ -46,10 +46,10 @@ class HijriView extends StatelessWidget {
             margin: EdgeInsets.zero,
             child: ListTile(
               leading: Icon(Icons.notifications_active_outlined, color: scheme.primary),
-              title: const Text('تذكير صيام الاتنين والخميس'),
-              subtitle: const Text('فعّله من الإعدادات'),
+              title: const Text('تنبيهات الصيام ورمضان'),
+              subtitle: const Text('الأيام البيض، عاشوراء، عرفة، والاتنين والخميس'),
               trailing: const Icon(Icons.chevron_left),
-              onTap: () => context.push(AppRoutes.settings),
+              onTap: () => context.push(AppRoutes.seasonalAlerts),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),

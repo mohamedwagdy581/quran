@@ -85,6 +85,17 @@ class RamadanView extends StatelessWidget {
               },
             ),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          Card(
+            margin: EdgeInsets.zero,
+            child: ListTile(
+              leading: Icon(Icons.notifications_active_outlined, color: scheme.primary),
+              title: const Text('تنبيهات رمضان', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('السحور والإفطار والتراويح والعشر الأواخر'),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => context.push(AppRoutes.seasonalAlerts),
+            ),
+          ),
           const SizedBox(height: AppSpacing.xl),
           Text('الإمساكية', style: TextStyle(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600)),
           const SizedBox(height: AppSpacing.sm),

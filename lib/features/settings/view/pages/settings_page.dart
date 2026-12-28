@@ -36,6 +36,16 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Card(
             child: ListTile(
+              leading: const Icon(Icons.nights_stay_outlined),
+              title: const Text('تنبيهات الصيام ورمضان'),
+              subtitle: const Text('الاتنين والخميس، الأيام البيض، السحور، التراويح'),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => context.push(AppRoutes.seasonalAlerts),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Card(
+            child: ListTile(
               leading: const Icon(Icons.notifications_active_outlined),
               title: const Text('الأذان والمواقيت'),
               subtitle: const Text('صوت الأذان، التنبيه قبلها، طريقة الحساب'),
