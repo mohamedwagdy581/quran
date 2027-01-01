@@ -9,13 +9,14 @@ import '../../../../core/ui/feedback/app_snackbar.dart';
 import '../../../../core/utils/arabic_text.dart';
 import '../../domain/khatma_plan.dart';
 import '../cubit/khatma_cubit.dart';
+import '../sections/wird_nudge_card.dart';
 
 class KhatmaPage extends StatelessWidget {
   const KhatmaPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (_) => KhatmaCubit(AppDI.khatmaRepo)..load(), child: const _KhatmaView());
+    return BlocProvider(create: (_) => KhatmaCubit(AppDI.khatmaRepo, onChanged: AppDI.wirdNudges.refresh)..load(), child: const _KhatmaView());
   }
 }
 
@@ -196,6 +197,7 @@ class _PlanView extends StatelessWidget {
                   textAlign: TextAlign.center, style: TextStyle(color: scheme.primary, fontSize: 17)),
             ),
           ),
+        if (!plan.finished) ...[const SizedBox(height: AppSpacing.sm), const WirdNudgeCard()],
         const SizedBox(height: AppSpacing.xl),
         Text('الأيام', style: TextStyle(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600)),
         const SizedBox(height: AppSpacing.sm),

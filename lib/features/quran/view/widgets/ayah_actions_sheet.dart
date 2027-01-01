@@ -27,7 +27,7 @@ class AyahActionsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -60,13 +60,16 @@ class AyahActionsSheet extends StatelessWidget {
                         Navigator.of(context).pop();
                         a.onTap();
                       },
-                      child: Column(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         spacing: 4,
                         children: [
                           Icon(a.icon, color: scheme.primary),
                           Text(a.label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                         ],
+                      ),
                       ),
                     ),
                   ),

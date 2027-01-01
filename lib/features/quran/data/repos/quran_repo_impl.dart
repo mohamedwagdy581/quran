@@ -108,14 +108,14 @@ class QuranRepoImpl implements QuranRepo {
   }
 
   @override
-  Future<List<AyahMatch>> search(String query, {int limit = 300}) async {
+  Future<List<AyahMatch>> search(String query) async {
     final q = ArabicText.normalize(query);
     if (q.length < 2) return const [];
     final index = await _get();
     final normalized =
         index.normalized ??= [for (final a in index.ayahs) ArabicText.normalize(a.plainText)];
     final matches = <AyahMatch>[];
-    for (var i = 0; i < index.ayahs.length && matches.length < limit; i++) {
+    for (var i = 0; i < index.ayahs.length; i++) {
       if (!normalized[i].contains(q)) continue;
       final a = index.ayahs[i];
       matches.add(AyahMatch(ayah: a, surahName: index.surahs[a.surahNumber - 1].nameAr));

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app_shell.dart';
 import '../../features/azkar/azkar_routes.dart';
 import '../../features/azkar/view/pages/azkar_home_page.dart';
+import '../../features/fasting/view/fasting_page.dart';
 import '../../features/prayer/view/pages/prayer_home_page.dart';
 import '../../features/guide/view/guide_page.dart';
 import '../../features/home_widgets/data/home_widget_sync.dart';
@@ -68,6 +69,7 @@ final appRouter = GoRouter(
           GoRoute(path: 'hijri', parentNavigatorKey: _rootKey, builder: (_, _) => const HijriPage(), routes: [
             GoRoute(path: 'convert', parentNavigatorKey: _rootKey, builder: (_, _) => const DateConverterPage()),
           ]),
+          GoRoute(path: 'fasting', parentNavigatorKey: _rootKey, builder: (_, _) => const FastingPage()),
           GoRoute(path: 'ramadan', parentNavigatorKey: _rootKey, builder: (_, _) => const RamadanPage()),
           GoRoute(path: 'zakat', parentNavigatorKey: _rootKey, builder: (_, _) => const ZakatPage()),
         ]),

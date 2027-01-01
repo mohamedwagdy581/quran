@@ -7,6 +7,7 @@ import 'package:quran/core/settings/app_settings_cubit.dart';
 import 'package:quran/core/settings/app_settings_state.dart';
 import 'package:quran/core/storage/prefs_storage.dart';
 import 'package:quran/core/ui/app_text.dart';
+import 'package:quran/features/hifz/data/hifz_repo.dart';
 import 'package:quran/features/quran/data/datasources/quran_local_source.dart';
 import 'package:quran/features/quran/data/repos/quran_repo_impl.dart';
 import 'package:quran/features/quran/data/repos/reading_progress_repo_impl.dart';
@@ -39,6 +40,7 @@ void main() {
       final storage = await PrefsStorage.create();
       AppDI.quranRepo = QuranRepoImpl(QuranLocalSource());
       AppDI.readingRepo = ReadingProgressRepoImpl(storage);
+      AppDI.hifzRepo = HifzRepo(storage);
       AppDI.translationRepo = TranslationRepoImpl(rootDir: () => throw UnimplementedError());
       await AppDI.quranRepo.getSurahs();
       settings = AppSettingsCubit(storage);

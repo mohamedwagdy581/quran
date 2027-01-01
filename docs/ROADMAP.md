@@ -152,7 +152,16 @@ Spec and plan: `docs/superpowers/*/2026-12-28-warif-1.0.5*`. Upload before 2027-
 - [x] 1.0.5+7: printed 15-line pages in all three styles, heavier letters, A+ zoom, onward arrows, more prayer cards.
 - [x] 1.0.5+8: keep the screen on in the reader, go to page or juz, picture guide (`assets/images/guide`, retake when a screen changes).
 - [x] New users start with mushaf pages in the «وارِف» style (owner, 2026-12-29); a saved choice is kept.
-- Next, 1.1: English interface, fasting and qada log, backup of bookmarks and khatma. Later: memorisation mode.
+- Next, 1.1: English interface, backup of bookmarks and khatma.
+
+## Plan 15 — 1.0.6 (plan: `docs/superpowers/plans/2027-01-01-warif-1.0.6.md`, upload about 2027-01-20)
+- [x] Search: every match, narrowed by surah or juz with the matches in each.
+- [x] Evening nudge only while the day's wird is unread (ids 200–206).
+- [x] Fasting and qada log on the Hijri calendar.
+- [x] Recite from memory: hidden words, shown by word or ayah; mistakes kept for review.
+- [x] Fixed: the khatma day number slipped by one after summer time started.
+- [ ] Voice reveal: try `quran-asr-tiny` with the owner's voice on the iPhone; check the training-data licences first.
+- [ ] Release: version 1.0.6+10, QuranEnc version check, AAB, notes.
 
 ## Ideas — later versions (after 1.0.2)
 - [ ] Stories of the prophets (قصص الأنبياء): text and/or audio.

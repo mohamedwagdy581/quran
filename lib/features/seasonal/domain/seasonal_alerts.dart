@@ -32,8 +32,8 @@ class SeasonalAlerts {
   static const _iosBesideAdhan = 14;
   static const _android = 60;
 
-  /// Soonest first, cut to the room there is.
-  List<SeasonalAlert> plan() {
+  /// Soonest first, cut to the room there is beside [reserved] other alerts.
+  List<SeasonalAlert> plan({int reserved = 0}) {
     final s = _repo.load();
     final now = _now();
     final all = [
@@ -50,13 +50,13 @@ class SeasonalAlerts {
         ? _android
         : _prayer.adhan.active
             ? _iosBesideAdhan
-            : AdhanPlanner.maxAlerts;
+            : AdhanPlanner.maxAlerts - reserved;
     return all.take(max).toList();
   }
 
-  /// How many adhan alerts fit beside [seasonal] reminders.
-  int adhanRoom(int seasonal) =>
-      isIOS ? math.min(AdhanPlanner.maxAlerts, _iosShared - seasonal) : AdhanPlanner.maxAlerts;
+  /// How many adhan alerts fit beside [others].
+  int adhanRoom(int others) =>
+      isIOS ? math.min(AdhanPlanner.maxAlerts, _iosShared - others) : AdhanPlanner.maxAlerts;
 
   Future<void> clear() => _scheduler.clear();
   Future<void> schedule(List<SeasonalAlert> alerts) => _scheduler.schedule(alerts);

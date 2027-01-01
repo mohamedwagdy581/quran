@@ -56,6 +56,15 @@ void main() {
     expect(pending, {301, 302});
   });
 
+  test('wird nudges use their own ids', () async {
+    pending = {1, 40, 100, 200, 206, 300};
+    final wird = SeasonalNotificationScheduler.wird(LocalNotifications());
+    await wird.clear();
+    expect(pending, {1, 40, 100, 300});
+    await wird.schedule([seasonal(const Duration(hours: 1)), seasonal(const Duration(hours: 2))]);
+    expect(pending, {1, 40, 100, 200, 201, 300});
+  });
+
   test('adhan: one that fell due meanwhile is skipped, the rest are kept', () async {
     await AdhanNotificationScheduler(LocalNotifications(), const DeviceAdhanSoundPicker()).replaceAll(
       [adhan(100, const Duration(seconds: -1)), adhan(101, const Duration(hours: 1))],

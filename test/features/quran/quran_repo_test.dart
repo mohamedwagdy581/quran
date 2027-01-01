@@ -61,4 +61,10 @@ void main() {
     expect(hits.single.surahName, isNotEmpty);
     expect(await repo.search('ا'), isEmpty);
   });
+
+  test('search returns every match, not just the first ones', () async {
+    final hits = await repo.search('الله');
+    expect(hits.length, greaterThan(1000));
+    expect(hits.last.ayah.surahNumber, greaterThan(100));
+  });
 }

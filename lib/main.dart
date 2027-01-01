@@ -20,6 +20,7 @@ Future<void> main() async {
   runApp(const MyApp());
   // Prayer alerts are planned ~10 days ahead: top them up on every launch.
   AppDI.prayerAlerts.refresh().ignore();
+  AppDI.wirdNudges.refresh().ignore();
   rescheduleReminders(AppDI.remindersRepo.all(), AppDI.reminderScheduler).ignore();
   _homeWidgets();
 }
@@ -34,6 +35,7 @@ void _homeWidgets() {
     onResume: () {
       AppDI.homeWidgets.refresh().ignore();
       AppDI.prayerAlerts.refreshIfNewDay().ignore();
+      AppDI.wirdNudges.refresh().ignore();
     },
   );
   void open(Uri? uri) {

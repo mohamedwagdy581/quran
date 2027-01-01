@@ -24,14 +24,15 @@ The full Hafs Mushaf works offline. Around it: recitations from 23 reciters, the
 ### 📖 Quran
 - The full Mushaf in the Hafs script. Read it **verse by verse** or **page by page** (604 pages), with a juz and page footer.
 - Index by surah and juz, plus a "continue where you stopped" card.
-- **Search** across all 6,236 ayahs and the surah names, with normalized Arabic.
+- **Search** across all 6,236 ayahs and the surah names, with normalized Arabic. Narrow the matches by surah or juz, with a count for each.
+- **Recite from memory**: the words of the chosen ayahs are hidden on the page and shown word by word or ayah by ayah, with mistakes kept for review.
 - A picture guide for new users, a jump to any page or juz, and a screen that stays on while reading.
 - Many bookmarks, and the last-read position saved automatically.
 - Share an ayah as an image, with several backgrounds.
 - **Translations** of the meanings under each ayah (off by default): English, French, Urdu, Indonesian and Turkish, from QuranEnc, with their footnotes.
 - **Three mushaf page styles**: the plain page, an ornamented frame, or the frame with tajweed colours and their legend. All three keep the 15 lines of the printed Madinah Mushaf; A+ enlarges the text.
 - **Tafsir** under every ayah, from Al-Mukhtasar (QuranEnc). Each surah is cached after its first open.
-- A **khatma planner** (15, 30, 60 or 90 days) with a daily wird, a progress grid, a streak and a reminder.
+- A **khatma planner** (15, 30, 60 or 90 days) with a daily wird, a progress grid, a streak and a reminder, plus an evening nudge only if the day's wird is unread.
 
 ### 🎧 Recitation
 - **23 reciters** with per-ayah audio. The playing ayah is highlighted and scrolled into view.
@@ -56,6 +57,7 @@ The full Hafs Mushaf works offline. Around it: recitations from 23 reciters, the
 - A **qibla compass** with the distance to Makkah.
 - A Hijri calendar with occasions, white days and a Hijri ⇄ Gregorian converter.
 - **Seasonal reminders**: Mondays and Thursdays, white days, Ashura, Arafah and Shawwal; suhoor, iftar, taraweeh and the last ten nights in Ramadan.
+- A **fasting and qada log** on the Hijri calendar, kept on the device.
 - Ramadan mode (imsakiya, Ramadan khatma and duas), a zakat calculator and a nearest-mosque link.
 
 ### 📱 Home-screen widgets
@@ -96,7 +98,7 @@ Each feature follows `data/ (datasources, repos)` → `domain/ (models, repos)` 
 ## ✅ Quality
 
 - `flutter analyze` runs clean.
-- **159 unit and widget tests**, plus an integration test of the main flows.
+- **396 unit and widget tests**, plus an integration test of the main flows.
 
 ```bash
 flutter test

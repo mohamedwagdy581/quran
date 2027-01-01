@@ -5,12 +5,22 @@ import '../../../../core/ui/app_spacing.dart';
 import '../../../../core/ui/feedback/app_snackbar.dart';
 import '../../../../core/utils/arabic_text.dart';
 import '../../domain/hijri_date_service.dart';
+import '../../domain/hijri_month.dart';
 import '../cubit/hijri_cubit.dart';
 import '../widgets/hijri_day_cell_view.dart';
 
 /// Month title with arrows, Saturday-first grid and legend.
 class HijriMonthCard extends StatelessWidget {
-  const HijriMonthCard({super.key});
+  const HijriMonthCard({super.key, this.onDay, this.badge, this.legend});
+
+  /// Tap on a day; by default its Gregorian date is shown.
+  final void Function(HijriDayCell cell)? onDay;
+
+  /// Small mark under a day, in place of the Monday/Thursday dot.
+  final Widget? Function(HijriDayCell cell)? badge;
+
+  /// In place of the white days and Monday/Thursday legend.
+  final List<Widget>? legend;
 
   static const _weekdays = ['سبت', 'أحد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة'];
 
@@ -65,7 +75,9 @@ class HijriMonthCard extends StatelessWidget {
                 for (final cell in month.days)
                   HijriDayCellView(
                     cell: cell,
-                    onTap: () => AppSnackbar.show(
+                    plain: badge != null,
+                    badge: badge?.call(cell),
+                    onTap: () => onDay != null ? onDay!(cell) : AppSnackbar.show(
                       context,
                       '${ArabicText.digits(cell.day)} ${HijriDateService.monthName(month.month)} = '
                       '${HijriDateService.formatGregorian(cell.gregorian)}',
@@ -73,7 +85,7 @@ class HijriMonthCard extends StatelessWidget {
                   ),
               ],
             ),
-            Wrap(spacing: AppSpacing.lg, runSpacing: AppSpacing.xs, children: [
+            Wrap(spacing: AppSpacing.lg, runSpacing: AppSpacing.xs, children: legend ?? [
               Row(mainAxisSize: MainAxisSize.min, spacing: AppSpacing.xs, children: [
                 Container(
                   width: 14,

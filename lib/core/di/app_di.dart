@@ -3,8 +3,11 @@ import 'dart:io';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../features/fasting/data/fasting_repo.dart';
+import '../../features/hifz/data/hifz_repo.dart';
 import '../../features/home_widgets/data/home_widget_sync.dart';
 import '../../features/khatma/data/khatma_repo.dart';
+import '../../features/khatma/domain/wird_nudges.dart';
 import '../../features/prayer/data/repos/prayer_repo_impl.dart';
 import '../../features/prayer/data/services/adhan_notification_scheduler.dart';
 import '../../features/prayer/data/services/device_adhan_sound_picker.dart';
@@ -54,6 +57,8 @@ abstract final class AppDI {
   static late final TafsirRepo tafsirRepo;
   static late final TranslationRepo translationRepo;
   static late final KhatmaRepo khatmaRepo;
+  static late final FastingRepo fastingRepo;
+  static late final HifzRepo hifzRepo;
   static late final RemindersRepo remindersRepo;
   static late final ReminderScheduler reminderScheduler;
   static late final SeasonalRepo seasonalRepo;
@@ -66,6 +71,9 @@ abstract final class AppDI {
 
   /// Reschedules adhan and seasonal alerts; call after either's settings change.
   static late final PrayerAlerts prayerAlerts;
+
+  /// Evening alerts for an unread wird; refresh after the khatma changes.
+  static late final WirdNudges wirdNudges;
 
   /// Home-screen widgets (next prayer, wird, ayah of the day).
   static late final HomeWidgetSync homeWidgets;
@@ -84,6 +92,8 @@ abstract final class AppDI {
     tafsirRepo = TafsirRepoImpl(rootDir: getApplicationSupportDirectory);
     translationRepo = TranslationRepoImpl(rootDir: getApplicationSupportDirectory);
     khatmaRepo = KhatmaRepo(storage);
+    fastingRepo = FastingRepo(storage);
+    hifzRepo = HifzRepo(storage);
     remindersRepo = RemindersRepo(storage);
     // Tapping a notification opens its screen (khatma, azkar, prayer).
     notifications = LocalNotifications(onOpen: appRouter.go);
@@ -92,6 +102,7 @@ abstract final class AppDI {
     locationService = GpsLocationService();
     adhanScheduler = AdhanNotificationScheduler(notifications, adhanSounds);
     seasonalRepo = SeasonalRepo(storage);
+    wirdNudges = WirdNudges(khatmaRepo, SeasonalNotificationScheduler.wird(notifications));
     prayerAlerts = PrayerAlerts(
       prayerRepo,
       adhanScheduler,
@@ -101,6 +112,7 @@ abstract final class AppDI {
         SeasonalNotificationScheduler(notifications),
         isIOS: Platform.isIOS,
       ),
+      reserved: () => wirdNudges.reserved,
     );
     homeWidgets = HomeWidgetSync(prayerRepo, khatmaRepo, quranRepo);
     // Start parsing the Mushaf now so the first screen finds it ready.

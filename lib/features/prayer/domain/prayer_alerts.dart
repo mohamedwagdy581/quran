@@ -6,11 +6,15 @@ import 'repos/prayer_repo.dart';
 /// its limit) in line with the saved settings.
 /// Call [refresh] on app start and after any prayer or seasonal setting changes.
 class PrayerAlerts {
-  PrayerAlerts(this._repo, this._scheduler, {this._seasonal, DateTime Function()? now}) : _now = now ?? DateTime.now;
+  PrayerAlerts(this._repo, this._scheduler, {this._seasonal, int Function()? reserved, DateTime Function()? now})
+      : _reserved = reserved ?? (() => 0),
+        _now = now ?? DateTime.now;
 
   final PrayerRepo _repo;
   final AdhanScheduler _scheduler;
   final SeasonalAlerts? _seasonal;
+  /// Dated alerts planned elsewhere, which need room on iOS too.
+  final int Function() _reserved;
   final DateTime Function() _now;
 
   Future<void> _last = Future.value();
@@ -34,7 +38,8 @@ class PrayerAlerts {
     final day = _today();
     final loc = _repo.location;
     final adhan = _repo.adhan;
-    final seasonal = _seasonal?.plan() ?? const [];
+    final reserved = _reserved();
+    final seasonal = _seasonal?.plan(reserved: reserved) ?? const [];
     final alerts = loc == null
         ? const <PrayerAlert>[]
         : AdhanPlanner.plan(
@@ -42,7 +47,7 @@ class PrayerAlerts {
             location: loc,
             calc: _repo.calc,
             adhan: adhan,
-            max: _seasonal?.adhanRoom(seasonal.length) ?? AdhanPlanner.maxAlerts,
+            max: _seasonal?.adhanRoom(seasonal.length + reserved) ?? AdhanPlanner.maxAlerts,
           );
     // Clear first: iOS drops alerts above its limit, even for a moment.
     await _seasonal?.clear();

@@ -12,7 +12,10 @@ import '../widgets/mushaf_style_picker.dart';
 
 /// Surah title, reading-mode switch and font size buttons.
 class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const ReaderAppBar({super.key});
+  const ReaderAppBar({super.key, this.onHifz});
+
+  /// Recite from memory; offered in mushaf mode.
+  final VoidCallback? onHifz;
 
   static const _fontStep = 2.0;
 
@@ -92,11 +95,30 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
                 },
         ),
         if (inMushaf)
-          IconButton(
+          PopupMenuButton<VoidCallback>(
             style: buttonStyle,
-            tooltip: 'شكل الصفحة',
-            icon: const Icon(Icons.palette_outlined),
-            onPressed: () => MushafStylePicker.showSheet(context),
+            tooltip: 'المزيد',
+            icon: const Icon(Icons.more_vert),
+            onSelected: (run) => run(),
+            itemBuilder: (_) => [
+              if (onHifz case final start?)
+                PopupMenuItem(
+                  value: start,
+                  child: const ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.visibility_off_outlined),
+                    title: Text('سمّع من حفظك'),
+                  ),
+                ),
+              PopupMenuItem(
+                value: () => MushafStylePicker.showSheet(context),
+                child: const ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.palette_outlined),
+                  title: Text('شكل الصفحة'),
+                ),
+              ),
+            ],
           ),
         OutlinedButton(
           style: OutlinedButton.styleFrom(

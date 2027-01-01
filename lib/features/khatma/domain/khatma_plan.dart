@@ -1,8 +1,10 @@
 import 'package:equatable/equatable.dart';
 
+import '../../hijri/domain/hijri_date_service.dart';
+
 /// A plan to finish the 604-page Mushaf in [days] days, starting [start].
 class KhatmaPlan extends Equatable {
-  const KhatmaPlan({required this.days, required this.start, this.done = const {}});
+  const KhatmaPlan({required this.days, required this.start, this.done = const {}, this.lastRead});
 
   static const totalPages = 604;
   static const choices = [15, 30, 60, 90];
@@ -15,6 +17,9 @@ class KhatmaPlan extends Equatable {
   /// Day numbers (1-based) the user marked as read.
   final Set<int> done;
 
+  /// Date of the last day the user marked a wird as read, whichever wird it was.
+  final DateTime? lastRead;
+
   static DateTime dateOnly(DateTime t) => DateTime(t.year, t.month, t.day);
 
   /// Page range of the wird for [day].
@@ -24,7 +29,7 @@ class KhatmaPlan extends Equatable {
       );
 
   /// Day number for [now] (may exceed [days] when the plan is overdue).
-  int dayOf(DateTime now) => dateOnly(now).difference(start).inDays + 1;
+  int dayOf(DateTime now) => HijriDateService.daysBetween(start, now) + 1;
 
   double get progress => done.length / days;
   bool get finished => done.length >= days;
@@ -55,21 +60,40 @@ class KhatmaPlan extends Equatable {
     return n;
   }
 
-  KhatmaPlan copyWith({Set<int>? done}) => KhatmaPlan(days: days, start: start, done: done ?? this.done);
+  /// The plan after [day] was ticked or unticked on the date of [now].
+  KhatmaPlan toggled(int day, DateTime now) {
+    final next = {...done};
+    final today = dateOnly(now);
+    final read = next.add(day);
+    if (!read) next.remove(day);
+    return KhatmaPlan(
+      days: days,
+      start: start,
+      done: next,
+      // Unticking on the same day takes back a mistake.
+      lastRead: read ? today : (lastRead == today ? null : lastRead),
+    );
+  }
 
-  Map<String, Object> toJson() => {'days': days, 'start': start.millisecondsSinceEpoch, 'done': done.toList()..sort()};
+  Map<String, Object> toJson() => {
+        'days': days,
+        'start': start.millisecondsSinceEpoch,
+        'done': done.toList()..sort(),
+        'lastRead': ?lastRead?.millisecondsSinceEpoch,
+      };
 
   static KhatmaPlan? fromJson(Object? json) {
     if (json is! Map) return null;
-    final days = json['days'], start = json['start'], done = json['done'];
+    final days = json['days'], start = json['start'], done = json['done'], lastRead = json['lastRead'];
     if (days is! int || start is! int || done is! List || days < 1) return null;
     return KhatmaPlan(
       days: days,
       start: dateOnly(DateTime.fromMillisecondsSinceEpoch(start)),
       done: done.whereType<int>().toSet(),
+      lastRead: lastRead is int ? dateOnly(DateTime.fromMillisecondsSinceEpoch(lastRead)) : null,
     );
   }
 
   @override
-  List<Object?> get props => [days, start, done];
+  List<Object?> get props => [days, start, done, lastRead];
 }

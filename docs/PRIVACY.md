@@ -1,12 +1,12 @@
 # سياسة الخصوصية — تطبيق «وارف»
 
-آخر تحديث: 15 ديسمبر 2026
+آخر تحديث: 1 يناير 2027
 
 تطبيق «وارف» (Android: `com.mohamedwagdy4153.quran`) لا يطلب حسابًا، ولا يجمع بياناتك، ولا يبيعها، ولا يشاركها مع أحد.
 لا يحتوي التطبيق على إعلانات ولا أدوات تحليل أو تتبّع.
 
 ## ما الذي يُحفظ على جهازك فقط
-- موضع القراءة والعلامات المرجعية، وخطة الختمة وتقدّمها، وعدّاد التسبيح والأذكار، والإعدادات.
+- موضع القراءة والعلامات المرجعية، وخطة الختمة وتقدّمها، والآيات التي تعلّمها للمراجعة، وسجل الصيام والقضاء، وعدّاد التسبيح والأذكار، والإعدادات.
 - التلاوات والتفاسير التي تحمّلها.
 
 هذه البيانات تبقى على جهازك، وتُحذف عند حذف التطبيق.
@@ -40,11 +40,11 @@
 
 # Privacy Policy — "Warif" app
 
-Last updated: 25 December 2026
+Last updated: 1 January 2027
 
 The app has no accounts, ads, analytics or tracking. It does not collect, sell or share personal data.
 
-- **Stored on your device only:** reading position, bookmarks, khatma progress, tasbeeh and azkar counts, settings,
+- **Stored on your device only:** reading position, bookmarks, khatma progress, ayahs marked for review, the fasting log, tasbeeh and azkar counts, settings,
   and the recitations, tafsir or translations you download. Uninstalling the app deletes them.
 - **Location:** approximate (city level) location is used on the device only, to calculate prayer times and the qibla direction.
   It is never sent to any server. You can pick your city by hand instead.

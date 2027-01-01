@@ -12,6 +12,9 @@ import '../../../../core/utils/arabic_text.dart';
 import '../../../../core/utils/load_status.dart';
 import '../../../../core/widgets/keep_awake.dart';
 import '../../domain/models/ayah.dart';
+import '../../../hifz/view/hifz_bars.dart';
+import '../../../hifz/view/hifz_cubit.dart';
+import '../../../hifz/view/hifz_sheet.dart';
 import '../../../recitation/view/cubit/recitation_cubit.dart';
 import '../../../recitation/view/cubit/recitation_state.dart';
 import '../../../share_image/ayah_image_sheet.dart';
@@ -48,6 +51,7 @@ class ReaderPage extends StatelessWidget {
           },
         ),
         BlocProvider(create: (_) => TranslationCubit(AppDI.translationRepo)),
+        BlocProvider(create: (_) => HifzCubit(AppDI.quranRepo, AppDI.hifzRepo)),
       ],
       child: const _ReaderView(),
     );
@@ -66,6 +70,7 @@ class _ReaderView extends StatelessWidget {
     final surahName = cubit.state.surahs[ayah.surahNumber - 1].nameAr;
     final translation = context.read<AppSettingsCubit>().state.translation;
     final marked = cubit.state.bookmarks.contains(ayah.ref);
+    final inMushaf = context.read<AppSettingsCubit>().state.readingMode == ReadingMode.mushaf;
 
     showModalBottomSheet<void>(
       context: context,
@@ -85,6 +90,12 @@ class _ReaderView extends StatelessWidget {
             label: 'الآية دي بس',
             onTap: () => context.read<RecitationCubit>().playAyah(ayah.ref),
           ),
+          if (inMushaf)
+            AyahAction(
+              icon: Icons.visibility_off_outlined,
+              label: 'تسميع',
+              onTap: () => showHifzSheet(context, ayah),
+            ),
           AyahAction(
             icon: Icons.menu_book_outlined,
             label: 'تفسير',
@@ -127,19 +138,45 @@ class _ReaderView extends StatelessWidget {
     );
   }
 
+  /// Offers to recite from [ayah], up to the end of its page.
+  static Future<void> showHifzSheet(BuildContext context, Ayah ayah) async {
+    final onPage = await context.read<ReaderCubit>().pageAyahs(ayah.page);
+    if (!context.mounted) return;
+    final last = onPage.lastWhere((a) => a.surahNumber == ayah.surahNumber);
+    await HifzSheet.show(context, surah: ayah.surahNumber, from: ayah.number, to: last.number);
+  }
+
+  /// The first ayah of the page on screen.
+  static Future<void> _hifzFromPage(BuildContext context) async {
+    final cubit = context.read<ReaderCubit>();
+    final onPage = await cubit.pageAyahs(cubit.state.page);
+    if (onPage.isNotEmpty && context.mounted) await showHifzSheet(context, onPage.first);
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<ReaderCubit>().state;
+    final hifz = context.watch<HifzCubit>().state;
     final mode = context.select((AppSettingsCubit c) => c.state.readingMode);
     final playing = context.select((RecitationCubit c) => c.state.active ? c.state.current : null);
     // A mushaf page is fixed to the screen, so it must end above the
     // system bar. The player covers that space itself while it shows.
     final playerShown = context.select((RecitationCubit c) => c.state.active);
-    final bottomInset = !playerShown ? MediaQuery.paddingOf(context).bottom : 0.0;
+    final bottomInset = !playerShown && !hifz.active ? MediaQuery.paddingOf(context).bottom : 0.0;
     final keepAwake = context.select((AppSettingsCubit c) => c.state.keepAwake);
     return KeepAwake(
       enabled: keepAwake,
-      child: BlocListener<RecitationCubit, RecitationState>(
+      // Back leaves the recitation from memory first, not the reader.
+      child: PopScope(
+        canPop: !hifz.active,
+        onPopInvokedWithResult: (popped, _) {
+          if (!popped) context.read<HifzCubit>().stop();
+        },
+        child: BlocListener<HifzCubit, HifzState>(
+          // A reciter would give the hidden words away.
+          listenWhen: (old, now) => now.active && !old.active,
+          listener: (context, _) => context.read<RecitationCubit>().stop(),
+          child: BlocListener<RecitationCubit, RecitationState>(
         // Verses mode shows one surah: open the next one when auto-next moves on.
         // (Mushaf mode follows page by page on its own.)
         listenWhen: (old, now) =>
@@ -149,8 +186,8 @@ class _ReaderView extends StatelessWidget {
             old.surah == context.read<ReaderCubit>().state.surah?.number,
         listener: (context, s) => context.read<ReaderCubit>().load(s.surah!),
         child: Scaffold(
-          appBar: const ReaderAppBar(),
-          bottomNavigationBar: const PlayerBar(),
+          appBar: hifz.active ? const HifzAppBar() : ReaderAppBar(onHifz: () => _hifzFromPage(context)),
+          bottomNavigationBar: hifz.active ? const HifzBar() : const PlayerBar(),
           body: AppDataRegion(
             loading: state.status == LoadStatus.loading || state.status == LoadStatus.initial,
             error: state.status == LoadStatus.failure ? 'حصلت مشكلة في فتح السورة' : null,
@@ -166,10 +203,14 @@ class _ReaderView extends StatelessWidget {
                       key: ValueKey(state.jumps),
                       onAyahTap: (a) => _showActions(context, a),
                       playing: playing,
+                      hifz: hifz,
+                      onHifzTap: context.read<HifzCubit>().nextWord,
                     ),
                   ),
           ),
         ),
+      ),
+      ),
       ),
     );
   }

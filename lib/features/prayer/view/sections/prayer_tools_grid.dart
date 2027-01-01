@@ -19,7 +19,7 @@ class PrayerToolsGrid extends StatelessWidget {
     (Icons.calculate_outlined, 'حاسبة الزكاة', AppRoutes.zakat),
     (Icons.notifications_active_outlined, 'الأذان', AppRoutes.prayerSettings),
     (Icons.swap_horiz, 'محوّل التاريخ', AppRoutes.dateConverter),
-    (Icons.event_available_outlined, 'تنبيهات الصيام', AppRoutes.seasonalAlerts),
+    (Icons.event_available_outlined, 'الصيام والقضاء', AppRoutes.fasting),
     (Icons.download_outlined, 'تحميل التلاوات', AppRoutes.downloads),
   ];
 

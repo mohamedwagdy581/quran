@@ -31,6 +31,6 @@ abstract class QuranRepo {
   /// The basmala in Hafs Smart glyphs (Al-Fatiha 1 without its end mark).
   Future<String> basmalaText();
 
-  /// Diacritics-insensitive search in the ayah text.
-  Future<List<AyahMatch>> search(String query, {int limit = 300});
+  /// Every ayah that contains [query], ignoring diacritics, in mushaf order.
+  Future<List<AyahMatch>> search(String query);
 }

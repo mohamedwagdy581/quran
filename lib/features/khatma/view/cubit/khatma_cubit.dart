@@ -21,12 +21,15 @@ class KhatmaState extends Equatable {
 }
 
 class KhatmaCubit extends Cubit<KhatmaState> {
-  KhatmaCubit(this._repo, {DateTime Function()? now})
+  KhatmaCubit(this._repo, {DateTime Function()? now, this.onChanged})
       : _now = now ?? DateTime.now,
         super(const KhatmaState());
 
   final KhatmaRepo _repo;
   final DateTime Function() _now;
+
+  /// Runs after the khatma was saved.
+  final Future<void> Function()? onChanged;
 
   void load() {
     final plan = _repo.load();
@@ -37,14 +40,13 @@ class KhatmaCubit extends Cubit<KhatmaState> {
     final plan = KhatmaPlan(days: days, start: KhatmaPlan.dateOnly(_now()));
     await _repo.save(plan);
     load();
+    await onChanged?.call();
   }
 
   Future<void> toggleDay(int day) async {
     final plan = state.plan;
     if (plan == null) return;
-    final done = {...plan.done};
-    done.contains(day) ? done.remove(day) : done.add(day);
-    final next = plan.copyWith(done: done);
+    final next = plan.toggled(day, _now());
     final finishedNow = next.finished && !plan.finished;
     await _repo.save(next);
     if (finishedNow) await _repo.addCompleted();
@@ -54,10 +56,12 @@ class KhatmaCubit extends Cubit<KhatmaState> {
       completedCount: _repo.completedCount,
       justFinished: finishedNow,
     ));
+    await onChanged?.call();
   }
 
   Future<void> reset() async {
     await _repo.clear();
     load();
+    await onChanged?.call();
   }
 }

@@ -5,17 +5,25 @@ import '../../../core/notifications/local_notifications.dart';
 import '../domain/seasonal_alert.dart';
 import '../domain/seasonal_alerts.dart';
 
-/// [SeasonalScheduler] on the shared [LocalNotifications] plugin. Ids 300..399.
+/// [SeasonalScheduler] on the shared [LocalNotifications] plugin. Ids 300..399,
+/// or 200..299 for the unread wird.
 class SeasonalNotificationScheduler implements SeasonalScheduler {
-  SeasonalNotificationScheduler(this._n);
+  SeasonalNotificationScheduler(this._n)
+      : _firstId = 300,
+        _details = _seasonalDetails;
+
+  SeasonalNotificationScheduler.wird(this._n)
+      : _firstId = 200,
+        _details = _wirdDetails;
 
   final LocalNotifications _n;
-  static const _firstId = 300;
+  final int _firstId;
+  final NotificationDetails _details;
 
   /// The weekly Monday/Thursday reminder of 1.0.4 and earlier.
   static const _oldIds = {40, 41};
 
-  static const _details = NotificationDetails(
+  static const _seasonalDetails = NotificationDetails(
     android: AndroidNotificationDetails(
       'seasonal_reminders',
       'تنبيهات الصيام ورمضان',
@@ -27,11 +35,23 @@ class SeasonalNotificationScheduler implements SeasonalScheduler {
     iOS: DarwinNotificationDetails(),
   );
 
+  static const _wirdDetails = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'wird_nudge',
+      'الورد الناقص',
+      groupKey: LocalNotifications.remindersGroup,
+      channelDescription: 'تذكير بالليل لو ورد الختمة لسه ما اتقراش',
+      importance: Importance.high,
+      priority: Priority.high,
+    ),
+    iOS: DarwinNotificationDetails(),
+  );
+
   @override
   Future<void> clear() async {
     await _n.ready();
     for (final p in await _n.plugin.pendingNotificationRequests()) {
-      if (_oldIds.contains(p.id) || (p.id >= _firstId && p.id < _firstId + 100)) await _n.plugin.cancel(id: p.id);
+      if ((_firstId == 300 && _oldIds.contains(p.id)) || (p.id >= _firstId && p.id < _firstId + 100)) await _n.plugin.cancel(id: p.id);
     }
   }
 

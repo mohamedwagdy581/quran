@@ -7,15 +7,19 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/ui/app_spacing.dart';
 import '../../../../core/utils/arabic_text.dart';
 import '../../domain/models/ayah_match.dart';
+import '../../domain/models/surah.dart';
 import '../cubit/search_cubit.dart';
 import '../widgets/surah_tile.dart';
 
 class SearchPage extends StatelessWidget {
-  const SearchPage({super.key});
+  const SearchPage({super.key, this.cubit});
+
+  /// Only for tests.
+  final SearchCubit? cubit;
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (_) => SearchCubit(AppDI.quranRepo), child: const _SearchView());
+    return BlocProvider(create: (_) => cubit ?? SearchCubit(AppDI.quranRepo), child: const _SearchView());
   }
 }
 
@@ -27,7 +31,10 @@ class _SearchView extends StatelessWidget {
     final cubit = context.read<SearchCubit>();
     final state = context.watch<SearchCubit>().state;
     final muted = TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant);
-    final total = state.surahs.length + state.ayahs.length;
+    final ayahs = state.visible;
+    // Surah names belong to the whole Quran, not to one surah or juz.
+    final surahs = state.group == null ? state.surahs : const <Surah>[];
+    final total = surahs.length + ayahs.length;
 
     return Scaffold(
       appBar: AppBar(title: const Text('البحث')),
@@ -57,23 +64,70 @@ class _SearchView extends StatelessWidget {
                 child: Text(total == 0 ? 'مفيش نتايج' : '${ArabicText.digits(total)} نتيجة', style: muted),
               ),
             ),
+          if (state.ayahs.length > 1) _Groups(state: state),
           Expanded(
             child: ListView.separated(
+              // A new choice starts from its first result.
+              key: ValueKey((state.by, state.group)),
               padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.xl),
               itemCount: total,
               separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
               itemBuilder: (context, i) {
-                final surahs = state.surahs;
                 return Card(
                   clipBehavior: Clip.antiAlias,
                   child: i < surahs.length
                       ? SurahTile(surah: surahs[i], onTap: () => context.push(AppRoutes.read(surahs[i].number)))
-                      : _AyahResult(state.ayahs[i - surahs.length]),
+                      : _AyahResult(ayahs[i - surahs.length]),
                 );
               },
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Narrows the results to one surah or juz, with the matches in each.
+class _Groups extends StatelessWidget {
+  const _Groups({required this.state});
+
+  final SearchState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<SearchCubit>();
+    final groups = state.groups;
+    return SizedBox(
+      height: 56,
+      child: ListView.separated(
+        key: ValueKey(state.by),
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        itemCount: groups.length + 1,
+        separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
+        itemBuilder: (context, i) {
+          if (i == 0) {
+            final bySurah = state.by == SearchBy.surah;
+            return Center(
+              child: ActionChip(
+                avatar: const Icon(Icons.swap_horiz, size: 18),
+                label: Text(bySurah ? 'بالسورة' : 'بالجزء'),
+                tooltip: bySurah ? 'قسّم النتايج بالجزء' : 'قسّم النتايج بالسورة',
+                onPressed: () => cubit.groupBy(bySurah ? SearchBy.juz : SearchBy.surah),
+              ),
+            );
+          }
+          final g = groups[i - 1];
+          return Center(
+            child: FilterChip(
+              key: ValueKey('group-${g.number}'),
+              label: Text('${g.label} · ${ArabicText.digits(g.count)}'),
+              selected: state.group == g.number,
+              onSelected: (_) => cubit.choose(g.number),
+            ),
+          );
+        },
       ),
     );
   }

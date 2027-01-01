@@ -70,8 +70,10 @@ void main() {
     ramadan: const RamadanAlertSettings(suhoorBefore: 60, iftarBefore: 15, taraweehAfter: 10, lastTen: true),
   );
 
-  PrayerAlerts alerts({required bool isIOS}) => PrayerAlerts(prayer, os,
-      seasonal: SeasonalAlerts(repo, prayer, os, isIOS: isIOS, now: () => now), now: () => now);
+  PrayerAlerts alerts({required bool isIOS, int reserved = 0}) => PrayerAlerts(prayer, os,
+      seasonal: SeasonalAlerts(repo, prayer, os, isIOS: isIOS, now: () => now),
+      reserved: () => reserved,
+      now: () => now);
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -104,6 +106,14 @@ void main() {
     await repo.save(const SeasonalSettings());
     await alerts(isIOS: true).refresh();
     expect(os.adhan, hasLength(AdhanPlanner.maxAlerts));
+  });
+
+  test('iPhone: room is left for the wird nudges', () async {
+    await alerts(isIOS: true, reserved: 7).refresh();
+    expect(os.seasonal.length + os.adhan.length, 53);
+    await prayer.setAdhan(const AdhanSettings());
+    await alerts(isIOS: true, reserved: 7).refresh();
+    expect(os.seasonal.length + os.adhan.length, lessThanOrEqualTo(53));
   });
 
   test('Android: no sharing', () async {

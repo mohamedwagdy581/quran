@@ -70,7 +70,7 @@ void main() {
     final reader = ReaderCubit(QuranRepoImpl(QuranLocalSource()), ReadingProgressRepoImpl(storage));
     await t.runAsync(() => reader.load(2));
     await t.pumpWidget(app(const Scaffold(appBar: ReaderAppBar()), reader: reader));
-    expect(find.byTooltip('شكل الصفحة'), findsNothing);
+    expect(find.byTooltip('المزيد'), findsNothing);
     expect(find.byTooltip('تكبير الخط'), findsOneWidget);
 
     Color colorOf(String label) =>
@@ -82,7 +82,9 @@ void main() {
     expect(find.byTooltip('تكبير الخط'), findsOneWidget);
     await t.pumpAndSettle();
     expect(colorOf('أ+'), AppTheme.light().appBarTheme.foregroundColor);
-    await t.tap(find.byTooltip('شكل الصفحة'));
+    await t.tap(find.byTooltip('المزيد'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('شكل الصفحة'));
     await t.pumpAndSettle();
     await t.tap(find.text('مزخرف'));
     await t.pumpAndSettle();

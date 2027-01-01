@@ -17,6 +17,7 @@ abstract final class AppRoutes {
   static const mosques = '/prayer/mosques';
   static const hijri = '/prayer/hijri';
   static const dateConverter = '/prayer/hijri/convert';
+  static const fasting = '/prayer/fasting';
   static const ramadan = '/prayer/ramadan';
   static const zakat = '/prayer/zakat';
   static const prayerSettings = '/prayer/settings';
