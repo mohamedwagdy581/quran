@@ -136,6 +136,9 @@ Notes:
 - [x] Our own colours, not those of any printed mushaf.
 - Not coloured: tafkheem (not in the source), a natural madd written with a full letter, rules between two
   ayahs, and the words drawn as one glyph under the sajdah line. A glyph that joins letters takes one colour.
+- [x] 1.0.5+9: page 287 compared with a coloured mushaf the owner sent, and the noon, meem, ghunnah and qalqalah rules
+  checked over the whole Quran with separate code. Fixed: letters that are sounded were grey (the lam or ra after a
+  noon or tanween, letters joined to a silent lam), and ikhfa coloured the next letter too.
 - [ ] Review by a qualified tajweed reader, before the release goes to users (owner).
 
 ## Plan 14 — 1.0.5+6

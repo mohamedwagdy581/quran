@@ -34,6 +34,12 @@ CLASS_OF = {
 PRIORITY = [5, 4, 3, 1, 0, 2, 6]
 SIZE_COST = {0: 4, 1: 0, 2: 2.5, 3: 4, 4: 5, 5: 6}  # By letters drawn; 5 is the most without a pin.
 
+SILENT = CLASSES.index('silent')
+# Rules the source marks over two letters though only the first changes: the
+# noon, tanween or meem. The letter after it is sounded as usual.
+FIRST_ONLY = {'ikhfa', 'iqlab', 'ikhfa_shafawi', 'idghaam_no_ghunnah'}
+TANWEEN = '\u064b\u064c\u064d'
+
 # Ayahs where the two texts divide words differently: two words written
 # together in the app (index of the first), and one word the app writes as two.
 JOINED_IN_APP = {(12, 11): 2, (15, 7): 0, (41, 47): 24, (41, 51): 5}
@@ -95,6 +101,26 @@ def tanzil_words(text):
     return words
 
 
+def misleading(rule, text):
+    """Silent marks that would grey a sounded letter: the saad read as seen
+    (2:245, 7:69), and a tanween, which sits on a letter that is sounded."""
+    start = text[rule['start']]
+    return rule['rule'] == 'silent' and start == 'ص' or rule['rule'] == 'idghaam_no_ghunnah' and start in TANWEEN
+
+
+def own_letters(rule, text):
+    """The rule, ending before the next letter when that one is not part of it."""
+    if rule['rule'] not in FIRST_ONLY:
+        return rule
+    end = rule['end'] - 1
+    while U.category(text[end]) == 'Mn' and text[end] != '\u0670':
+        end -= 1
+    while text[end - 1] == ' ':
+        end -= 1
+    assert end > rule['start'], (rule, text)
+    return {**rule, 'end': end}
+
+
 def align(glyphs, segs, prob, strict):
     best = {(0, 0): (0.0, None)}
     n, m = len(glyphs), len(segs)
@@ -154,6 +180,9 @@ def main():
         if len(p) == 3:
             tanzil[int(p[0]), int(p[1])] = p[2]
 
+    rules = {k: [own_letters(r, tanzil[k]) for r in v if not misleading(r, tanzil[k])]
+             for k, v in rules.items()}
+
     words, uniq = {}, C.Counter()
     for x in ayahs:
         key = (x['sura_no'], x['aya_no'])
@@ -197,6 +226,11 @@ def main():
                 if g in WHOLE_WORD:
                     continue
                 hit.update(found)
+                # Grey says "not sounded": only when that is so for every letter drawn.
+                mute = [n for n in found if CLASS_OF[rules[key][n]['rule']] == SILENT]
+                if not all(any(rules[key][n]['start'] <= q and rules[key][n]['end'] > q for n in mute)
+                           for _, q, _ in theirs[a:b]):
+                    found = [n for n in found if n not in mute]
                 if found:
                     cls[i] = min((CLASS_OF[rules[key][n]['rule']] for n in found), key=PRIORITY.index)
                     for n in found:

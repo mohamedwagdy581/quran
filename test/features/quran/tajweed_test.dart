@@ -53,7 +53,7 @@ void main() {
       }
     }
     expect(rules, TajweedRule.values.toSet());
-    expect(count, 65367);
+    expect(count, 59974);
   });
 
   test('Al-Fatiha 1 and 7: the known rules', () async {
@@ -70,6 +70,43 @@ void main() {
     // ٱلضآلين holds the only six-count madd of the surah.
     expect(of(7).where((r) => r == TajweedRule.madd6), hasLength(1));
     expect([for (var i = 1; i < 7; i++) ...of(i)], isNot(contains(TajweedRule.madd6)));
+  });
+
+  group('a colour never covers a letter the rule is not about', () {
+    /// Rules of the [word]th word (from 0) of the ayah.
+    Future<List<TajweedRule>> word(int page, int surah, int ayah, int word) async {
+      final a = (await quran.getPageAyahs(page)).firstWhere((a) => a.surahNumber == surah && a.number == ayah);
+      final runs = (await quran.getPageTajweed(page))[a.id]!;
+      var start = 0;
+      for (var i = 0; i < word; i++) {
+        start = a.text.indexOf(' ', start) + 1;
+      }
+      final end = a.text.indexOf(' ', start);
+      return [for (final r in runs) if (r.start < end && r.end > start) r.rule];
+    }
+
+    test('idgham without ghunnah: the noon is silent, the lam after it is not', () async {
+      // إِن لَّبِثْتُمْ
+      expect(await word(287, 17, 52, 5), [TajweedRule.silent]);
+      expect(await word(287, 17, 52, 6), isEmpty);
+    });
+
+    test('a letter that carries tanween is never marked silent', () async {
+      // هُدًى لِّلْمُتَّقِينَ
+      expect(await word(2, 2, 2, 5), isEmpty);
+      expect(await word(2, 2, 2, 6), isNot(contains(TajweedRule.silent)));
+    });
+
+    test('ikhfa colours the noon, not the letter after it', () async {
+      // لِلْإِنسَٰنِ, then مِّن دُونِهِۦ
+      expect(await word(287, 17, 53, 13), [TajweedRule.ghunnah, TajweedRule.madd2]);
+      expect(await word(287, 17, 56, 5), [TajweedRule.madd2]);
+    });
+
+    test('a lam joined to a sounded letter is not marked silent', () async {
+      // ٱلدِّينِ: only the wasl and the madd at the stop.
+      expect(await word(1, 1, 4, 2), [TajweedRule.silent, TajweedRule.madd246]);
+    });
   });
 
   Future<void> pumpPage(WidgetTester t, int page, {Size size = const Size(390, 844), bool dark = false}) async {
