@@ -161,7 +161,7 @@ Spec and plan: `docs/superpowers/*/2026-12-28-warif-1.0.5*`. Upload before 2027-
 - [x] Recite from memory: hidden words, shown by word or ayah; mistakes kept for review.
 - [x] Fixed: the khatma day number slipped by one after summer time started.
 - [x] Formal Arabic everywhere, the guide on first run, «الجديد في وارِف» after each update (plan: `2027-01-02-warif-1.0.6-polish.md`).
-- [ ] Eight store pictures in one design, uploaded with 1.0.6.
+- [x] Eight store pictures in one design, to upload with 1.0.6.
 - [ ] Voice reveal: try `quran-asr-tiny` with the owner's voice on the iPhone; check the training-data licences first.
 - [ ] Release: version 1.0.6+10, QuranEnc version check, AAB, notes.
 
