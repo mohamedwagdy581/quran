@@ -9,8 +9,9 @@ import 'seasonal_alert.dart';
 
 /// Puts seasonal reminders into the OS.
 abstract interface class SeasonalScheduler {
-  /// Removes every seasonal reminder.
-  Future<void> clear();
+  /// Removes the reminders, but for the first [keep]: those that [schedule]
+  /// is about to replace, so closing the app in between loses none.
+  Future<void> clear({int keep = 0});
   Future<void> schedule(List<SeasonalAlert> alerts);
 }
 
@@ -58,6 +59,6 @@ class SeasonalAlerts {
   int adhanRoom(int others) =>
       isIOS ? math.min(AdhanPlanner.maxAlerts, _iosShared - others) : AdhanPlanner.maxAlerts;
 
-  Future<void> clear() => _scheduler.clear();
+  Future<void> clear({int keep = 0}) => _scheduler.clear(keep: keep);
   Future<void> schedule(List<SeasonalAlert> alerts) => _scheduler.schedule(alerts);
 }

@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class FakeOs implements SeasonalScheduler {
   List<SeasonalAlert> pending = [];
   @override
-  Future<void> clear() async {
+  Future<void> clear({int keep = 0}) async {
     await Future<void>.delayed(Duration.zero);
     pending = [];
   }

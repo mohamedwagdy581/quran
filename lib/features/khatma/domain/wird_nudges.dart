@@ -31,7 +31,7 @@ class WirdNudges {
     final alerts = n.enabled
         ? plan(now: _now(), plan: _repo.load(), hour: n.hour, minute: n.minute)
         : const <SeasonalAlert>[];
-    await _scheduler.clear();
+    await _scheduler.clear(keep: alerts.length);
     await _scheduler.schedule(alerts);
   }
 

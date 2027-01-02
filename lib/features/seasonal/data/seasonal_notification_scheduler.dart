@@ -48,10 +48,12 @@ class SeasonalNotificationScheduler implements SeasonalScheduler {
   );
 
   @override
-  Future<void> clear() async {
+  Future<void> clear({int keep = 0}) async {
     await _n.ready();
     for (final p in await _n.plugin.pendingNotificationRequests()) {
-      if ((_firstId == 300 && _oldIds.contains(p.id)) || (p.id >= _firstId && p.id < _firstId + 100)) await _n.plugin.cancel(id: p.id);
+      if ((_firstId == 300 && _oldIds.contains(p.id)) || (p.id >= _firstId + keep && p.id < _firstId + 100)) {
+        await _n.plugin.cancel(id: p.id);
+      }
     }
   }
 

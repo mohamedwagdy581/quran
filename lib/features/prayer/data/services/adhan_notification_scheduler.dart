@@ -145,9 +145,13 @@ class AdhanNotificationScheduler implements AdhanScheduler {
   @override
   Future<void> replaceAll(List<PrayerAlert> alerts, AdhanSettings settings) async {
     await _n.ready();
+    // Scheduling an id again replaces it. Only the ids no longer needed are
+    // removed, so closing the app halfway never leaves a day without adhan.
+    final now = DateTime.now();
+    final replaced = {for (final a in alerts) if (a.at.isAfter(now)) a.id};
     final pending = await _n.plugin.pendingNotificationRequests();
     for (final p in pending.where((p) => p.id >= AdhanPlanner.firstId && p.id < AdhanPlanner.firstId + 100)) {
-      await _n.plugin.cancel(id: p.id);
+      if (!replaced.contains(p.id)) await _n.plugin.cancel(id: p.id);
     }
     await _dropOldChannels(settings);
     if (alerts.isEmpty) return;

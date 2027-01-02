@@ -25,7 +25,7 @@ class FakeOs implements SeasonalScheduler, AdhanScheduler {
   void _count() => peak = seasonal.length + adhan.length > peak ? seasonal.length + adhan.length : peak;
 
   @override
-  Future<void> clear() async {
+  Future<void> clear({int keep = 0}) async {
     log.add('clear');
     await Future<void>.delayed(Duration.zero);
     seasonal = [];

@@ -15,11 +15,13 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('dexterous.com/flutter/local_notifications');
   late Set<int> pending;
+  late List<int> cancelled;
 
   setUp(() {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     AndroidFlutterLocalNotificationsPlugin.registerWith();
     pending = {};
+    cancelled = [];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
       final args = call.arguments;
       switch (call.method) {
@@ -29,6 +31,7 @@ void main() {
           return [for (final id in pending) {'id': id, 'title': '', 'body': '', 'payload': ''}];
         case 'cancel':
           pending.remove((args as Map)['id']);
+          cancelled.add(args['id'] as int);
         case 'zonedSchedule':
           pending.add((args as Map)['id'] as int);
         case 'getNotificationChannels':
@@ -63,6 +66,31 @@ void main() {
     expect(pending, {1, 40, 100, 300});
     await wird.schedule([seasonal(const Duration(hours: 1)), seasonal(const Duration(hours: 2))]);
     expect(pending, {1, 40, 100, 200, 201, 300});
+  });
+
+  // The app may be closed at any moment: an alert removed before its
+  // replacement is written would be lost until the next launch.
+  test('adhan: alerts are replaced in place, only leftovers are removed', () async {
+    pending = {4, 100, 101, 102, 103, 300};
+    await AdhanNotificationScheduler(LocalNotifications(), const DeviceAdhanSoundPicker()).replaceAll(
+      [adhan(100, const Duration(hours: 1)), adhan(101, const Duration(hours: 2))],
+      const AdhanSettings(active: true, mode: AdhanMode.notification),
+    );
+    expect(cancelled, [102, 103]);
+    expect(pending, {4, 100, 101, 300});
+  });
+
+  test('adhan: switched off, all of them go', () async {
+    pending = {4, 100, 101, 300};
+    await AdhanNotificationScheduler(LocalNotifications(), const DeviceAdhanSoundPicker())
+        .replaceAll(const [], const AdhanSettings());
+    expect(pending, {4, 300});
+  });
+
+  test('seasonal: those about to be replaced stay meanwhile', () async {
+    pending = {41, 100, 300, 301, 302};
+    await SeasonalNotificationScheduler(LocalNotifications()).clear(keep: 2);
+    expect(pending, {100, 300, 301});
   });
 
   test('adhan: one that fell due meanwhile is skipped, the rest are kept', () async {

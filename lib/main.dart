@@ -15,6 +15,7 @@ Future<void> main() async {
   await JustAudioBackground.init(
     androidNotificationChannelId: 'com.mohamedwagdy4153.quran.audio',
     androidNotificationChannelName: 'تلاوة القرآن',
+    androidNotificationIcon: 'drawable/ic_stat_warif',
     androidNotificationOngoing: true,
   );
   await AppDI.init();

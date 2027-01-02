@@ -49,8 +49,8 @@ class PrayerAlerts {
             adhan: adhan,
             max: _seasonal?.adhanRoom(seasonal.length + reserved) ?? AdhanPlanner.maxAlerts,
           );
-    // Clear first: iOS drops alerts above its limit, even for a moment.
-    await _seasonal?.clear();
+    // Make room first: iOS drops alerts above its limit, even for a moment.
+    await _seasonal?.clear(keep: seasonal.length);
     try {
       await _scheduler.replaceAll(alerts, adhan);
     } finally {

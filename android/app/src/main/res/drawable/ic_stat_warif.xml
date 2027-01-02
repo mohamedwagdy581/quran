@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo in one colour: Android draws status-bar icons from their shape only. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="76" android:viewportHeight="76">
+    <group android:translateX="-12" android:translateY="-11">
+        <path android:fillColor="#FFFFFF" android:pathData="M23,42a14,14 0,1 0,28,0a14,14 0,1 0,-28,0z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M49,42a14,14 0,1 0,28,0a14,14 0,1 0,-28,0z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M34,30a16,16 0,1 0,32,0a16,16 0,1 0,-32,0z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M37,46a13,13 0,1 0,26,0a13,13 0,1 0,-26,0z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M48,52h4v16h-4z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M26,72Q37,66 49,72V84Q37,78 26,84Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M74,72Q63,66 51,72V84Q63,78 74,84Z" />
+    </group>
+</vector>
