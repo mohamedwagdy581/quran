@@ -59,14 +59,16 @@ All text users see, here and in the release notes, is formal Arabic (`test/app/f
 "Data Not Collected".
 
 ## Store listing draft (Arabic)
-**الاسم:** وارِف — قرآن وأذكار وأذان
+**الاسم:** وارف Warif — قرآن وأذكار وأذان
+
+(No diacritics in the name: on 2027-01-02 Play found the app for «وارِف» but not for «وارف» or "warif".)
 
 (Play allows 30 characters for the name; English listing name: "Warif: Quran, Azkar & Adhan".)
 
 **وصف مختصر (80 حرفًا):** مصحف كامل دون إنترنت، وتلاوات، وتفسير، وأذكار، وسبحة، ومواقيت الصلاة والأذان.
 
 **الوصف:**
-مصحف كامل برواية حفص بخط واضح، تقرؤه صفحةً صفحة كالمصحف المطبوع أو آيةً آية، ويعمل دون إنترنت.
+«وارف» مصحف كامل برواية حفص بخط واضح، تقرؤه صفحةً صفحة كالمصحف المطبوع أو آيةً آية، ويعمل دون إنترنت.
 
 - استمع إلى أي سورة أو آية بأصوات ٢٣ قارئًا، وحمّل التلاوات لتسمعها دون إنترنت.
 - تفسير «المختصر» من QuranEnc لكل آية، وترجمات لمعاني القرآن.
