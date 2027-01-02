@@ -12,7 +12,7 @@ The full Hafs Mushaf works offline. Around it: recitations from 23 reciters, the
 ![Dart](https://img.shields.io/badge/Dart-3-0175C2?style=flat-square&logo=dart&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Clean_Architecture-Cubit-8A2BE2?style=flat-square)
 ![Platforms](https://img.shields.io/badge/Android%20%7C%20iOS-success?style=flat-square)
-![Google Play](https://img.shields.io/badge/Google_Play-closed_testing-414141?style=flat-square&logo=googleplay&logoColor=white)
+[![Google Play](https://img.shields.io/badge/Google_Play-live-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.mohamedwagdy4153.quran)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
 <img src="docs/screenshots/home.jpg" width="15%" alt="Quran home"> <img src="docs/screenshots/reader.jpg" width="15%" alt="Mushaf page"> <img src="docs/screenshots/tafsir.jpg" width="15%" alt="Tafsir"> <img src="docs/screenshots/azkar.jpg" width="15%" alt="Azkar"> <img src="docs/screenshots/prayer.jpg" width="15%" alt="Prayer times"> <img src="docs/screenshots/sebha.jpg" width="15%" alt="Tasbeeh">
@@ -98,7 +98,7 @@ Each feature follows `data/ (datasources, repos)` → `domain/ (models, repos)` 
 ## ✅ Quality
 
 - `flutter analyze` runs clean.
-- **396 unit and widget tests**, plus an integration test of the main flows.
+- **410 unit and widget tests**, plus an integration test of the main flows.
 
 ```bash
 flutter test
