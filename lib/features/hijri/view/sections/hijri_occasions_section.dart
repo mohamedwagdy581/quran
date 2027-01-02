@@ -5,7 +5,7 @@ import '../../../../core/ui/app_spacing.dart';
 import '../../domain/hijri_date_service.dart';
 import '../cubit/hijri_cubit.dart';
 
-/// "المناسبات الجاية": nearest occasions first with a days-left tag.
+/// "المناسبات القادمة": nearest occasions first with a days-left tag.
 class HijriOccasionsSection extends StatelessWidget {
   const HijriOccasionsSection({super.key});
 

@@ -16,7 +16,7 @@ public class WirdWidget extends HomeWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids, SharedPreferences data) {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_wird);
-        String title = "ختمة القرآن", line = "ابدأ ختمة", sub = "اختار مدة ونقسملك المصحف أوراد يومية";
+        String title = "ختمة القرآن", line = "ابدأ ختمة", sub = "اختر المدة ليُقسَّم المصحف إلى أوراد يومية";
         int progress = 0;
         try {
             String json = data.getString("wird", null);

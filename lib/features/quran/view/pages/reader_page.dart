@@ -87,7 +87,7 @@ class _ReaderView extends StatelessWidget {
           ),
           AyahAction(
             icon: Icons.repeat_one,
-            label: 'الآية دي بس',
+            label: 'هذه الآية فقط',
             onTap: () => context.read<RecitationCubit>().playAyah(ayah.ref),
           ),
           if (inMushaf)
@@ -114,10 +114,10 @@ class _ReaderView extends StatelessWidget {
           ),
           AyahAction(
             icon: marked ? Icons.bookmark_remove : Icons.bookmark_add_outlined,
-            label: marked ? 'شيل العلامة' : 'علامة',
+            label: marked ? 'إزالة العلامة' : 'علامة',
             onTap: () async {
               final added = await cubit.toggleBookmark(ayah.ref);
-              if (context.mounted) AppSnackbar.show(context, added ? 'اتحفظت العلامة' : 'اتشالت العلامة');
+              if (context.mounted) AppSnackbar.show(context, added ? 'حُفظت العلامة' : 'أُزيلت العلامة');
             },
           ),
           AyahAction(
@@ -125,7 +125,7 @@ class _ReaderView extends StatelessWidget {
             label: 'نسخ',
             onTap: () async {
               await Clipboard.setData(ClipboardData(text: shareText(ayah, surahName)));
-              if (context.mounted) AppSnackbar.show(context, 'اتنسخت الآية');
+              if (context.mounted) AppSnackbar.show(context, 'نُسخت الآية');
             },
           ),
           AyahAction(
@@ -190,7 +190,7 @@ class _ReaderView extends StatelessWidget {
           bottomNavigationBar: hifz.active ? const HifzBar() : const PlayerBar(),
           body: AppDataRegion(
             loading: state.status == LoadStatus.loading || state.status == LoadStatus.initial,
-            error: state.status == LoadStatus.failure ? 'حصلت مشكلة في فتح السورة' : null,
+            error: state.status == LoadStatus.failure ? 'تعذّر فتح السورة' : null,
             child: mode == ReadingMode.verses
                 ? VersesSection(
                     key: ValueKey(state.jumps),

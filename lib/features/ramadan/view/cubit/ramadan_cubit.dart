@@ -53,7 +53,7 @@ class RamadanState extends Equatable {
     if (n.isBefore(t.imsak)) return (label: 'الإمساك', at: t.imsak);
     if (n.isBefore(t.maghrib)) return (label: 'الإفطار', at: t.maghrib);
     final tomorrow = todayIndex! + 1 < days.length ? days[todayIndex! + 1] : null;
-    return tomorrow == null ? null : (label: 'السحور يخلص (الإمساك)', at: tomorrow.imsak);
+    return tomorrow == null ? null : (label: 'نهاية السحور (الإمساك)', at: tomorrow.imsak);
   }
 
   @override

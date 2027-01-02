@@ -52,7 +52,7 @@ class ContinueReadingCard extends StatelessWidget {
                   spacing: 2,
                   children: [
                     Text(
-                      last == null ? 'مصحفك جاهز' : 'تابع من حيث توقفت',
+                      last == null ? 'مصحفك بين يديك' : 'تابع من حيث توقفت',
                       style: TextStyle(color: onPrimary.withValues(alpha: .85), fontSize: 13),
                     ),
                     Text(title, style: TextStyle(color: onPrimary, fontSize: 21, fontWeight: FontWeight.w700)),

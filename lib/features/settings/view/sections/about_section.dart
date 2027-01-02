@@ -15,18 +15,18 @@ class AboutSection extends StatelessWidget {
     return SettingsCard(
       title: 'عن التطبيق',
       children: [
-        _Item(icon: Icons.star_outline, title: 'قيّم التطبيق', onTap: AppLinks.rateApp),
-        _Item(icon: Icons.share_outlined, title: 'شارك التطبيق', subtitle: 'الدال على الخير كفاعله', onTap: AppLinks.shareApp),
+        _Item(icon: Icons.star_outline, title: 'تقييم التطبيق', onTap: AppLinks.rateApp),
+        _Item(icon: Icons.share_outlined, title: 'مشاركة التطبيق', subtitle: 'الدال على الخير كفاعله', onTap: AppLinks.shareApp),
         if (AppLinks.hasWhatsapp)
           _Item(
             icon: Icons.chat_outlined,
-            title: 'كلمنا على واتساب',
+            title: 'تواصل معنا عبر واتساب',
             subtitle: 'اقتراح أو مشكلة أو خطأ في نص',
             onTap: () => AppLinks.whatsapp(message: 'السلام عليكم، بخصوص تطبيق ${AppConfig.appName}: '),
           ),
         _Item(
           icon: Icons.mail_outline,
-          title: 'ابعتلنا إيميل',
+          title: 'راسلنا بالبريد الإلكتروني',
           subtitle: AppConfig.supportEmail,
           onTap: () => AppLinks.email(subject: AppConfig.appName),
         ),
@@ -93,13 +93,13 @@ class _SourcesSheet extends StatelessWidget {
   static final _sources = [
     ('نص المصحف وخطه', 'مجمع الملك فهد لطباعة المصحف الشريف — رواية حفص عن عاصم', null),
     ('التفسير', 'المختصر في تفسير القرآن الكريم — مركز تفسير للدراسات القرآنية، منشور على QuranEnc.com بدون تعديل', 'https://quranenc.com'),
-    ('الترجمات', 'ترجمات معاني القرآن الكريم منشورة على QuranEnc.com بدون تعديل، واسم كل ترجمة وإصدارها مكتوبين معاها', 'https://quranenc.com'),
-    ('ألوان التجويد', 'بيانات الأحكام من مشروع quran-tajweed (رخصة CC BY 4.0)، متوفّقة على خط المصحف، والألوان من اختيارنا', 'https://github.com/cpfair/quran-tajweed'),
+    ('الترجمات', 'ترجمات معاني القرآن الكريم منشورة على QuranEnc.com بدون تعديل، ومع كل ترجمة اسمها وإصدارها', 'https://quranenc.com'),
+    ('ألوان التجويد', 'بيانات الأحكام من مشروع quran-tajweed (رخصة CC BY 4.0)، مع مواءمتها لخط المصحف، والألوان من اختيارنا', 'https://github.com/cpfair/quran-tajweed'),
     ('التلاوات', 'تسجيلات آية آية من EveryAyah.com', 'https://everyayah.com'),
     if (Muezzin.supported)
       ('الأذان', 'تسجيلات المؤذنين من IslamHouse.com، منشورة بإذنهم وبدون تعديل', Muezzin.sourceUrl),
-    ('مواقيت الصلاة', 'محسوبة على الموبايل بطرق الحساب المعتمدة (أم القرى، الهيئة المصرية، رابطة العالم الإسلامي وغيرها)', null),
-    ('التاريخ الهجري', 'تقويم أم القرى، مع إمكانية تعديله يوم أو اتنين', null),
+    ('مواقيت الصلاة', 'محسوبة على الهاتف بطرق الحساب المعتمدة (أم القرى، الهيئة المصرية، رابطة العالم الإسلامي وغيرها)', null),
+    ('التاريخ الهجري', 'تقويم أم القرى، مع إمكانية تعديله يومًا أو يومين', null),
   ];
 
   @override
@@ -121,7 +121,7 @@ class _SourcesSheet extends StatelessWidget {
               onTap: url == null ? null : () => AppLinks.openUrl(url),
             ),
           const SizedBox(height: 8),
-          Text('لو لقيت أي خطأ في نص، كلمنا فورًا وهنصلحه إن شاء الله.', style: muted),
+          Text('إن وجدت خطأً في أي نص، فتواصل معنا فورًا لنصححه إن شاء الله.', style: muted),
         ],
       ),
     );

@@ -29,7 +29,7 @@ class TargetsSection extends StatelessWidget {
               constraints: const BoxConstraints(minWidth: 28),
               child: Text(t == 0 ? '∞' : ArabicText.digits(t), textAlign: TextAlign.center),
             ),
-            tooltip: t == 0 ? 'بدون هدف' : null,
+            tooltip: t == 0 ? 'بلا هدف' : null,
             selected: t == target,
             showCheckmark: false,
             selectedColor: cs.primary,

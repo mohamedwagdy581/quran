@@ -52,8 +52,8 @@ class WirdNudges {
       if (plan.lastRead == KhatmaPlan.dateOnly(at) || plan.behind(at) == 0) continue;
       out.add(SeasonalAlert(
         at: at,
-        title: 'لسه وردك النهارده 📖',
-        body: 'من صفحة ${ArabicText.digits(pages.from)} لصفحة ${ArabicText.digits(pages.to)}، كمّله قبل ما تنام',
+        title: 'لم تُكمل ورد اليوم بعد 📖',
+        body: 'من صفحة ${ArabicText.digits(pages.from)} إلى ${ArabicText.digits(pages.to)}، أكمله قبل أن تنام',
         route: AppRoutes.khatma,
       ));
     }

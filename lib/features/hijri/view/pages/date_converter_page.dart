@@ -35,8 +35,8 @@ class DateConverterView extends StatelessWidget {
           SegmentedButton<bool>(
             showSelectedIcon: false,
             segments: const [
-              ButtonSegment(value: true, label: Text('ميلادي لهجري')),
-              ButtonSegment(value: false, label: Text('هجري لميلادي')),
+              ButtonSegment(value: true, label: Text('ميلادي إلى هجري')),
+              ButtonSegment(value: false, label: Text('هجري إلى ميلادي')),
             ],
             selected: {s.toHijri},
             onSelectionChanged: (v) => cubit.setDirection(v.first),
@@ -48,7 +48,7 @@ class DateConverterView extends StatelessWidget {
               child: ListTile(
                 leading: Icon(Icons.calendar_month_outlined, color: scheme.primary),
                 title: Text(HijriDateService.formatGregorian(s.gregorian)),
-                subtitle: const Text('دوس عشان تختار يوم تاني'),
+                subtitle: const Text('اضغط لاختيار يوم آخر'),
                 trailing: const Icon(Icons.edit_calendar_outlined),
                 onTap: () async {
                   final d = await showDatePicker(
@@ -78,7 +78,7 @@ class DateConverterView extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            'حسب تقويم أم القرى · ممكن يفرق يوم حسب رؤية الهلال',
+            'حسب تقويم أم القرى · قد يختلف يومًا حسب رؤية الهلال',
             textAlign: TextAlign.center,
             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
           ),

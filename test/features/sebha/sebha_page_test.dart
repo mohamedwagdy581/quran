@@ -44,7 +44,7 @@ void main() {
     // ∞ target hides the goal.
     await tester.tap(find.text('∞'));
     await tester.pumpAndSettle();
-    expect(find.text('بدون هدف'), findsOneWidget);
+    expect(find.text('بلا هدف'), findsOneWidget);
 
     // Let the debounced save run, then check it reached storage.
     await tester.pump(const Duration(seconds: 1));

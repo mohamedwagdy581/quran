@@ -10,7 +10,7 @@ import '../widgets/qibla_stats_row.dart';
 class QiblaNoCompassSection extends StatelessWidget {
   const QiblaNoCompassSection({super.key, required this.state});
 
-  static const title = 'الجهاز ده مفيهوش بوصلة';
+  static const title = 'لا توجد بوصلة في هذا الجهاز';
 
   final QiblaState state;
 
@@ -26,7 +26,7 @@ class QiblaNoCompassSection extends StatelessWidget {
         Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          'مش هنقدر نلف معاك، بس دي زاوية القبلة من مكانك:',
+          'لا يمكن تتبّع اتجاهك، لكن هذه زاوية القبلة من موقعك:',
           textAlign: TextAlign.center,
           style: TextStyle(color: scheme.onSurfaceVariant),
         ),
@@ -42,7 +42,7 @@ class QiblaNoCompassSection extends StatelessWidget {
                 style: TextStyle(fontSize: 40, fontWeight: FontWeight.w800, color: scheme.onTertiaryContainer),
               ),
               Text(
-                'ناحية ${QiblaMath.cardinal(state.qibla)} تقريباً',
+                'جهة ${QiblaMath.cardinal(state.qibla)} تقريبًا',
                 style: TextStyle(color: scheme.onTertiaryContainer),
               ),
             ],
@@ -51,11 +51,11 @@ class QiblaNoCompassSection extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
         QiblaStatsRow(qibla: state.qibla, distanceKm: state.distanceKm),
         const SizedBox(height: AppSpacing.lg),
-        Text('تستخدمها إزاي؟', style: Theme.of(context).textTheme.titleMedium),
+        Text('كيف تستخدمها؟', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: AppSpacing.sm),
-        _Step(n: 1, text: 'اعرف اتجاه الشمال (من بوصلة عادية أو من خريطة).'),
-        _Step(n: 2, text: 'اقف ووشّك ناحية الشمال.'),
-        _Step(n: 3, text: 'لف ناحية اليمين (مع عقارب الساعة) $deg درجة، وده اتجاه القبلة.'),
+        _Step(n: 1, text: 'حدّد اتجاه الشمال (ببوصلة عادية أو من خريطة).'),
+        _Step(n: 2, text: 'قف ووجهك نحو الشمال.'),
+        _Step(n: 3, text: 'استدر يمينًا (مع عقارب الساعة) $deg درجة، فهذا اتجاه القبلة.'),
       ],
     );
   }

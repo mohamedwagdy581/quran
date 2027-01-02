@@ -48,7 +48,7 @@ void main() {
           await t.pumpAndSettle();
         }
       }
-      expect(find.text('خلصت'), findsOneWidget);
+      expect(find.text('تم'), findsOneWidget);
       await t.tap(find.text('السابق'));
       await t.pumpAndSettle();
       expect(find.text('التالي'), findsOneWidget);
@@ -67,5 +67,20 @@ void main() {
   testWidgets('opening the guide counts as seen', (t) async {
     await t.pumpWidget(app(const GuidePage()));
     expect(settings.state.guideSeen, isTrue);
+  });
+
+  testWidgets('the first run greets the user and can be skipped', (t) async {
+    await t.pumpWidget(app(Builder(
+      builder: (context) => TextButton(
+        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const GuidePage(welcome: true))),
+        child: const Text('open'),
+      ),
+    )));
+    await t.tap(find.text('open'));
+    await t.pumpAndSettle();
+    expect(find.text('أهلًا بك في وارِف'), findsOneWidget);
+    await t.tap(find.text('تخطٍّ'));
+    await t.pumpAndSettle();
+    expect(find.byType(GuidePage), findsNothing);
   });
 }

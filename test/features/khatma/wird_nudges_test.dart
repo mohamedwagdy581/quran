@@ -36,7 +36,7 @@ void main() {
       final alerts = WirdNudges.plan(now: DateTime(2027, 1, 10, 9), plan: plan, hour: 22, minute: 0);
       expect(alerts, hasLength(WirdNudges.maxAlerts));
       expect(alerts.first.at, DateTime(2027, 1, 10, 22));
-      expect(alerts.first.body, contains('من صفحة ١ لصفحة ٢٠'));
+      expect(alerts.first.body, contains('من صفحة ١ إلى ٢٠'));
       expect(alerts.first.route, '/quran/khatma');
     });
 

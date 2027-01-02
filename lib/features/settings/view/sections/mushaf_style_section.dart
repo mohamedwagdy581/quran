@@ -13,11 +13,11 @@ class MushafStyleSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = context.watch<AppSettingsCubit>().state;
     final hint = settings.readingMode == ReadingMode.verses
-        ? 'هيظهر لما تختار «صفحات المصحف».'
+        ? 'يظهر عند اختيار «صفحات المصحف».'
         : switch (settings.mushafStyle) {
-            MushafStyle.warif => 'نفس سطور المصحف المطبوع. لو عايز الخط أكبر، دوس «أ+» وإنت بتقرا.',
-            MushafStyle.ornamented => 'نفس سطور المصحف المطبوع، جوه إطار مزخرف. لو عايز الخط أكبر، دوس «أ+» وإنت بتقرا.',
-            MushafStyle.tajweed => 'ألوان بتوضّح أحكام التجويد، ومعناها مكتوب تحت الصفحة. الألوان للمساعدة، والأصل التلقّي عن شيخ.',
+            MushafStyle.warif => 'بسطور المصحف المطبوع نفسها. لتكبير الخط، اضغط «أ+» أثناء القراءة.',
+            MushafStyle.ornamented => 'بسطور المصحف المطبوع نفسها داخل إطار مزخرف. لتكبير الخط، اضغط «أ+» أثناء القراءة.',
+            MushafStyle.tajweed => 'ألوان توضّح أحكام التجويد، ومعانيها أسفل الصفحة. الألوان للمساعدة، والأصل التلقّي عن شيخ.',
           };
     return SettingsCard(
       title: 'شكل صفحة المصحف',

@@ -38,9 +38,9 @@ class SeasonalNotificationScheduler implements SeasonalScheduler {
   static const _wirdDetails = NotificationDetails(
     android: AndroidNotificationDetails(
       'wird_nudge',
-      'الورد الناقص',
+      'الورد غير المكتمل',
       groupKey: LocalNotifications.remindersGroup,
-      channelDescription: 'تذكير بالليل لو ورد الختمة لسه ما اتقراش',
+      channelDescription: 'تذكير مسائي إن لم يُقرأ ورد الختمة',
       importance: Importance.high,
       priority: Priority.high,
     ),

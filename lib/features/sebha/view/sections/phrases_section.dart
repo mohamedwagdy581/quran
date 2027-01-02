@@ -55,7 +55,7 @@ class PhrasesSection extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('حذف الذكر؟'),
-        content: Text('هيتشال «${phrase.text}» من القائمة.'),
+        content: Text('سيُحذف «${phrase.text}» من القائمة.'),
         actions: [
           TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('إلغاء')),
           FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: const Text('حذف')),

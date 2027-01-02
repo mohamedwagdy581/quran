@@ -5,10 +5,10 @@ import 'seasonal_alert.dart';
 
 /// Groups of voluntary fasts the user can be reminded of.
 enum FastingKind {
-  mondayThursday('الاتنين والخميس', 'كل أسبوع'),
+  mondayThursday('الاثنين والخميس', 'كل أسبوع'),
   whiteDays('الأيام البيض', '١٣ و١٤ و١٥ من كل شهر هجري'),
   ashuraArafah('عاشوراء وعرفة', '٩ و١٠ محرم، و٩ ذو الحجة'),
-  shawwal('ستة شوال', 'تنبيهين: بعد العيد، وفي آخر الشهر');
+  shawwal('ستة شوال', 'تنبيهان: بعد العيد، وفي آخر الشهر');
 
   const FastingKind(this.label, this.hint);
   final String label, hint;
@@ -17,7 +17,7 @@ enum FastingKind {
 /// Reminders on the evening before each voluntary fast.
 abstract final class FastingPlanner {
   static const _shawwalTitle = 'ستة من شوال';
-  static const _shawwalNudge = 'لو لسه فاضلك أيام من الستة، الشهر قرب يخلص';
+  static const _shawwalNudge = 'إن بقيت عليك أيام من الستة، فقد قارب الشهر على الانتهاء';
 
   /// Days with no voluntary fast: Ramadan, Eid al-Fitr, Eid al-Adha and tashreeq.
   /// 2 Shawwal too: it is Eid where Ramadan was completed to 30 days.
@@ -43,7 +43,7 @@ abstract final class FastingPlanner {
       if (!at.isAfter(now)) continue;
       final sameDay = hour < _dawnHour;
       final day = DateTime(now.year, now.month, now.day + i + (sameDay ? 0 : 1));
-      final when = sameDay ? 'النهارده' : 'بكرة';
+      final when = sameDay ? 'اليوم' : 'غدًا';
       final h = HijriDateService.fromGregorian(day, offset: offset);
       if (isExcluded(h)) continue;
       final reasons = [for (final k in FastingKind.values.where(kinds.contains)) ?_reason(k, day, h)];
@@ -52,14 +52,14 @@ abstract final class FastingPlanner {
           ? SeasonalAlert(
               at: at,
               title: _shawwalTitle,
-              body: h.day == 3 ? 'تقدر تبدأ صيام الستة من $when إن شاء الله' : _shawwalNudge,
+              body: h.day == 3 ? 'يمكنك بدء صيام الستة $when إن شاء الله' : _shawwalNudge,
               route: AppRoutes.hijri,
             )
           : SeasonalAlert(
               at: at,
-              title: '$when صيام سنة 🌙',
+              title: 'صيام سنة $when 🌙',
               body: '${reasons.join(' و')} — '
-                  '${reasons.contains(_shawwalTitle) && h.day == 20 ? _shawwalNudge : 'متنساش السحور'}',
+                  '${reasons.contains(_shawwalTitle) && h.day == 20 ? _shawwalNudge : 'لا تنسَ السحور'}',
               route: AppRoutes.hijri,
             ));
     }

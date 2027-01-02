@@ -37,7 +37,7 @@ class _QiblaCompassState extends State<QiblaCompass> {
     final scheme = Theme.of(context).colorScheme;
     final size = widget.size;
     return Semantics(
-      label: widget.aligned ? 'متوجه للقبلة' : 'بوصلة القبلة',
+      label: widget.aligned ? 'متوجّه إلى القبلة' : 'بوصلة القبلة',
       child: SizedBox.square(
         dimension: size,
         child: Stack(

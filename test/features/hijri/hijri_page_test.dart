@@ -20,30 +20,30 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('النهارده ٦ رجب ١٤٤٨ هـ'), findsOneWidget);
+    expect(find.text('اليوم ٦ رجب ١٤٤٨ هـ'), findsOneWidget);
     expect(find.text('رجب ١٤٤٨ هـ'), findsOneWidget);
     expect(find.text('ديسمبر ٢٠٢٦ · يناير ٢٠٢٧'), findsOneWidget);
     expect(find.text('سبت'), findsOneWidget);
-    expect(find.text('المناسبات الجاية'), findsOneWidget);
+    expect(find.text('المناسبات القادمة'), findsOneWidget);
 
     // Tap a day -> snackbar with its Gregorian date.
     await tester.tap(find.byWidgetPredicate((w) => w is HijriDayCellView && w.cell.day == 13));
     await tester.pump();
-    expect(find.text('١٣ رجب = التلات ٢٢ ديسمبر ٢٠٢٦'), findsOneWidget);
+    expect(find.text('١٣ رجب = الثلاثاء ٢٢ ديسمبر ٢٠٢٦'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('الشهر الجاي'));
+    await tester.tap(find.byTooltip('الشهر التالي'));
     await tester.pumpAndSettle();
     expect(find.text('شعبان ١٤٤٨ هـ'), findsOneWidget);
-    expect(find.text('ارجع للشهر الحالي'), findsOneWidget);
+    expect(find.text('العودة إلى الشهر الحالي'), findsOneWidget);
 
-    await tester.tap(find.text('ارجع للشهر الحالي'));
+    await tester.tap(find.text('العودة إلى الشهر الحالي'));
     await tester.pumpAndSettle();
     expect(find.text('رجب ١٤٤٨ هـ'), findsOneWidget);
 
     await tester.scrollUntilVisible(find.text('تنبيهات الصيام ورمضان'), 200,
         scrollable: find.byType(Scrollable).first);
     expect(find.text('أول رمضان'), findsOneWidget);
-    expect(find.text('باقي ٥٥ يوم'), findsOneWidget);
+    expect(find.text('بعد ٥٥ يومًا'), findsOneWidget);
     expect(find.text('الإسراء والمعراج'), findsNothing);
   });
 }

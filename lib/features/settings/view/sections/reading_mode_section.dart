@@ -26,8 +26,8 @@ class ReadingModeSection extends StatelessWidget {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('الشاشة تفضل منوّرة'),
-          subtitle: const Text('طول ما المصحف مفتوح قدامك'),
+          title: const Text('إبقاء الشاشة مضاءة'),
+          subtitle: const Text('ما دام المصحف مفتوحًا'),
           value: keepAwake,
           onChanged: context.read<AppSettingsCubit>().setKeepAwake,
         ),

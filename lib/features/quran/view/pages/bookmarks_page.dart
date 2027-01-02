@@ -43,13 +43,13 @@ class _BookmarksView extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
-          Text('آخر قراءة (بتتحفظ لوحدها)', style: section),
+          Text('آخر قراءة (تُحفظ تلقائيًا)', style: section),
           const SizedBox(height: AppSpacing.sm),
           Card(
             child: ListTile(
               leading: Icon(Icons.history, color: scheme.primary),
               title: Text(last == null
-                  ? 'لسه ما قريتش'
+                  ? 'لم تبدأ القراءة بعد'
                   : 'سورة ${state.lastReadSurah} · آية ${ArabicText.digits(last.ref.ayah)}'),
               subtitle: last == null
                   ? null
@@ -68,7 +68,7 @@ class _BookmarksView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Text(
-                'مفيش علامات لسه. اضغط على أي آية واختار «علامة».',
+                'لا توجد علامات بعد. اضغط على أي آية واختر «علامة».',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: scheme.onSurfaceVariant),
               ),

@@ -29,7 +29,7 @@ class SurahHeader extends StatelessWidget {
             children: [
               Text('سورة ${surah.nameAr}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
               Text(
-                '${surah.isMeccan ? 'مكية' : 'مدنية'} · ${ArabicText.digits(surah.ayahCount)} آية · '
+                '${surah.isMeccan ? 'مكية' : 'مدنية'} · ${ArabicText.count(surah.ayahCount, ArabicText.ayah)} · '
                 'الجزء ${ArabicText.digits(surah.juz)} · صفحة ${ArabicText.digits(surah.startPage)}',
                 style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
               ),

@@ -41,7 +41,7 @@ class SeasonalAlertsView extends StatelessWidget {
       body: BlocConsumer<SeasonalCubit, SeasonalState>(
         listenWhen: (a, b) => b.permissionDenied && !a.permissionDenied,
         listener: (context, _) =>
-            AppSnackbar.show(context, 'الإشعارات مقفولة للتطبيق — افتحها من إعدادات الموبايل'),
+            AppSnackbar.show(context, 'إشعارات التطبيق متوقفة. فعّلها من إعدادات الهاتف'),
         builder: (context, s) {
           final settings = s.settings, r = settings.ramadan;
           final canRamadan = s.hasLocation;
@@ -60,7 +60,7 @@ class SeasonalAlertsView extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.schedule),
                   title: const Text('وقت التنبيه'),
-                  subtitle: Text('${settings.hour >= 4 && settings.hour < 16 ? 'اليوم اللي قبله' : 'الليلة اللي قبله'}، الساعة ${RemindersSection.time(settings.hour, settings.minute)}'),
+                  subtitle: Text('${settings.hour >= 4 && settings.hour < 16 ? 'اليوم السابق' : 'الليلة السابقة'}، الساعة ${RemindersSection.time(settings.hour, settings.minute)}'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () async {
                     final t = await showTimePicker(
@@ -70,7 +70,7 @@ class SeasonalAlertsView extends StatelessWidget {
                     if (t != null) await cubit.setTime(t.hour, t.minute);
                   },
                 )),
-                Text('مفيش تنبيه صيام سنة في رمضان ولا العيدين ولا أيام التشريق.', style: muted),
+                Text('لا تصلك تنبيهات صيام السنة في رمضان والعيدين وأيام التشريق.', style: muted),
               ]),
               const SizedBox(height: AppSpacing.md),
               SettingsCard(title: 'رمضان', children: [
@@ -78,8 +78,8 @@ class SeasonalAlertsView extends StatelessWidget {
                   Semantics(container: true, child: ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(Icons.location_on_outlined, color: scheme.primary),
-                    title: const Text('حدد موقعك الأول'),
-                    subtitle: const Text('عشان نحسب الفجر والمغرب والعشا عندك'),
+                    title: const Text('حدّد موقعك أولًا'),
+                    subtitle: const Text('لحساب الفجر والمغرب والعشاء في مدينتك'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () async {
                       await context.push(AppRoutes.prayerLocation);
@@ -98,7 +98,7 @@ class SeasonalAlertsView extends StatelessWidget {
                     value: r.suhoorBefore!,
                     onPick: canRamadan ? (m) => cubit.setRamadan((r) => r.copyWith(suhoorBefore: () => m)) : null,
                   ),
-                  Text('ده إشعار عادي مش منبّه. لو نومك تقيل اظبط منبّه الموبايل كمان.', style: muted),
+                  Text('هذا إشعار عادي وليس منبّهًا. إن كان نومك ثقيلًا، فاضبط منبّه الهاتف أيضًا.', style: muted),
                 ],
                 _Toggle(
                   title: 'الإفطار',
@@ -133,17 +133,17 @@ class SeasonalAlertsView extends StatelessWidget {
                   onChanged: canRamadan ? (v) => cubit.setRamadan((r) => r.copyWith(lastTen: v), on: v) : null,
                 ),
                 if (!s.exact && r.anyOn) ...[
-                  Text('التنبيهات ممكن تتأخر لأن الموبايل مش سامح بالمنبّهات الدقيقة.', style: muted),
+                  Text('قد تتأخر التنبيهات لأن المنبّهات الدقيقة غير مسموح بها على هاتفك.', style: muted),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: TextButton(onPressed: cubit.allowExact, child: const Text('اسمح بالمواعيد الدقيقة')),
+                    child: TextButton(onPressed: cubit.allowExact, child: const Text('السماح بالمنبّهات الدقيقة')),
                   ),
                 ],
               ]),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'التواريخ حسب تقويم أم القرى. لو الرؤية في بلدك فرقت يوم، عدّلها من إعدادات الأذان والمواقيت.'
-                '${isIOS ? '\nعلى الآيفون: افتح التطبيق كل كام يوم عشان التنبيهات تتجدد.' : ''}',
+                'التواريخ حسب تقويم أم القرى. إن اختلفت الرؤية في بلدك يومًا، فعدّلها من إعدادات الأذان والمواقيت.'
+                '${isIOS ? '\nعلى iPhone: افتح التطبيق كل بضعة أيام لتتجدد التنبيهات.' : ''}',
                 textAlign: TextAlign.center,
                 style: muted,
               ),

@@ -36,7 +36,7 @@ class AdhanNotificationScheduler implements AdhanScheduler {
       return const NotificationDetails(
         android: AndroidNotificationDetails('prayer_pre', 'تنبيه قبل الصلاة',
             groupKey: LocalNotifications.prayerGroup,
-            channelDescription: 'تنبيه قبل الأذان بدقايق', importance: Importance.high, priority: Priority.high),
+            channelDescription: 'تنبيه قبل الأذان بدقائق', importance: Importance.high, priority: Priority.high),
         iOS: DarwinNotificationDetails(),
       );
     }
@@ -132,7 +132,7 @@ class AdhanNotificationScheduler implements AdhanScheduler {
     await _n.ready();
     await _n.plugin.cancel(id: _previewId); // stops one still playing
     final playable = await _playable(settings);
-    final body = credited('اسحب الإشعار عشان توقف الصوت', playable, preAlert: false, fajr: false);
+    final body = credited('اسحب الإشعار لإيقاف الصوت', playable, preAlert: false, fajr: false);
     await _n.plugin.show(
       id: _previewId,
       title: 'تجربة تنبيه الأذان',

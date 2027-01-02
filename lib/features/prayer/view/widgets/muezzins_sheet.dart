@@ -27,7 +27,7 @@ class MuezzinsSheet extends StatelessWidget {
 
   static String size(int bytes) {
     final mb = (bytes / 1e6).toStringAsFixed(1).split('.');
-    return '${ArabicText.digits(int.parse(mb[0]))}٫${ArabicText.digits(int.parse(mb[1]))} ميجا';
+    return '${ArabicText.digits(int.parse(mb[0]))}٫${ArabicText.digits(int.parse(mb[1]))} ميغابايت';
   }
 
   @override
@@ -50,11 +50,11 @@ class MuezzinsSheet extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
               children: [
                 Text(fajr ? 'أذان الفجر' : 'المؤذن', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-                Text('دوس على الاسم عشان تختاره. بيتحمّل مرة واحدة ويشتغل بعدها من غير نت.', style: muted),
+                Text('اضغط على الاسم لاختياره. يُحمَّل مرة واحدة ثم يعمل دون إنترنت.', style: muted),
                 if (s.soundFailed)
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.sm),
-                    child: Text('ماقدرناش نوصل للتسجيل. اتأكد إنك متصل بالنت وجرّب تاني.',
+                    child: Text('تعذّر الوصول إلى التسجيل. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.',
                         style: TextStyle(color: scheme.error)),
                   ),
                 const SizedBox(height: AppSpacing.sm),
@@ -135,14 +135,14 @@ class _MuezzinTile extends StatelessWidget {
       title: Text(m.name),
       subtitle: Text(
         progress != null
-            ? 'بيتحمّل…'
+            ? 'جارٍ التحميل…'
             : m.isBundled
-            ? '${m.group.label} · موجود مع التطبيق'
+            ? '${m.group.label} · مضمّن في التطبيق'
             : downloaded
-            ? 'متحمّل · شغال من غير نت'
+            ? 'محمَّل · يعمل دون إنترنت'
             : s.customSupported
             ? MuezzinsSheet.size(m.bytes)
-            : 'محتاج Android 10 أو أحدث',
+            : 'يتطلب Android 10 أو أحدث',
       ),
       onTap: progress != null ? null : () => cubit.selectMuezzin(m, fajr: fajr),
       trailing: Row(
@@ -150,12 +150,12 @@ class _MuezzinTile extends StatelessWidget {
         children: [
           if (downloaded)
             IconButton(
-              tooltip: 'امسح ${m.name}',
+              tooltip: 'حذف ${m.name}',
               icon: const Icon(Icons.delete_outline),
               onPressed: () => cubit.deleteMuezzin(m),
             ),
           IconButton(
-            tooltip: listening ? 'وقّف ${m.name}' : 'اسمع ${m.name}',
+            tooltip: listening ? 'إيقاف ${m.name}' : 'استماع إلى ${m.name}',
             icon: Icon(listening ? Icons.stop_circle_outlined : Icons.play_circle_outline),
             onPressed: () => cubit.toggleListen(m),
           ),

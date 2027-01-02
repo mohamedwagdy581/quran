@@ -5,7 +5,7 @@ import '../../../../core/ui/app_spacing.dart';
 import '../cubit/sebha_cubit.dart';
 import '../widgets/add_phrase_dialog.dart';
 
-/// "تصفير العداد" and "+ ذكر من عندك".
+/// "تصفير العداد" and "+ ذكر خاص بك".
 class ActionsSection extends StatelessWidget {
   const ActionsSection({super.key});
 
@@ -39,7 +39,7 @@ class ActionsSection extends StatelessWidget {
           child: OutlinedButton(
             style: style,
             onPressed: () => _addPhrase(context),
-            child: const Text('+ ذكر من عندك'),
+            child: const Text('+ ذكر خاص بك'),
           ),
         ),
       ],

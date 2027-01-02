@@ -40,8 +40,8 @@ class _PrayerHomeView extends StatelessWidget {
     AppSnackbar.show(
       context,
       ok
-          ? 'تنبيهات الأذان اشتغلت ✓'
-          : 'الإشعارات مقفولة — افتحها من إعدادات الموبايل',
+          ? 'فُعّلت تنبيهات الأذان ✓'
+          : 'إشعارات التطبيق متوقفة. فعّلها من إعدادات الهاتف',
     );
   }
 
@@ -85,15 +85,15 @@ class _PrayerHomeView extends StatelessWidget {
                           color: scheme.tertiary,
                         ),
                         title: const Text(
-                          'فعّل تنبيه الأذان',
+                          'تفعيل تنبيه الأذان',
                           style: TextStyle(fontWeight: FontWeight.w700),
                         ),
                         subtitle: const Text(
-                          'هننبهك في مواعيد الصلاة حتى لو التطبيق مقفول',
+                          'ننبّهك في مواقيت الصلاة حتى والتطبيق مغلق',
                         ),
                         trailing: FilledButton(
                           onPressed: () => _activate(context),
-                          child: const Text('فعّل'),
+                          child: const Text('تفعيل'),
                         ),
                       ),
                     ),
@@ -105,15 +105,15 @@ class _PrayerHomeView extends StatelessWidget {
                       child: ListTile(
                         leading: Icon(Icons.alarm_off, color: scheme.error),
                         title: const Text(
-                          'الأذان ممكن يتأخر',
+                          'قد يتأخر الأذان',
                           style: TextStyle(fontWeight: FontWeight.w700),
                         ),
                         subtitle: const Text(
-                          'الموبايل ممكن يأخّر التنبيه لحد ساعة. اسمح بالمنبّهات الدقيقة عشان ييجي في معاده.',
+                          'قد يؤخّر الهاتف التنبيه حتى ساعة. اسمح بالمنبّهات الدقيقة ليصلك في وقته.',
                         ),
                         trailing: FilledButton(
                           onPressed: cubit.allowExact,
-                          child: const Text('اسمح'),
+                          child: const Text('السماح'),
                         ),
                       ),
                     ),
@@ -124,7 +124,7 @@ class _PrayerHomeView extends StatelessWidget {
                 if (s.today != null) ...[
                   const SizedBox(height: AppSpacing.xl),
                   Text(
-                    'مواقيت النهارده · ${ArabicTime.dayMonth(s.now!)}',
+                    'مواقيت اليوم · ${ArabicTime.dayMonth(s.now!)}',
                     style: TextStyle(
                       color: scheme.onSurfaceVariant,
                       fontWeight: FontWeight.w600,
@@ -139,7 +139,7 @@ class _PrayerHomeView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    'طريقة الحساب: ${s.calc.method.label} · تتغير من إعدادات الأذان',
+                    'طريقة الحساب: ${s.calc.method.label} · يمكن تغييرها من إعدادات الأذان',
                     style: muted,
                   ),
                 ],
@@ -166,18 +166,18 @@ class _NoLocation extends StatelessWidget {
           children: [
             Icon(Icons.location_on_outlined, size: 40, color: scheme.primary),
             const Text(
-              'محتاجين نعرف مكانك',
+              'نحتاج إلى معرفة موقعك',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
             Text(
-              'عشان نحسب مواعيد الصلاة واتجاه القبلة بالظبط.',
+              'لحساب مواقيت الصلاة واتجاه القبلة بدقة.',
               textAlign: TextAlign.center,
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
             FilledButton.icon(
               onPressed: onPick,
               icon: const Icon(Icons.my_location),
-              label: const Text('حدد موقعك'),
+              label: const Text('تحديد الموقع'),
             ),
           ],
         ),

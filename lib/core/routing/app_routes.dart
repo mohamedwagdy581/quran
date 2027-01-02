@@ -6,6 +6,8 @@ abstract final class AppRoutes {
   static const sebha = '/sebha';
   static const settings = '/settings';
   static const guide = '/settings/guide';
+  static const welcome = '/settings/guide?welcome=1';
+  static const whatsNew = '/settings/whats-new';
   static const seasonalAlerts = '/settings/seasonal';
 
   static const quranSearch = '/quran/search';

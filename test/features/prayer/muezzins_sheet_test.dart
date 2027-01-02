@@ -41,12 +41,12 @@ void main() {
     await tester.tap(find.text('all'));
     await tester.pumpAndSettle();
     expect(find.text('المصدر: IslamHouse.com'), findsOneWidget);
-    expect(find.text('الحرم المكي · موجود مع التطبيق'), findsOneWidget);
-    expect(find.text('٣٫٤ ميجا'), findsOneWidget);
+    expect(find.text('الحرم المكي · مضمّن في التطبيق'), findsOneWidget);
+    expect(find.text('٣٫٤ ميغابايت'), findsOneWidget);
     await tester.tap(find.text('عبد الباسط عبد الصمد'));
     await tester.pumpAndSettle();
     expect(repo.adhan.muezzin().name, 'عبد الباسط عبد الصمد');
-    expect(find.text('متحمّل · شغال من غير نت'), findsOneWidget);
+    expect(find.text('محمَّل · يعمل دون إنترنت'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     await tester.tapAt(const Offset(180, 10));

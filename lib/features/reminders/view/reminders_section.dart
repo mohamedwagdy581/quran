@@ -24,7 +24,7 @@ class RemindersSection extends StatelessWidget {
       child: BlocConsumer<RemindersCubit, RemindersState>(
         listenWhen: (a, b) => b.permissionDenied && !a.permissionDenied,
         listener: (context, _) =>
-            AppSnackbar.show(context, 'الإشعارات مقفولة للتطبيق — افتحها من إعدادات الموبايل'),
+            AppSnackbar.show(context, 'إشعارات التطبيق متوقفة. فعّلها من إعدادات الهاتف'),
         builder: (context, s) {
           final cubit = context.read<RemindersCubit>();
           return SettingsCard(
@@ -44,7 +44,7 @@ class RemindersSection extends StatelessWidget {
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 4),
-                        child: Text('${r.kind.days} الساعة ${time(r.hour, r.minute)} · غيّر',
+                        child: Text('${r.kind.days} الساعة ${time(r.hour, r.minute)} · تغيير',
                             style: TextStyle(color: Theme.of(context).colorScheme.primary)),
                       ),
                     ),

@@ -36,7 +36,7 @@ public class AyahWidget extends HomeWidgetProvider {
             v.setViewVisibility(R.id.empty, View.GONE);
         } else {
             v.setViewVisibility(R.id.image, View.GONE);
-            v.setTextViewText(R.id.empty, "افتح التطبيق مرة عشان تظهر آية اليوم");
+            v.setTextViewText(R.id.empty, "افتح التطبيق مرة لتظهر آية اليوم");
             v.setViewVisibility(R.id.empty, View.VISIBLE);
         }
         String key = day == null ? "ayah.link" : "ayah.link." + day;

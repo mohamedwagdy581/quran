@@ -18,11 +18,9 @@ class RepeatSheet extends StatelessWidget {
       );
 
   static String countLabel(int n) => switch (n) {
-        RecitationState.endless => 'من غير توقف',
+        RecitationState.endless => 'دون توقف',
         1 => 'مرة واحدة',
-        2 => 'مرتين',
-        <= 10 => '${ArabicText.digits(n)} مرات',
-        _ => '${ArabicText.digits(n)} مرة',
+        _ => ArabicText.count(n, ArabicText.time),
       };
 
   @override
@@ -53,12 +51,12 @@ class RepeatSheet extends StatelessWidget {
                 spacing: AppSpacing.sm,
                 children: [
                   IconButton.outlined(
-                    tooltip: 'قلّل مرة',
+                    tooltip: 'إنقاص مرة',
                     icon: const Icon(Icons.remove),
                     onPressed: endless || count <= 1 ? null : () => cubit.setSurahRepeat(count - 1),
                   ),
                   IconButton.outlined(
-                    tooltip: 'زوّد مرة',
+                    tooltip: 'زيادة مرة',
                     icon: const Icon(Icons.add),
                     onPressed: endless || count >= RecitationState.maxSurahRepeat
                         ? null
@@ -69,25 +67,25 @@ class RepeatSheet extends StatelessWidget {
             ),
             SwitchListTile(
               secondary: const Icon(Icons.all_inclusive),
-              title: const Text('كرر السورة من غير توقف'),
+              title: const Text('تكرار السورة دون توقف'),
               value: endless,
               onChanged: (on) => cubit.setSurahRepeat(on ? RecitationState.endless : 1),
             ),
             SwitchListTile(
               secondary: const Icon(Icons.playlist_play),
-              title: const Text('كمّل على السورة اللي بعدها'),
-              subtitle: Text(endless ? 'اقفل التكرار من غير توقف عشان تشتغل' : 'لما السورة وتكرارها يخلصوا'),
+              title: const Text('متابعة السورة التالية'),
+              subtitle: Text(endless ? 'أوقف التكرار المستمر لتفعيلها' : 'بعد انتهاء السورة وتكرارها'),
               value: s.autoNext && !endless,
               onChanged: endless ? null : cubit.setAutoNext,
             ),
             if (s.autoNext && !endless && count > 1)
               SwitchListTile(
                 secondary: const Icon(Icons.repeat_on_outlined),
-                title: const Text('كرر كل السور بنفس العدد'),
+                title: const Text('تكرار كل السور بالعدد نفسه'),
                 subtitle: Text(
                   s.repeatEach
-                      ? 'كل سورة هتشتغل ${countLabel(count)}'
-                      : 'التكرار للسورة اللي اخترتها بس، واللي بعدها مرة واحدة',
+                      ? 'تُشغَّل كل سورة ${countLabel(count)}'
+                      : 'التكرار للسورة التي اخترتها فقط، وما بعدها مرة واحدة',
                 ),
                 value: s.repeatEach,
                 onChanged: cubit.setRepeatEach,
@@ -95,8 +93,8 @@ class RepeatSheet extends StatelessWidget {
             const Divider(),
             SwitchListTile(
               secondary: const Icon(Icons.repeat_one),
-              title: const Text('كرر الآية الحالية'),
-              subtitle: const Text('هتفضل على نفس الآية لحد ما تقفله'),
+              title: const Text('تكرار الآية الحالية'),
+              subtitle: const Text('تتكرر الآية نفسها حتى توقفه'),
               value: s.repeatOne,
               onChanged: (_) => cubit.toggleRepeat(),
             ),

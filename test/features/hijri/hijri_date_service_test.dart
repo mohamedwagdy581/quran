@@ -87,9 +87,9 @@ void main() {
       final day = HijriDateService.gregorianOf(1448, 12, 9);
       final list = HijriDateService.upcomingOccasions(day);
       expect(list[0].occasion.name, 'يوم عرفة');
-      expect(list[0].daysLeftLabel, 'النهارده');
+      expect(list[0].daysLeftLabel, 'اليوم');
       expect(list[1].occasion.name, 'عيد الأضحى');
-      expect(list[1].daysLeftLabel, 'بكرة');
+      expect(list[1].daysLeftLabel, 'غدًا');
     });
 
     test('offset moves occasions by a day', () {
@@ -102,11 +102,11 @@ void main() {
   });
 
   test('days left labels', () {
-    expect(HijriDateService.daysLeftLabel(0), 'النهارده');
-    expect(HijriDateService.daysLeftLabel(1), 'بكرة');
-    expect(HijriDateService.daysLeftLabel(2), 'باقي يومين');
-    expect(HijriDateService.daysLeftLabel(5), 'باقي ٥ أيام');
-    expect(HijriDateService.daysLeftLabel(23), 'باقي ٢٣ يوم');
+    expect(HijriDateService.daysLeftLabel(0), 'اليوم');
+    expect(HijriDateService.daysLeftLabel(1), 'غدًا');
+    expect(HijriDateService.daysLeftLabel(2), 'بعد يومين');
+    expect(HijriDateService.daysLeftLabel(5), 'بعد ٥ أيام');
+    expect(HijriDateService.daysLeftLabel(23), 'بعد ٢٣ يومًا');
   });
 
   test('Gregorian formatting', () {

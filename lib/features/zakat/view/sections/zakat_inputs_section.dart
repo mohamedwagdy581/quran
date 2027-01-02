@@ -25,7 +25,7 @@ class ZakatInputsSection extends StatelessWidget {
         const Text('النصاب على أساس', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
         SegmentedButton<NisabBasis>(
           segments: const [
-            ButtonSegment(value: NisabBasis.gold, label: Text('الدهب')),
+            ButtonSegment(value: NisabBasis.gold, label: Text('الذهب')),
             ButtonSegment(value: NisabBasis.silver, label: Text('الفضة')),
           ],
           selected: {input.basis},
@@ -33,28 +33,28 @@ class ZakatInputsSection extends StatelessWidget {
         ),
         Text(
           input.basis == NisabBasis.gold
-              ? 'نصاب الدهب = ٨٥ جرام عيار ٢٤.'
-              : 'نصاب الفضة = ٥٩٥ جرام، وهو أقل فبيوجّب الزكاة على مال أقل — الأحوط للفقير.',
+              ? 'نصاب الذهب = ٨٥ غرامًا عيار ٢٤.'
+              : 'نصاب الفضة = ٥٩٥ غرامًا، وهو أقل قيمة فتجب به الزكاة في مال أقل، وهو الأحوط للفقير.',
           style: muted,
         ),
         ZakatNumberField(
-          label: 'سعر جرام الدهب عيار ٢٤ النهارده',
-          hint: 'مثلاً ٤٥٠٠',
+          label: 'سعر غرام الذهب عيار ٢٤ اليوم',
+          hint: 'مثلًا ٤٥٠٠',
           onChanged: (v) => cubit.setField(ZakatField.goldPrice, v),
         ),
         if (input.needsSilverPrice)
           ZakatNumberField(
-            label: 'سعر جرام الفضة النهارده',
-            hint: 'مثلاً ٥٥',
+            label: 'سعر غرام الفضة اليوم',
+            hint: 'مثلًا ٥٥',
             onChanged: (v) => cubit.setField(ZakatField.silverPrice, v),
           ),
         ZakatNumberField(
-          label: 'الفلوس اللي معاك وفي البنك',
+          label: 'النقود التي معك وفي البنك',
           onChanged: (v) => cubit.setField(ZakatField.cash, v),
         ),
         ZakatNumberField(
-          label: 'الدهب اللي عندك للادخار',
-          suffix: 'جرام',
+          label: 'الذهب الذي تدّخره',
+          suffix: 'غرام',
           onChanged: (v) => cubit.setField(ZakatField.goldGrams, v),
         ),
         Row(spacing: AppSpacing.sm, children: [
@@ -71,8 +71,8 @@ class ZakatInputsSection extends StatelessWidget {
           ),
         ]),
         ZakatNumberField(
-          label: 'الفضة اللي عندك (اختياري)',
-          suffix: 'جرام',
+          label: 'الفضة التي لديك (اختياري)',
+          suffix: 'غرام',
           onChanged: (v) => cubit.setField(ZakatField.silverGrams, v),
         ),
         ZakatNumberField(
@@ -80,11 +80,11 @@ class ZakatInputsSection extends StatelessWidget {
           onChanged: (v) => cubit.setField(ZakatField.tradeGoods, v),
         ),
         ZakatNumberField(
-          label: 'فلوس ليك عند الناس ومتوقع ترجع',
+          label: 'ديون لك يُرجى سدادها',
           onChanged: (v) => cubit.setField(ZakatField.receivables, v),
         ),
         ZakatNumberField(
-          label: 'ديون عليك لازم تتسدد دلوقتي',
+          label: 'ديون عليك حان سدادها',
           onChanged: (v) => cubit.setField(ZakatField.debts, v),
         ),
       ],

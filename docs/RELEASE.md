@@ -9,6 +9,9 @@ QuranEnc lets us show its texts while the app is free and ad-free, and asks us t
 run `tool/check_quranenc.sh`. If a version changed, update it in `lib/features/translation/domain/translation.dart`
 (or `TafsirRepo.version`); translations are downloaded again by themselves.
 
+Add the version and its additions to `lib/features/whats_new/release.dart`; a test fails until it is there.
+All text users see, here and in the release notes, is formal Arabic (`test/app/formal_arabic_test.dart`).
+
 ## Android — signed AAB
 1. Upload keystore (never committed; `android/.gitignore` ignores `key.properties`, `*.jks`, `*.keystore`).
    - Existing app on Play: use the same upload key.
@@ -60,23 +63,25 @@ run `tool/check_quranenc.sh`. If a version changed, update it in `lib/features/t
 
 (Play allows 30 characters for the name; English listing name: "Warif: Quran, Azkar & Adhan".)
 
-**وصف مختصر (80 حرف):** مصحف كامل بدون إنترنت، تلاوات، تفسير، أذكار، سبحة، ومواعيد الصلاة والأذان.
+**وصف مختصر (80 حرفًا):** مصحف كامل دون إنترنت، وتلاوات، وتفسير، وأذكار، وسبحة، ومواقيت الصلاة والأذان.
 
 **الوصف:**
-مصحف كامل برواية حفص بخط واضح، تقرأه آية آية أو صفحة صفحة زي المصحف الورقي، ويشتغل بدون إنترنت.
+مصحف كامل برواية حفص بخط واضح، تقرؤه صفحةً صفحة كالمصحف المطبوع أو آيةً آية، ويعمل دون إنترنت.
 
-- استمع لتلاوة أي سورة أو آية بصوت 8 من كبار القراء، وحمّلها تسمعها من غير نت.
-- تفسير المختصر من QuranEnc تحت كل آية.
-- ختمة بورد يومي وتذكير، وعلامات مرجعية، وبحث في كل آيات القرآن.
+- استمع إلى أي سورة أو آية بأصوات ٢٣ قارئًا، وحمّل التلاوات لتسمعها دون إنترنت.
+- تفسير «المختصر» من QuranEnc لكل آية، وترجمات لمعاني القرآن.
+- اختبر حفظك: تُخفى الآيات وتظهر كلمةً كلمة، وتُحفظ مواضع الخطأ للمراجعة.
+- ختمة بورد يومي وتنبيه، وعلامات مرجعية، وبحث في كل آيات القرآن.
 - أذكار الصباح والمساء والنوم وحصن المسلم والرقية، بعدّاد لكل ذكر.
 - سبحة إلكترونية بأهداف وإحصائيات.
-- مواعيد الصلاة حسب مكانك، وتنبيه بالأذان، واتجاه القبلة، والتقويم الهجري، وإمساكية رمضان، وحاسبة الزكاة.
-- ودجتس على الشاشة الرئيسية: الصلاة الجاية، وورد اليوم، وآية اليوم.
+- مواقيت الصلاة حسب موقعك، والأذان بأصوات متعددة، واتجاه القبلة، والتقويم الهجري، وإمساكية رمضان، وحاسبة الزكاة.
+- سجل الصيام والقضاء على التقويم الهجري.
+- أدوات للشاشة الرئيسية: الصلاة القادمة، وورد اليوم، وآية اليوم.
 
-بدون إعلانات، وبدون تسجيل، وبياناتك على موبايلك بس.
+بلا إعلانات، وبلا تسجيل، وبياناتك على هاتفك فقط.
 
-**Screenshots (phone, 1080×1920 or larger):** Quran index, reader with ayah highlight, Mushaf page,
-prayer home with countdown, azkar reader, tasbeeh ring, home widgets.
+**Screenshots:** eight pictures, 1080×1920, one design with a title each (mushaf, reciters, tafsir, memorisation,
+prayer times, fasting, azkar and tasbeeh, khatma).
 
 ## Before every release
 - Compare the version of each QuranEnc text with https://quranenc.com (tafsir: `TafsirRepo.version`, https://quranenc.com/en/browse/arabic_mokhtasar).

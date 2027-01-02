@@ -86,9 +86,9 @@ void main() {
     await start(t, Scaffold(body: GoToSheet(onPage: pages.add, onJuz: parts.add)));
     for (final wrong in ['', '0', '٦٠٥']) {
       await t.enterText(find.byType(TextField), wrong);
-      await t.tap(find.text('افتح'));
+      await t.tap(find.text('فتح'));
       await t.pump();
-      expect(find.text('اكتب رقم من ١ لـ ٦٠٤'), findsOneWidget, reason: wrong);
+      expect(find.text('اكتب رقمًا من ١ إلى ٦٠٤'), findsOneWidget, reason: wrong);
     }
     expect(pages, isEmpty);
     expect(find.byType(ActionChip), findsNWidgets(30));
@@ -98,13 +98,13 @@ void main() {
     testWidgets('the open reader moves to a page, then to a juz (${mode.name})', (t) async {
       await start(t, const ReaderPage.atPage(3), mode: mode);
       Future<void> openSheet() async {
-        await t.tap(find.byTooltip('اذهب لصفحة أو جزء'));
+        await t.tap(find.byTooltip('الانتقال إلى صفحة أو جزء'));
         await settle(t);
       }
 
       await openSheet();
       await t.enterText(find.byType(TextField), '٢٨٢');
-      await t.tap(find.text('افتح'));
+      await t.tap(find.text('فتح'));
       await settle(t);
       expect(AppDI.readingRepo.getLastRead()?.ref, const AyahRef(17, 1));
       if (mode == ReadingMode.mushaf) expect(find.text('صفحة ٢٨٢'), findsOneWidget);

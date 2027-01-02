@@ -66,7 +66,7 @@ class QuranFontSection extends StatelessWidget {
         ),
         Align(
           alignment: AlignmentDirectional.centerStart,
-          child: TextButton(onPressed: cubit.resetQuranFont, child: const Text('رجّع الحجم الافتراضي')),
+          child: TextButton(onPressed: cubit.resetQuranFont, child: const Text('استعادة الحجم الافتراضي')),
         ),
       ],
     );

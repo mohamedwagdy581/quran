@@ -52,13 +52,13 @@ void main() {
   testWidgets('settings card explains when the chosen style shows', (t) async {
     await cubit.setReadingMode(ReadingMode.verses);
     await t.pumpWidget(app(const Scaffold(body: SingleChildScrollView(child: MushafStyleSection()))));
-    expect(find.text('هيظهر لما تختار «صفحات المصحف».'), findsOneWidget);
+    expect(find.text('يظهر عند اختيار «صفحات المصحف».'), findsOneWidget);
     await cubit.setReadingMode(ReadingMode.mushaf);
     await t.pump();
-    expect(find.text('نفس سطور المصحف المطبوع. لو عايز الخط أكبر، دوس «أ+» وإنت بتقرا.'), findsOneWidget);
+    expect(find.text('بسطور المصحف المطبوع نفسها. لتكبير الخط، اضغط «أ+» أثناء القراءة.'), findsOneWidget);
     await cubit.setMushafStyle(MushafStyle.ornamented);
     await t.pump();
-    expect(find.text('نفس سطور المصحف المطبوع، جوه إطار مزخرف. لو عايز الخط أكبر، دوس «أ+» وإنت بتقرا.'), findsOneWidget);
+    expect(find.text('بسطور المصحف المطبوع نفسها داخل إطار مزخرف. لتكبير الخط، اضغط «أ+» أثناء القراءة.'), findsOneWidget);
   });
 
   testWidgets('reader bar: palette in mushaf mode only, size buttons zoom the page', (t) async {

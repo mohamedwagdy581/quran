@@ -49,11 +49,11 @@ void main() {
         ),
         home: BlocProvider.value(value: cubit, child: const DateConverterView()),
       ));
-      expect(find.text('الاتنين ١ رمضان ١٤٤٨ هـ'), findsOneWidget);
-      expect(find.textContaining('ممكن يفرق يوم حسب رؤية الهلال'), findsOneWidget);
-      await tester.tap(find.text('هجري لميلادي'));
+      expect(find.text('الاثنين ١ رمضان ١٤٤٨ هـ'), findsOneWidget);
+      expect(find.textContaining('قد يختلف يومًا حسب رؤية الهلال'), findsOneWidget);
+      await tester.tap(find.text('هجري إلى ميلادي'));
       await tester.pumpAndSettle();
-      expect(find.text('الاتنين ٨ فبراير ٢٠٢٧'), findsOneWidget);
+      expect(find.text('الاثنين ٨ فبراير ٢٠٢٧'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

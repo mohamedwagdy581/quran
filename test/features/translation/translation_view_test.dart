@@ -169,14 +169,14 @@ void main() {
       await t.pump();
       await t.pump();
       expect(find.text(reader.state.ayahs.first.text), findsOneWidget);
-      expect(find.text('الترجمة ماتحمّلتش'), findsOneWidget);
-      await t.tap(find.text('حاول تاني'));
+      expect(find.text('تعذّر تحميل الترجمة'), findsOneWidget);
+      await t.tap(find.text('حاول مرة أخرى'));
       await t.pump();
       repo.answer(Translation.english, 112, ayahs('verse'));
       await t.pump();
       await t.pump();
       expect(find.text('verse 1[1]'), findsOneWidget);
-      expect(find.text('الترجمة ماتحمّلتش'), findsNothing);
+      expect(find.text('تعذّر تحميل الترجمة'), findsNothing);
       await t.pump(const Duration(seconds: 1));
     });
 
@@ -195,7 +195,7 @@ void main() {
       repo.fail(Translation.english, 112);
       await t.pump();
       await t.pump();
-      await t.tap(find.text('حاول تاني'));
+      await t.tap(find.text('حاول مرة أخرى'));
       repo.answer(Translation.english, 112, ayahs('verse'));
       await t.pump();
       await t.pump();

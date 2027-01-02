@@ -37,7 +37,7 @@ class _PrayerSettingsView extends StatelessWidget {
   const _PrayerSettingsView();
 
   static String offsetLabel(int o) => switch (o) {
-    0 => 'من غير تعديل',
+    0 => 'دون تعديل',
     > 0 => '+${ArabicText.digits(o)} ${o == 1 ? 'يوم' : 'يومين'}',
     _ => '−${ArabicText.digits(-o)} ${o == -1 ? 'يوم' : 'يومين'}',
   };
@@ -54,8 +54,8 @@ class _PrayerSettingsView extends StatelessWidget {
       listener: (context, s) => AppSnackbar.show(
         context,
         s.badFile
-            ? 'الملف ده مش شغال كصوت، جرّب ملف تاني (MP3 مثلًا)'
-            : 'الإشعارات مقفولة للتطبيق — افتحها من إعدادات الموبايل',
+            ? 'تعذّر تشغيل هذا الملف. جرّب ملفًا آخر (MP3 مثلًا)'
+            : 'إشعارات التطبيق متوقفة. فعّلها من إعدادات الهاتف',
       ),
       builder: (context, s) {
         final a = s.adhan;
@@ -73,7 +73,7 @@ class _PrayerSettingsView extends StatelessWidget {
                 children: [
                   if (!a.active)
                     Text(
-                      'شغّلها عشان ننبهك في مواعيد الصلاة. هنطلب منك إذن الإشعارات.',
+                      'فعّلها لننبّهك في مواقيت الصلاة. سيُطلب منك إذن الإشعارات.',
                       style: muted,
                     ),
                   if (a.active) ...[
@@ -93,7 +93,7 @@ class _PrayerSettingsView extends StatelessWidget {
                               title: Text(m.label),
                               subtitle: Text(
                                 m == AdhanMode.custom && !s.customSupported
-                                    ? 'محتاج Android 10 أو أحدث'
+                                    ? 'يتطلب Android 10 أو أحدث'
                                     : m == AdhanMode.custom && a.custom != null
                                     ? a.custom!.name
                                     : m.hint,
@@ -130,20 +130,20 @@ class _PrayerSettingsView extends StatelessWidget {
                         FilledButton.tonalIcon(
                           onPressed: cubit.preview,
                           icon: const Icon(Icons.volume_up_outlined),
-                          label: const Text('جرّب التنبيه'),
+                          label: const Text('تجربة التنبيه'),
                         ),
                         if (a.mode == AdhanMode.custom)
                           OutlinedButton.icon(
                             onPressed: cubit.pickCustom,
                             icon: const Icon(Icons.audio_file_outlined),
-                            label: const Text('غيّر الملف'),
+                            label: const Text('تغيير الملف'),
                           ),
                       ],
                     ),
                     if (Platform.isIOS &&
                         a.effectiveMode == AdhanMode.custom)
                       Text(
-                        'على الآيفون الإشعار بيشغّل أول ٣٠ ثانية بس من الأذان (حد من آبل).',
+                        'على iPhone يشغّل الإشعار أول ٣٠ ثانية فقط من الأذان (قيد من Apple).',
                         style: muted,
                       ),
                     const Divider(),
@@ -157,7 +157,7 @@ class _PrayerSettingsView extends StatelessWidget {
                         for (final m in AdhanSettings.preAlertChoices)
                           ChoiceChip(
                             label: Text(
-                              m == 0 ? 'لأ' : '${ArabicText.digits(m)} د',
+                              m == 0 ? 'لا' : '${ArabicText.digits(m)} د',
                             ),
                             selected: a.preAlertMinutes == m,
                             onSelected: (_) =>
@@ -186,11 +186,11 @@ class _PrayerSettingsView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Text(
-                              'الأذان ممكن يتأخر كام دقيقة لأن الموبايل مش سامح بالمنبهات الدقيقة.',
+                              'قد يتأخر الأذان بضع دقائق لأن المنبّهات الدقيقة غير مسموح بها على هاتفك.',
                             ),
                             TextButton(
                               onPressed: cubit.allowExact,
-                              child: const Text('اسمح بالمواعيد الدقيقة'),
+                              child: const Text('السماح بالمنبّهات الدقيقة'),
                             ),
                           ],
                         ),
@@ -216,7 +216,7 @@ class _PrayerSettingsView extends StatelessWidget {
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: const Text('العصر على المذهب الحنفي'),
-                    subtitle: const Text('بيأخر العصر شوية (ظل الشيء مثليه)'),
+                    subtitle: const Text('يؤخّر وقت العصر قليلًا (ظل الشيء مثلاه)'),
                     value: s.calc.hanafiAsr,
                     onChanged: (v) =>
                         cubit.setCalc(s.calc.copyWith(hanafiAsr: v)),
@@ -228,7 +228,7 @@ class _PrayerSettingsView extends StatelessWidget {
                 title: 'تعديل التاريخ الهجري',
                 children: [
                   Text(
-                    'لو التاريخ عندك بيفرق يوم عن رؤية الهلال في بلدك.',
+                    'إذا اختلف التاريخ يومًا عن رؤية الهلال في بلدك.',
                     style: muted,
                   ),
                   Row(

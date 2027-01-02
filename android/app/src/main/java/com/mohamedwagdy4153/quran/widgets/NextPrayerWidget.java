@@ -45,7 +45,7 @@ public class NextPrayerWidget extends HomeWidgetProvider {
                 }
             }
             if (next < 0) {
-                showEmpty(v, "افتح التطبيق عشان نحدّث المواقيت");
+                showEmpty(v, "افتح التطبيق لتحديث المواقيت");
                 return;
             }
             JSONObject n = items.getJSONObject(next);
@@ -72,7 +72,7 @@ public class NextPrayerWidget extends HomeWidgetProvider {
             v.setViewVisibility(R.id.next_name, View.VISIBLE);
             v.setViewVisibility(R.id.next_time, View.VISIBLE);
         } catch (Exception e) {
-            showEmpty(v, "حدد مكانك من التطبيق عشان نعرض المواقيت");
+            showEmpty(v, "حدّد موقعك من التطبيق لعرض المواقيت");
         }
     }
 

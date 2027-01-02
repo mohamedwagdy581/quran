@@ -10,8 +10,8 @@ import '../widgets/qibla_stats_row.dart';
 class QiblaCompassSection extends StatelessWidget {
   const QiblaCompassSection({super.key, required this.state});
 
-  static const alignedText = 'إنت متوجه للقبلة ✓';
-  static const turnText = 'لف الموبايل لحد ما الكعبة تبقى فوق';
+  static const alignedText = 'أنت متوجّه إلى القبلة ✓';
+  static const turnText = 'أدر هاتفك حتى تصبح الكعبة في الأعلى';
 
   final QiblaState state;
 

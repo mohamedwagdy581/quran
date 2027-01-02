@@ -39,8 +39,8 @@ class ZakatView extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md + 2, vertical: AppSpacing.md),
               decoration: BoxDecoration(color: scheme.surfaceContainerHigh, borderRadius: BorderRadius.circular(14)),
               child: const Text(
-                'الزكاة ٢٫٥٪ من المال اللي عدّى عليه سنة هجرية كاملة وهو بالغ النصاب. '
-                'النصاب = قيمة ٨٥ جرام دهب عيار ٢٤. اكتب كل المبالغ بعملتك.',
+                'الزكاة ٢٫٥٪ من المال الذي مضت عليه سنة هجرية كاملة وهو بالغ النصاب. '
+                'النصاب = قيمة ٨٥ غرامًا من الذهب عيار ٢٤. اكتب كل المبالغ بعملتك.',
                 style: TextStyle(fontSize: 13, height: 1.8),
               ),
             ),

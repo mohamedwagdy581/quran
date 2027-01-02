@@ -16,7 +16,7 @@ class TranslationSection extends StatelessWidget {
     return SettingsCard(
       title: 'الترجمة',
       children: [
-        Text('بتظهر تحت كل آية في طريقة «آية آية»، ولما تضغط على آية في صفحات المصحف. وبتتحمّل من النت أول مرة بس.', style: muted),
+        Text('تظهر تحت كل آية في طريقة «آية آية»، وعند الضغط على آية في صفحات المصحف. وتُحمَّل من الإنترنت في المرة الأولى فقط.', style: muted),
         RadioGroup<Translation?>(
           groupValue: selected,
           onChanged: (t) => context.read<AppSettingsCubit>().setTranslation(t),

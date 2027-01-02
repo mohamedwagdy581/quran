@@ -47,7 +47,7 @@ class _SearchView extends StatelessWidget {
               onChanged: cubit.onQuery,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'اسم سورة أو كلمة من آية (من غير تشكيل)',
+                hintText: 'اسم سورة أو كلمة من آية (دون تشكيل)',
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: state.searching
                     ? const Padding(padding: EdgeInsets.all(14), child: SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)))
@@ -61,7 +61,7 @@ class _SearchView extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: Text(total == 0 ? 'مفيش نتايج' : '${ArabicText.digits(total)} نتيجة', style: muted),
+                child: Text(total == 0 ? 'لا توجد نتائج' : ArabicText.count(total, ArabicText.result), style: muted),
               ),
             ),
           if (state.ayahs.length > 1) _Groups(state: state),
@@ -112,8 +112,8 @@ class _Groups extends StatelessWidget {
             return Center(
               child: ActionChip(
                 avatar: const Icon(Icons.swap_horiz, size: 18),
-                label: Text(bySurah ? 'بالسورة' : 'بالجزء'),
-                tooltip: bySurah ? 'قسّم النتايج بالجزء' : 'قسّم النتايج بالسورة',
+                label: Text(bySurah ? 'حسب السورة' : 'حسب الجزء'),
+                tooltip: bySurah ? 'تقسيم النتائج حسب الجزء' : 'تقسيم النتائج حسب السورة',
                 onPressed: () => cubit.groupBy(bySurah ? SearchBy.juz : SearchBy.surah),
               ),
             );

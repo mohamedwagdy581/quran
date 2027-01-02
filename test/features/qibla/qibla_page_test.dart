@@ -48,7 +48,7 @@ void main() {
     expect(find.text('القبلة'), findsOneWidget);
     expect(find.text('القاهرة'), findsOneWidget);
     expect(find.text('زاوية القبلة'), findsOneWidget);
-    expect(find.text('المسافة لمكة'), findsOneWidget);
+    expect(find.text('المسافة إلى مكة'), findsOneWidget);
     expect(find.textContaining('كم'), findsWidgets);
 
     src.emit(q + 2);

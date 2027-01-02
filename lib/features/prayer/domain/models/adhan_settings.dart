@@ -5,10 +5,10 @@ import 'prayer.dart';
 
 /// How a prayer is announced.
 enum AdhanMode {
-  full('أذان بصوت مؤذن', 'الأذان كامل بصوت المؤذن اللي تختاره'),
-  custom('أذان من موبايلك', 'اختار أي ملف صوت عندك'),
-  notification('إشعار', 'إشعار بصوت الموبايل العادي'),
-  silent('صامت', 'إشعار من غير صوت');
+  full('أذان بصوت مؤذن', 'الأذان كاملًا بصوت المؤذن الذي تختاره'),
+  custom('أذان من هاتفك', 'اختر أي ملف صوتي لديك'),
+  notification('إشعار', 'إشعار بصوت الهاتف المعتاد'),
+  silent('صامت', 'إشعار دون صوت');
 
   const AdhanMode(this.label, this.hint);
   final String label, hint;

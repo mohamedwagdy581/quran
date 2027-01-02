@@ -14,6 +14,9 @@ class PrefsStorage {
   static Future<PrefsStorage> create() async =>
       PrefsStorage(await SharedPreferences.getInstance());
 
+  /// Nothing was ever saved: the app runs for the first time.
+  bool get isEmpty => _prefs.getKeys().isEmpty;
+
   int? getInt(String key) => _prefs.getInt(key);
   double? getDouble(String key) => _prefs.getDouble(key);
   String? getString(String key) => _prefs.getString(key);

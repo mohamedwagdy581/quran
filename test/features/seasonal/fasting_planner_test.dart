@@ -52,16 +52,16 @@ void main() {
   test('the late Shawwal nudge survives a shared day', () {
     // 20 Shawwal 1450 is a Monday.
     final a = plan(DateTime(2029, 2, 20), {FastingKind.shawwal, FastingKind.mondayThursday});
-    final both = a.where((x) => x.body.contains('ستة') && x.body.contains('الاتنين')).toList();
+    final both = a.where((x) => x.body.contains('ستة') && x.body.contains('الاثنين')).toList();
     expect(both, hasLength(1));
-    expect(both.single.body, contains('قرب يخلص'));
+    expect(both.single.body, contains('قارب الشهر على الانتهاء'));
   });
 
   test('a time after midnight belongs to the fasting day itself', () {
     final a = FastingPlanner.plan(
         now: DateTime(2027, 5, 10), kinds: {FastingKind.ashuraArafah}, hour: 0, minute: 30, days: 10);
     expect(a.single.at, DateTime(2027, 5, 15, 0, 30));
-    expect(a.single.title, isNot(contains('بكرة')));
+    expect(a.single.title, isNot(contains('غدًا')));
   });
 
   test('moon offset moves Hijri days, not weekdays', () {

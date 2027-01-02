@@ -25,7 +25,7 @@ class HifzAppBar extends StatelessWidget implements PreferredSizeWidget {
       toolbarHeight: 64,
       centerTitle: false,
       titleSpacing: 0,
-      leading: IconButton(tooltip: 'اقفل التسميع', icon: const Icon(Icons.close), onPressed: cubit.stop),
+      leading: IconButton(tooltip: 'إغلاق التسميع', icon: const Icon(Icons.close), onPressed: cubit.stop),
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -34,15 +34,15 @@ class HifzAppBar extends StatelessWidget implements PreferredSizeWidget {
           Text(
             from == to
                 ? 'آية ${ArabicText.digits(from.number)}'
-                : 'من آية ${ArabicText.digits(from.number)} لـ ${ArabicText.digits(to.number)}',
+                : 'من آية ${ArabicText.digits(from.number)} إلى ${ArabicText.digits(to.number)}',
             style: const TextStyle(fontSize: 12),
           ),
         ],
       ),
       actions: [
-        IconButton(tooltip: 'من الأول', icon: const Icon(Icons.replay), onPressed: cubit.restart),
+        IconButton(tooltip: 'من البداية', icon: const Icon(Icons.replay), onPressed: cubit.restart),
         IconButton(
-          tooltip: 'غيّر الآيات',
+          tooltip: 'تغيير الآيات',
           icon: const Icon(Icons.tune),
           onPressed: () => HifzSheet.show(context, surah: from.surahNumber, from: from.number, to: to.number),
         ),
@@ -78,9 +78,9 @@ class HifzBar extends StatelessWidget {
               Text(
                 s.done
                     ? wrong == 0
-                        ? 'ما شاء الله، خلّصت'
-                        : 'خلّصت، وعلّمت على ${ArabicText.digits(wrong)} للمراجعة'
-                    : 'سمّع، والمس الصفحة تظهر الكلمة اللي بعدها',
+                        ? 'ما شاء الله، أتممت التسميع'
+                        : 'أتممت التسميع. آيات للمراجعة: ${ArabicText.digits(wrong)}'
+                    : 'اقرأ من حفظك، والمس الصفحة لإظهار الكلمة التالية',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
               ),
@@ -92,7 +92,7 @@ class HifzBar extends StatelessWidget {
                       child: FilledButton.icon(
                         onPressed: cubit.restart,
                         icon: const Icon(Icons.replay),
-                        label: const Text('سمّع تاني'),
+                        label: const Text('أعد التسميع'),
                       ),
                     )
                   else ...[
@@ -100,7 +100,7 @@ class HifzBar extends StatelessWidget {
                     Expanded(child: FilledButton.tonal(onPressed: cubit.nextAyah, child: const Text('آية'))),
                   ],
                   IconButton.outlined(
-                    tooltip: marked ? 'شيل علامة الغلط' : 'غلطت في الآية دي',
+                    tooltip: marked ? 'إزالة علامة الخطأ' : 'أخطأت في هذه الآية',
                     isSelected: marked,
                     style: marked ? IconButton.styleFrom(backgroundColor: scheme.errorContainer) : null,
                     icon: const Icon(Icons.flag_outlined),

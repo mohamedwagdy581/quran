@@ -20,8 +20,8 @@ class ZakatResultCard extends StatelessWidget {
         r.isDue ? (scheme.primary, scheme.onPrimary) : (scheme.surfaceContainerHigh, scheme.onSurface);
 
     final String? missing = switch (r.status) {
-      ZakatStatus.missingGoldPrice => 'اكتب سعر جرام الدهب عشان نحسب النصاب',
-      ZakatStatus.missingSilverPrice => 'اكتب سعر جرام الفضة عشان نكمّل الحساب',
+      ZakatStatus.missingGoldPrice => 'اكتب سعر غرام الذهب لحساب النصاب',
+      ZakatStatus.missingSilverPrice => 'اكتب سعر غرام الفضة لإكمال الحساب',
       _ => null,
     };
 
@@ -34,7 +34,7 @@ class ZakatResultCard extends StatelessWidget {
               Text('النصاب: ${f(r.nisab)} · مالك: ${f(r.netWealth)}',
                   style: TextStyle(color: fg.withValues(alpha: 0.85), fontSize: 13)),
               Text(
-                r.isDue ? 'زكاتك: ${f(r.zakat)}' : 'مالك لسه ما بلغش النصاب',
+                r.isDue ? 'زكاتك: ${f(r.zakat)}' : 'لم يبلغ مالك النصاب بعد',
                 style: TextStyle(color: fg, fontSize: 24, fontWeight: FontWeight.w800),
               ),
             ]),

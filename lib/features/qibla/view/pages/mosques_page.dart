@@ -20,9 +20,9 @@ class MosquesPage extends StatelessWidget {
 class MosquesView extends StatelessWidget {
   const MosquesView({super.key, required this.openUrl});
 
-  static const nearbyLabel = 'افتح المساجد القريبة في جوجل ماب';
-  static const haramLabel = 'اتجاهات للمسجد الحرام';
-  static const failMessage = 'مقدرناش نفتح الخريطة. اتأكد إن فيه متصفح أو جوجل ماب على الموبايل';
+  static const nearbyLabel = 'فتح المساجد القريبة في خرائط Google';
+  static const haramLabel = 'الاتجاهات إلى المسجد الحرام';
+  static const failMessage = 'تعذّر فتح الخريطة. تأكد من وجود متصفح أو خرائط Google على هاتفك';
 
   final UrlOpener openUrl;
 
@@ -59,11 +59,11 @@ class MosquesView extends StatelessWidget {
                       spacing: AppSpacing.xs,
                       children: [
                         Text(
-                          'دوّر على أقرب مسجد ليك',
+                          'ابحث عن أقرب مسجد إليك',
                           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: scheme.onPrimaryContainer),
                         ),
                         Text(
-                          'هنفتحلك جوجل ماب على المساجد اللي حواليك، وتقدر تشوف المسافة والاتجاهات ومواعيد الفتح.',
+                          'تُفتح خرائط Google على المساجد من حولك، لترى المسافة والاتجاهات ومواعيد الفتح.',
                           style: TextStyle(color: scheme.onPrimaryContainer),
                         ),
                       ],
@@ -95,7 +95,7 @@ class MosquesView extends StatelessWidget {
               Icon(Icons.info_outline, size: 18, color: scheme.onSurfaceVariant),
               Expanded(
                 child: Text(
-                  'الخريطة بتعرض مساجد حقيقية قريبة منك حسب موقع الموبايل. لو مش ظاهرة، شغّل الـ Location واسمح لجوجل ماب يستخدمه.',
+                  'تعرض الخريطة المساجد القريبة منك حسب موقع هاتفك. إن لم تظهر، فعّل خدمة الموقع واسمح لخرائط Google باستخدامها.',
                   style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
                 ),
               ),

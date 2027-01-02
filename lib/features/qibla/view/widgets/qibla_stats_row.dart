@@ -21,7 +21,7 @@ class QiblaStatsRow extends StatelessWidget {
       children: [
         _Stat(label: 'زاوية القبلة', value: '${_deg(qibla)} درجة'),
         if (h != null) _Stat(label: 'اتجاهك', value: '${_deg(h)} درجة'),
-        _Stat(label: 'المسافة لمكة', value: '${ArabicText.digits(distanceKm.round())} كم'),
+        _Stat(label: 'المسافة إلى مكة', value: '${ArabicText.digits(distanceKm.round())} كم'),
       ],
     );
   }

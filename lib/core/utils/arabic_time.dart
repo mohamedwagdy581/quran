@@ -19,12 +19,10 @@ abstract final class ArabicTime {
   /// "الاثنين ١٤ ديسمبر".
   static String dayMonth(DateTime d) => '${weekday(d)} ${ArabicText.digits(d.day)} ${months[d.month - 1]}';
 
-  /// "باقي ساعتين و ٥ دقايق" style countdown.
+  /// Countdown such as "بعد ساعتين و٥ دقائق".
   static String left(Duration d) {
-    if (d.isNegative || d.inMinutes < 1) return 'دلوقتي';
+    if (d.isNegative || d.inMinutes < 1) return 'الآن';
     final h = d.inHours, m = d.inMinutes % 60;
-    final hs = switch (h) { 0 => '', 1 => 'ساعة', 2 => 'ساعتين', <= 10 => '${ArabicText.digits(h)} ساعات', _ => '${ArabicText.digits(h)} ساعة' };
-    final ms = switch (m) { 0 => '', 1 => 'دقيقة', 2 => 'دقيقتين', <= 10 => '${ArabicText.digits(m)} دقايق', _ => '${ArabicText.digits(m)} دقيقة' };
-    return 'باقي ${[hs, ms].where((s) => s.isNotEmpty).join(' و ')}';
+    return 'بعد ${[if (h > 0) ArabicText.count(h, ArabicText.hour), if (m > 0) ArabicText.minutes(m)].join(' و')}';
   }
 }

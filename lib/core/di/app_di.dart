@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../features/whats_new/introduction.dart';
 import '../../features/fasting/data/fasting_repo.dart';
 import '../../features/hifz/data/hifz_repo.dart';
 import '../../features/home_widgets/data/home_widget_sync.dart';
@@ -47,6 +48,7 @@ import '../storage/prefs_storage.dart';
 /// cubits, so cubits never construct dependencies themselves.
 abstract final class AppDI {
   static late final PrefsStorage storage;
+  static late final Introduction introduction;
   static late final AppSettingsCubit settingsCubit;
   static late final QuranRepo quranRepo;
   static late final ReadingProgressRepo readingRepo;
@@ -83,6 +85,7 @@ abstract final class AppDI {
 
   static Future<void> init() async {
     storage = await PrefsStorage.create();
+    introduction = Introduction(storage);
     timeZone = await _deviceTimeZone();
     settingsCubit = AppSettingsCubit(storage);
     quranRepo = QuranRepoImpl(QuranLocalSource());

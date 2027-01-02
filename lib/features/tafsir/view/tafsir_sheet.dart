@@ -58,17 +58,17 @@ class _TafsirSheetState extends State<TafsirSheet> {
               if (snap.hasError) {
                 return Column(spacing: AppSpacing.sm, children: [
                   Icon(Icons.wifi_off, color: scheme.onSurfaceVariant),
-                  const Text('التفسير بيتحمّل أول مرة بس من النت. اتأكد إنك متصل وجرب تاني.', textAlign: TextAlign.center),
+                  const Text('يُحمَّل التفسير من الإنترنت في المرة الأولى فقط. تأكد من اتصالك وحاول مرة أخرى.', textAlign: TextAlign.center),
                   FilledButton.tonal(
                     onPressed: () => setState(() => _future = AppDI.tafsirRepo.surah(widget.ayah.surahNumber)),
-                    child: const Text('حاول تاني'),
+                    child: const Text('حاول مرة أخرى'),
                   ),
                 ]);
               }
               if (!snap.hasData) {
                 return const Padding(padding: EdgeInsets.all(AppSpacing.xl), child: Center(child: CircularProgressIndicator()));
               }
-              final text = snap.data![widget.ayah.number] ?? 'التفسير مش متاح للآية دي.';
+              final text = snap.data![widget.ayah.number] ?? 'التفسير غير متاح لهذه الآية.';
               return SelectableText(text, style: const TextStyle(fontSize: 17, height: 1.9));
             },
           ),

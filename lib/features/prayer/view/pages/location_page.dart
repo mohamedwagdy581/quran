@@ -27,13 +27,13 @@ class _LocationView extends StatelessWidget {
 
   static String problemText(LocationProblem p) => switch (p) {
     LocationProblem.serviceOff =>
-      'الـ GPS مقفول. افتحه من إعدادات الموبايل أو اختار مدينتك من تحت.',
+      'خدمة الموقع متوقفة. فعّلها من إعدادات الهاتف، أو اختر مدينتك من القائمة.',
     LocationProblem.denied =>
-      'محتاجين إذن الموقع عشان نحسب المواعيد. أو اختار مدينتك من تحت.',
+      'نحتاج إلى إذن الموقع لحساب المواقيت. أو اختر مدينتك من القائمة.',
     LocationProblem.deniedForever =>
-      'إذن الموقع مقفول للتطبيق. افتحه من الإعدادات أو اختار مدينتك.',
+      'إذن الموقع غير مفعّل للتطبيق. فعّله من الإعدادات أو اختر مدينتك.',
     LocationProblem.failed =>
-      'معرفناش نحدد مكانك دلوقتي. جرب تاني أو اختار مدينتك.',
+      'تعذّر تحديد موقعك الآن. حاول مرة أخرى أو اختر مدينتك.',
   };
 
   @override
@@ -45,7 +45,7 @@ class _LocationView extends StatelessWidget {
       listenWhen: (a, b) => b.saved != null && a.saved == null,
       listener: (context, _) => Navigator.of(context).pop(),
       builder: (context, s) => Scaffold(
-        appBar: AppBar(title: const Text('مكانك')),
+        appBar: AppBar(title: const Text('موقعك')),
         body: ListView(
           padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
@@ -53,7 +53,7 @@ class _LocationView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.md),
                 child: Text(
-                  'المكان الحالي: ${current.name}',
+                  'الموقع الحالي: ${current.name}',
                   style: TextStyle(color: scheme.onSurfaceVariant),
                 ),
               ),
@@ -68,7 +68,7 @@ class _LocationView extends StatelessWidget {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.my_location),
-              label: Text(s.locating ? 'بنحدد مكانك…' : 'استخدم موقعي (GPS)'),
+              label: Text(s.locating ? 'جارٍ تحديد موقعك…' : 'استخدم موقعي (GPS)'),
             ),
             if (s.problem != null) ...[
               const SizedBox(height: AppSpacing.md),
@@ -90,7 +90,7 @@ class _LocationView extends StatelessWidget {
                         s.problem == LocationProblem.serviceOff)
                       TextButton(
                         onPressed: cubit.openSettings,
-                        child: const Text('افتح الإعدادات'),
+                        child: const Text('فتح الإعدادات'),
                       ),
                   ],
                 ),
@@ -98,7 +98,7 @@ class _LocationView extends StatelessWidget {
             ],
             const SizedBox(height: AppSpacing.xl),
             Text(
-              'أو اختار مدينتك',
+              'أو اختر مدينتك',
               style: TextStyle(
                 color: scheme.onSurfaceVariant,
                 fontWeight: FontWeight.w600,
@@ -108,7 +108,7 @@ class _LocationView extends StatelessWidget {
             TextField(
               onChanged: cubit.search,
               decoration: InputDecoration(
-                hintText: 'دوّر على مدينة أو دولة',
+                hintText: 'ابحث عن مدينة أو دولة',
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -134,7 +134,7 @@ class _LocationView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Text(
-                  'مدينتك مش في القايمة؟ استخدم الـ GPS.',
+                  'مدينتك ليست في القائمة؟ استخدم GPS.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: scheme.onSurfaceVariant),
                 ),

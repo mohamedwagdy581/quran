@@ -41,7 +41,7 @@ void main() {
     await waitFor(t, find.textContaining('نتيجة'));
 
     final readStart = DateTime.now();
-    await go(t, AppRoutes.read(2), find.byTooltip('استمع للسورة'));
+    await go(t, AppRoutes.read(2), find.byTooltip('استمع إلى السورة'));
     debugPrint('PERF open Al-Baqarah: ${DateTime.now().difference(readStart).inMilliseconds} ms');
     await t.fling(find.byType(Scrollable).last, const Offset(0, -3000), 4000);
     await t.pump(const Duration(seconds: 1));
@@ -57,7 +57,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     await go(t, AppRoutes.prayer, find.widgetWithText(AppBar, 'الصلاة'));
     await go(t, AppRoutes.hijri, find.byType(Scaffold));
-    await go(t, AppRoutes.dateConverter, find.text('هجري لميلادي'));
+    await go(t, AppRoutes.dateConverter, find.text('هجري إلى ميلادي'));
     await go(t, AppRoutes.zakat, find.byType(Scaffold));
     await go(t, AppRoutes.seasonalAlerts, find.text('الأيام البيض'));
 

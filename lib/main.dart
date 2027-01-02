@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app/my_app.dart';
 import 'core/di/app_di.dart';
 import 'core/routing/app_router.dart';
+import 'core/routing/app_routes.dart';
 import 'features/home_widgets/data/home_widget_sync.dart';
 import 'features/reminders/domain/reminder.dart';
 
@@ -25,6 +26,14 @@ Future<void> main() async {
   _homeWidgets();
 }
 
+/// Opens the guide or the additions, unless the user came for something else.
+Future<void> _introduce() async {
+  await WidgetsBinding.instance.endOfFrame;
+  if (appRouter.state.uri.path != AppRoutes.quran) return;
+  final page = await AppDI.introduction.next();
+  if (page != null) appRouter.push(page).ignore();
+}
+
 /// Keeps the home-screen widgets fresh and opens the screen a widget points at.
 void _homeWidgets() {
   AppDI.homeWidgets.refresh().ignore();
@@ -43,6 +52,6 @@ void _homeWidgets() {
     if (route != null) appRouter.go(route);
   }
 
-  HomeWidget.initiallyLaunchedFromHomeWidget().then(open, onError: (_) {});
+  HomeWidget.initiallyLaunchedFromHomeWidget().then(open, onError: (_) {}).whenComplete(_introduce);
   HomeWidget.widgetClicked.listen(open, onError: (_) {});
 }

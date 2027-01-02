@@ -51,14 +51,14 @@ void main() {
     final semantics = tester.ensureSemantics();
     final storage = await show(tester);
     expect(find.text('١٩ رجب ١٤٤٨ هـ'), findsOneWidget);
-    final button = find.bySemanticsLabel(RegExp('تغيير التاريخ لميلادي'));
+    final button = find.bySemanticsLabel(RegExp('عرض التاريخ الميلادي'));
     expect(button, findsOneWidget);
     expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
 
     await tester.tap(find.text('١٩ رجب ١٤٤٨ هـ'));
     await tester.pumpAndSettle();
     expect(find.text('٢٨ ديسمبر ٢٠٢٦'), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp('تغيير التاريخ لهجري')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('عرض التاريخ الهجري')), findsOneWidget);
     expect(AppSettingsCubit(storage).state.gregorianDate, isTrue);
 
     await tester.tap(find.text('٢٨ ديسمبر ٢٠٢٦'));

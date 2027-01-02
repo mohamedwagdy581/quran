@@ -14,7 +14,7 @@ class StatsSection extends StatelessWidget {
     return Row(
       spacing: AppSpacing.sm,
       children: [
-        Expanded(child: StatTile(label: 'النهارده', value: stats.today)),
+        Expanded(child: StatTile(label: 'اليوم', value: stats.today)),
         Expanded(child: StatTile(label: 'الدورات', value: stats.rounds)),
         Expanded(child: StatTile(label: 'الإجمالي', value: stats.total)),
       ],

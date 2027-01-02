@@ -82,7 +82,7 @@ abstract final class HijriDateService {
   ];
 
   /// Indexed by [DateTime.weekday] − 1 (Monday first), Egyptian colloquial.
-  static const _weekdays = ['الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت', 'الحد'];
+  static const _weekdays = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
 
   /// Arabic name of Hijri month [month] (1..12).
   static String monthName(int month) => _months[month - 1];
@@ -126,13 +126,11 @@ abstract final class HijriDateService {
   static int daysBetween(DateTime from, DateTime to) =>
       DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
 
-  /// "النهارده" / "بكرة" / "باقي يومين" / "باقي ٥ أيام" / "باقي ٢٣ يوم".
+  /// "اليوم" / "غدًا" / "بعد يومين" / "بعد ٥ أيام" / "بعد ٢٣ يومًا".
   static String daysLeftLabel(int days) {
-    if (days <= 0) return 'النهارده';
-    if (days == 1) return 'بكرة';
-    if (days == 2) return 'باقي يومين';
-    if (days <= 10) return 'باقي ${ArabicText.digits(days)} أيام';
-    return 'باقي ${ArabicText.digits(days)} يوم';
+    if (days <= 0) return 'اليوم';
+    if (days == 1) return 'غدًا';
+    return 'بعد ${ArabicText.days(days)}';
   }
 
   /// Next occurrence of each [IslamicOccasion.all] on or after the day of
@@ -181,7 +179,7 @@ class IslamicOccasion extends Equatable {
 
   static const all = [
     IslamicOccasion('رأس السنة الهجرية', 1, 1),
-    IslamicOccasion('عاشوراء', 1, 10, note: 'ويُستحب صيام تاسوعاء (٩ محرم) معاه'),
+    IslamicOccasion('عاشوراء', 1, 10, note: 'ويُستحب صيام تاسوعاء (٩ محرم) معه'),
     IslamicOccasion('أول رمضان', 9, 1),
     IslamicOccasion('العشر الأواخر', 9, 21, note: 'تبدأ من ليلة ٢١ رمضان'),
     IslamicOccasion('عيد الفطر', 10, 1),

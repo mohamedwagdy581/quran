@@ -2,12 +2,12 @@ import 'package:equatable/equatable.dart';
 
 /// Daily reminders the app can schedule. [id] is the notification id.
 enum ReminderKind {
-  wird(1, 'ورد القرآن', 'متنساش وردك النهارده 📖', '/quran/khatma', 21, 0),
-  morning(2, 'أذكار الصباح', 'أذكار الصباح ☀️ دقيقتين يحفظوك طول اليوم', '/azkar/category/morning', 6, 30),
+  wird(1, 'ورد القرآن', 'لا تنسَ وردك اليوم 📖', '/quran/khatma', 21, 0),
+  morning(2, 'أذكار الصباح', 'أذكار الصباح ☀️ ابدأ يومك بذكر الله', '/azkar/category/morning', 6, 30),
   evening(3, 'أذكار المساء', 'أذكار المساء 🌙', '/azkar/category/evening', 17, 0),
 
   /// Id 4 (and 40, 41) was the Monday/Thursday fast, now in the seasonal feature.
-  kahf(5, 'سورة الكهف', 'جمعة مباركة 🌿 متنساش سورة الكهف', '/quran/read/18', 10, 0, weekdays: [DateTime.friday]);
+  kahf(5, 'سورة الكهف', 'جمعة مباركة 🌿 لا تنسَ سورة الكهف', '/quran/read/18', 10, 0, weekdays: [DateTime.friday]);
 
   const ReminderKind(this.id, this.title, this.body, this.route, this.defaultHour, this.defaultMinute,
       {this.weekdays = const []});

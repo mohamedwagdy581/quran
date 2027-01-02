@@ -38,7 +38,7 @@ abstract final class WidgetPayloads {
   /// Today's khatma wird, or an invitation to start one.
   static Map<String, Object> wird(KhatmaPlan? plan, String Function(int page) surahOfPage) {
     if (plan == null) {
-      return {'title': 'ختمة القرآن', 'line': 'ابدأ ختمة', 'sub': 'اختار مدة ونقسملك المصحف أوراد يومية', 'progress': 0};
+      return {'title': 'ختمة القرآن', 'line': 'ابدأ ختمة', 'sub': 'اختر المدة ليُقسَّم المصحف إلى أوراد يومية', 'progress': 0};
     }
     if (plan.finished) {
       return {
@@ -53,7 +53,7 @@ abstract final class WidgetPayloads {
     return {
       'title': 'ورد اليوم',
       'line': 'صفحة ${ArabicText.digits(p.from)}–${ArabicText.digits(p.to)}',
-      'sub': 'من ${surahOfPage(p.from)} · خلصت ${ArabicText.digits(plan.done.length)} من ${ArabicText.digits(plan.days)}',
+      'sub': 'من ${surahOfPage(p.from)} · أتممت ${ArabicText.digits(plan.done.length)} من ${ArabicText.digits(plan.days)}',
       'progress': (plan.progress * 100).round(),
     };
   }

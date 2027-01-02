@@ -59,9 +59,9 @@ class RamadanView extends StatelessWidget {
                       Text('${next.label} ${ArabicTime.clock(next.at)} · ${ArabicTime.left(next.at.difference(s.now!))}',
                           style: const TextStyle(fontSize: 15)),
                   ] else ...[
-                    Text(s.daysToGo == 0 ? 'رمضان بكرة إن شاء الله' : 'باقي ${ArabicText.digits(s.daysToGo)} يوم على رمضان',
+                    Text(s.daysToGo == 0 ? 'رمضان غدًا إن شاء الله' : 'رمضان بعد ${ArabicText.days(s.daysToGo)}',
                         style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
-                    Text('أول يوم تقريباً ${s.days.isEmpty ? '' : ArabicTime.dayMonth(s.days.first.date)}',
+                    Text('أول يوم تقريبًا ${s.days.isEmpty ? '' : ArabicTime.dayMonth(s.days.first.date)}',
                         style: const TextStyle(fontSize: 14)),
                   ],
                 ]),
@@ -73,13 +73,13 @@ class RamadanView extends StatelessWidget {
             margin: EdgeInsets.zero,
             child: ListTile(
               leading: Icon(Icons.menu_book_outlined, color: scheme.primary),
-              title: Text(s.hasKhatma ? 'ختمتك شغالة' : 'ختمة رمضان', style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text(s.hasKhatma ? 'كمّل وردك من صفحة الختمة' : 'جزء كل يوم وتختم مع آخر الشهر'),
+              title: Text(s.hasKhatma ? 'ختمتك جارية' : 'ختمة رمضان', style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(s.hasKhatma ? 'أكمل وردك من صفحة الختمة' : 'جزء كل يوم لتختم مع نهاية الشهر'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () async {
                 if (!s.hasKhatma) {
                   await cubit.startKhatma();
-                  if (context.mounted) AppSnackbar.show(context, 'ختمة رمضان اتعملت ✓');
+                  if (context.mounted) AppSnackbar.show(context, 'أُنشئت ختمة رمضان ✓');
                 }
                 if (context.mounted) context.push(AppRoutes.khatma);
               },
@@ -104,7 +104,7 @@ class RamadanView extends StatelessWidget {
               margin: EdgeInsets.zero,
               child: ListTile(
                 leading: const Icon(Icons.location_on_outlined),
-                title: const Text('حدد موقعك عشان نطلعلك الإمساكية'),
+                title: const Text('حدّد موقعك لعرض الإمساكية'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () async {
                   await context.push(AppRoutes.prayerLocation);
@@ -115,8 +115,8 @@ class RamadanView extends StatelessWidget {
           else
             _ImsakiyaTable(days: s.days, todayIndex: s.todayIndex),
           const SizedBox(height: AppSpacing.sm),
-          Text('الإمساك قبل الفجر بـ ${ArabicText.digits(Imsakiya.imsakBefore.inMinutes)} دقايق احتياطاً · '
-              'أول الشهر تقريبي وبيتأكد برؤية الهلال', style: muted),
+          Text('الإمساك قبل الفجر بـ${ArabicText.minutes(Imsakiya.imsakBefore.inMinutes)} احتياطًا · '
+              'أول الشهر تقريبي ويتأكد برؤية الهلال', style: muted),
           const SizedBox(height: AppSpacing.xl),
           Text('أدعية', style: TextStyle(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600)),
           const SizedBox(height: AppSpacing.sm),
@@ -127,7 +127,7 @@ class RamadanView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 onLongPress: () {
                   Clipboard.setData(ClipboardData(text: d.text));
-                  AppSnackbar.show(context, 'اتنسخ ✓');
+                  AppSnackbar.show(context, 'نُسخ ✓');
                 },
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),

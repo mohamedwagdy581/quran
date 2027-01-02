@@ -23,12 +23,12 @@ class KhatmaHomeCard extends StatelessWidget {
         final String title, subtitle;
         if (plan == null) {
           title = 'ابدأ ختمة';
-          subtitle = 'اختار مدة ونقسملك المصحف أوراد يومية';
+          subtitle = 'اختر المدة ليُقسَّم المصحف إلى أوراد يومية';
         } else {
           final day = plan.nextDay;
           final p = plan.pagesOf(day);
           title = 'ورد اليوم · صفحة ${ArabicText.digits(p.from)}–${ArabicText.digits(p.to)}';
-          subtitle = 'ختمة ${ArabicText.digits(plan.days)} يوم · خلصت ${ArabicText.digits(plan.done.length)} من ${ArabicText.digits(plan.days)}';
+          subtitle = 'ختمة في ${ArabicText.days(plan.days)} · أتممت ${ArabicText.digits(plan.done.length)}';
         }
         return Card(
           margin: EdgeInsets.zero,

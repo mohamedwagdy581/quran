@@ -45,17 +45,15 @@ class FastingView extends StatelessWidget {
       };
 
   static String owedLabel(int n) => switch (n) {
-        0 => 'مفيش عليك أيام قضاء',
-        1 => 'عليك يوم واحد',
-        2 => 'عليك يومين',
-        <= 10 => 'عليك ${ArabicText.digits(n)} أيام',
-        _ => 'عليك ${ArabicText.digits(n)} يوم',
+        0 => 'لا قضاء عليك',
+        1 => 'عليك قضاء يوم واحد',
+        _ => 'عليك قضاء ${ArabicText.days(n)}',
       };
 
   Future<void> _pick(BuildContext context, HijriDayCell cell) async {
     final cubit = context.read<FastingCubit>();
     if (!cubit.canMark(cell.gregorian)) {
-      AppSnackbar.show(context, 'اليوم ده لسه ما جاش');
+      AppSnackbar.show(context, 'لم يأتِ هذا اليوم بعد');
       return;
     }
     final log = cubit.state;
@@ -86,7 +84,7 @@ class FastingView extends StatelessWidget {
                 ListTile(
                   leading: Icon(iconOf(m), color: colorOf(m, scheme)),
                   title: Text(m.label),
-                  subtitle: m == FastMark.qada && log.owed == 0 && current != m ? const Text('مفيش عليك أيام') : null,
+                  subtitle: m == FastMark.qada && log.owed == 0 && current != m ? const Text('ليس عليك أيام') : null,
                   // Nothing to take a made-up day from.
                   enabled: m != FastMark.qada || current == m || log.owed > 0,
                   selected: current == m,
@@ -94,7 +92,7 @@ class FastingView extends StatelessWidget {
                   onTap: () => set(m),
                 ),
               if (current != null)
-                ListTile(leading: const Icon(Icons.backspace_outlined), title: const Text('امسح العلامة'), onTap: () => set(null)),
+                ListTile(leading: const Icon(Icons.backspace_outlined), title: const Text('إزالة العلامة'), onTap: () => set(null)),
             ],
           ),
         );
@@ -149,10 +147,10 @@ class FastingView extends StatelessWidget {
                   ),
                 ),
                 ListTile(
-                  title: const Text('أيام قديمة'),
+                  title: const Text('أيام سابقة'),
                   subtitle: Text(log.older == 0
-                      ? 'عليك أيام من قبل كده؟ ضيفها هنا'
-                      : '${ArabicText.digits(log.older)} من قبل ما تبدأ السجل'),
+                      ? 'هل عليك أيام سابقة؟ أضفها هنا'
+                      : '${ArabicText.digits(log.older)} قبل بدء السجل'),
                   trailing: const Icon(Icons.edit_outlined),
                   onTap: () => _editOlder(context),
                 ),
@@ -176,10 +174,10 @@ class FastingView extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           if (fasted > 0)
-            Text('صمت ${ArabicText.digits(fasted)} في ${HijriDateService.monthName(month.month)}',
+            Text('أيام الصيام في ${HijriDateService.monthName(month.month)}: ${ArabicText.digits(fasted)}',
                 textAlign: TextAlign.center, style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w600)),
           Text(
-            'اضغط على أي يوم وعلّم عليه. السجل على موبايلك بس، والتطبيق بيعدّ اللي بتكتبه ومش بيفتي.',
+            'اضغط على أي يوم لتسجيله. يُحفظ السجل على هاتفك فقط، والتطبيق يعدّ ما تسجّله ولا يقدّم فتوى.',
             textAlign: TextAlign.center,
             style: muted,
           ),
@@ -212,7 +210,7 @@ class _OlderDialogState extends State<_OlderDialog> {
   void _save() {
     final n = _text.text.trim().isEmpty ? 0 : ArabicText.parseInt(_text.text);
     if (n == null || n < 0 || n > _max) {
-      setState(() => _error = 'اكتب رقم من ٠ لـ ${ArabicText.digits(_max)}');
+      setState(() => _error = 'اكتب رقمًا من ٠ إلى ${ArabicText.digits(_max)}');
       return;
     }
     Navigator.pop(context, n);
@@ -220,7 +218,7 @@ class _OlderDialogState extends State<_OlderDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('أيام قضاء قديمة'),
+        title: const Text('أيام قضاء سابقة'),
         content: TextField(
           controller: _text,
           autofocus: true,
@@ -230,7 +228,7 @@ class _OlderDialogState extends State<_OlderDialog> {
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('إلغاء')),
-          FilledButton(onPressed: _save, child: const Text('احفظ')),
+          FilledButton(onPressed: _save, child: const Text('حفظ')),
         ],
       );
 }

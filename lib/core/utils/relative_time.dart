@@ -1,20 +1,13 @@
 import 'arabic_text.dart';
 
-/// Short Egyptian-Arabic "time ago" label, e.g. "من ساعتين".
+/// Short "time ago" label, e.g. "قبل ساعتين".
 abstract final class RelativeTime {
   static String ago(DateTime t, {DateTime? now}) {
     final d = (now ?? DateTime.now()).difference(t);
-    if (d.inMinutes < 1) return 'دلوقتي';
-    if (d.inMinutes < 60) return 'من ${_n(d.inMinutes, 'دقيقة', 'دقيقتين', 'دقايق')}';
-    if (d.inHours < 24) return 'من ${_n(d.inHours, 'ساعة', 'ساعتين', 'ساعات')}';
-    if (d.inDays == 1) return 'امبارح';
-    return 'من ${_n(d.inDays, 'يوم', 'يومين', 'أيام')}';
+    if (d.inMinutes < 1) return 'الآن';
+    if (d.inMinutes < 60) return 'قبل ${ArabicText.minutes(d.inMinutes)}';
+    if (d.inHours < 24) return 'قبل ${ArabicText.count(d.inHours, ArabicText.hour)}';
+    if (d.inDays == 1) return 'أمس';
+    return 'قبل ${ArabicText.days(d.inDays)}';
   }
-
-  static String _n(int n, String one, String two, String few) => switch (n) {
-        1 => one,
-        2 => two,
-        <= 10 => '${ArabicText.digits(n)} $few',
-        _ => '${ArabicText.digits(n)} $one',
-      };
 }

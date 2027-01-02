@@ -33,12 +33,12 @@ class HijriView extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
-          Text('النهارده ${today.formatted}',
+          Text('اليوم ${today.formatted}',
               style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700, fontSize: 16)),
           const SizedBox(height: AppSpacing.md),
           const HijriMonthCard(),
           const SizedBox(height: AppSpacing.xl),
-          Text('المناسبات الجاية', style: TextStyle(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600)),
+          Text('المناسبات القادمة', style: TextStyle(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600)),
           const SizedBox(height: AppSpacing.sm),
           const HijriOccasionsSection(),
           const SizedBox(height: AppSpacing.md),
@@ -47,7 +47,7 @@ class HijriView extends StatelessWidget {
             child: ListTile(
               leading: Icon(Icons.notifications_active_outlined, color: scheme.primary),
               title: const Text('تنبيهات الصيام ورمضان'),
-              subtitle: const Text('الأيام البيض، عاشوراء، عرفة، والاتنين والخميس'),
+              subtitle: const Text('الأيام البيض، عاشوراء، عرفة، والاثنين والخميس'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.seasonalAlerts),
             ),
@@ -58,14 +58,14 @@ class HijriView extends StatelessWidget {
             child: ListTile(
               leading: Icon(Icons.swap_horiz, color: scheme.primary),
               title: const Text('محوّل التاريخ'),
-              subtitle: const Text('من ميلادي لهجري والعكس'),
+              subtitle: const Text('من الميلادي إلى الهجري والعكس'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.dateConverter),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            'التواريخ تقريبية وممكن تفرق يوم حسب رؤية الهلال · تقدر تعدّل ±١ من إعدادات الصلاة',
+            'التواريخ تقريبية وقد تختلف يومًا حسب رؤية الهلال · يمكنك تعديلها من إعدادات الصلاة',
             textAlign: TextAlign.center,
             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
           ),

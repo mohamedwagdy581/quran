@@ -24,8 +24,8 @@ class _DownloadsView extends StatelessWidget {
   const _DownloadsView();
 
   static String size(int bytes) {
-    if (bytes == 0) return 'مفيش مساحة مستخدمة';
-    return '${ArabicText.digits((bytes / (1024 * 1024)).ceil())} ميجا';
+    if (bytes == 0) return 'لا توجد مساحة مستخدمة';
+    return '${ArabicText.digits((bytes / (1024 * 1024)).ceil())} ميغابايت';
   }
 
   @override
@@ -58,8 +58,8 @@ class _DownloadsView extends StatelessWidget {
                   Icon(Icons.sd_storage_outlined, color: scheme.primary),
                   Expanded(
                     child: Text(
-                      '${ArabicText.digits(s.downloaded.length)} سورة متحملة · ${size(s.bytes)}\n'
-                      'السور المتحملة بتشتغل من غير إنترنت.',
+                      '${s.downloaded.isEmpty ? 'لم تُحمَّل أي سورة بعد' : 'السور المحمَّلة: ${ArabicText.digits(s.downloaded.length)} · ${size(s.bytes)}'}\n'
+                      'تعمل السور المحمَّلة دون إنترنت.',
                     ),
                   ),
                 ]),
@@ -97,10 +97,10 @@ class _DownloadsView extends StatelessWidget {
                 title: Text(surah.nameAr, style: const TextStyle(fontWeight: FontWeight.w700)),
                 subtitle: Text(
                   done
-                      ? 'متحملة ✓'
+                      ? 'محمَّلة ✓'
                       : s.failed.contains(n)
-                          ? 'التحميل وقف — جرّب تاني'
-                          : '${ArabicText.digits(surah.ayahCount)} آية',
+                          ? 'توقف التحميل. حاول مرة أخرى'
+                          : ArabicText.count(surah.ayahCount, ArabicText.ayah),
                   style: TextStyle(color: done ? scheme.primary : s.failed.contains(n) ? scheme.error : null),
                 ),
                 trailing: trailing,

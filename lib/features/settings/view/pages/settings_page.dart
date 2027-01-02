@@ -25,10 +25,20 @@ class SettingsPage extends StatelessWidget {
           Card(
             child: ListTile(
               leading: const Icon(Icons.help_outline),
-              title: const Text('إزاي تستخدم التطبيق'),
+              title: const Text('كيف تستخدم التطبيق'),
               subtitle: const Text('شرح سريع بالصور'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.guide),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.auto_awesome_outlined),
+              title: const Text('الجديد في وارِف'),
+              subtitle: const Text('ما أضافه كل إصدار'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.whatsNew),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -48,7 +58,7 @@ class SettingsPage extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.nights_stay_outlined),
               title: const Text('تنبيهات الصيام ورمضان'),
-              subtitle: const Text('الاتنين والخميس، الأيام البيض، السحور، التراويح'),
+              subtitle: const Text('الاثنين والخميس، الأيام البيض، السحور، التراويح'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.seasonalAlerts),
             ),
@@ -58,7 +68,7 @@ class SettingsPage extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.notifications_active_outlined),
               title: const Text('الأذان والمواقيت'),
-              subtitle: const Text('صوت الأذان، التنبيه قبلها، طريقة الحساب'),
+              subtitle: const Text('صوت الأذان، التنبيه قبله، طريقة الحساب'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.prayerSettings),
             ),
@@ -68,7 +78,7 @@ class SettingsPage extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.download_for_offline_outlined),
               title: const Text('تحميلات التلاوات'),
-              subtitle: const Text('اسمع من غير إنترنت وشوف المساحة المستخدمة'),
+              subtitle: const Text('استمع دون إنترنت وتابع المساحة المستخدمة'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.downloads),
             ),

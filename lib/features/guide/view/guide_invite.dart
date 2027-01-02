@@ -23,7 +23,7 @@ class GuideInvite extends StatelessWidget {
           contentPadding: const EdgeInsetsDirectional.only(start: AppSpacing.lg, end: AppSpacing.xs),
           leading: Icon(Icons.waving_hand_outlined, color: scheme.onTertiaryContainer),
           title: const Text('أول مرة مع وارِف؟', style: TextStyle(fontWeight: FontWeight.w700)),
-          subtitle: const Text('جولة سريعة بالصور في كل حاجة تقدر تعملها'),
+          subtitle: const Text('جولة سريعة بالصور في كل ما يقدّمه التطبيق'),
           textColor: scheme.onTertiaryContainer,
           trailing: IconButton(
             tooltip: 'إخفاء',

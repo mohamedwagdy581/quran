@@ -44,7 +44,7 @@ class _AddPhraseDialogState extends State<AddPhraseDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('ذكر من عندك'),
+      title: const Text('ذكر خاص بك'),
       content: TextField(
         controller: _controller,
         autofocus: true,
@@ -55,7 +55,7 @@ class _AddPhraseDialogState extends State<AddPhraseDialog> {
           if (_error != null) setState(() => _error = null);
         },
         decoration: InputDecoration(
-          hintText: 'مثلاً: سبحان الله العظيم',
+          hintText: 'مثلًا: سبحان الله العظيم',
           errorText: _error,
         ),
       ),

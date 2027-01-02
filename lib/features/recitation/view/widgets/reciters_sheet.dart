@@ -28,7 +28,7 @@ class RecitersSheet extends StatelessWidget {
         child: ListView(
           shrinkWrap: true,
           children: [
-            const ListTile(title: Text('اختار القارئ', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
+            const ListTile(title: Text('اختيار القارئ', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
             for (final r in Reciter.all)
               ListTile(
                 leading: CircleAvatar(
@@ -46,7 +46,7 @@ class RecitersSheet extends StatelessWidget {
             const Divider(),
             ListTile(
               leading: const Icon(Icons.download_for_offline_outlined),
-              title: const Text('التحميلات (استماع من غير نت)'),
+              title: const Text('التحميلات (استماع دون إنترنت)'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
                 Navigator.of(context).pop();

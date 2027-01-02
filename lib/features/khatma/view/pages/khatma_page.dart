@@ -29,7 +29,7 @@ class _KhatmaView extends StatelessWidget {
     final s = context.watch<KhatmaCubit>().state;
     return BlocListener<KhatmaCubit, KhatmaState>(
       listenWhen: (a, b) => b.justFinished && !a.justFinished,
-      listener: (context, _) => AppSnackbar.show(context, 'مبروك! ختمت القرآن 🎉 ربنا يتقبل منك'),
+      listener: (context, _) => AppSnackbar.show(context, 'مبارك! ختمت القرآن 🎉 تقبّل الله منك'),
       child: Scaffold(
         appBar: AppBar(
           title: const Text('الختمة'),
@@ -42,11 +42,11 @@ class _KhatmaView extends StatelessWidget {
                   final ok = await showDialog<bool>(
                     context: context,
                     builder: (c) => AlertDialog(
-                      title: const Text('تبدأ ختمة جديدة؟'),
-                      content: const Text('التقدم في الختمة الحالية هيتمسح.'),
+                      title: const Text('هل تبدأ ختمة جديدة؟'),
+                      content: const Text('سيُحذف تقدّمك في الختمة الحالية.'),
                       actions: [
-                        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('لأ')),
-                        FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('أيوه')),
+                        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('لا')),
+                        FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('نعم')),
                       ],
                     ),
                   );
@@ -73,12 +73,12 @@ class _ChoosePlan extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
-        Text('عايز تختم في قد إيه؟', style: Theme.of(context).textTheme.titleLarge),
+        Text('في كم يوم تريد أن تختم؟', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: AppSpacing.xs),
-        Text('هنقسم الـ ٦٠٤ صفحة على الأيام بالتساوي.', style: TextStyle(color: scheme.onSurfaceVariant)),
+        Text('تُقسَّم صفحات المصحف الـ٦٠٤ على الأيام بالتساوي.', style: TextStyle(color: scheme.onSurfaceVariant)),
         if (completed > 0) ...[
           const SizedBox(height: AppSpacing.xs),
-          Text('ختمت قبل كده ${ArabicText.digits(completed)} مرة، ما شاء الله.', style: TextStyle(color: scheme.primary)),
+          Text('عدد ختماتك السابقة: ${ArabicText.digits(completed)}، ما شاء الله.', style: TextStyle(color: scheme.primary)),
         ],
         const SizedBox(height: AppSpacing.lg),
         GridView.count(
@@ -99,9 +99,9 @@ class _ChoosePlan extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('${ArabicText.digits(d)} يوم',
+                      Text(ArabicText.days(d),
                           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: scheme.primary)),
-                      Text('حوالي ${ArabicText.digits((KhatmaPlan.totalPages / d).ceil())} صفحة في اليوم',
+                      Text('نحو ${ArabicText.count((KhatmaPlan.totalPages / d).ceil(), ArabicText.page)} في اليوم',
                           style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
                     ],
                   ),
@@ -151,11 +151,11 @@ class _PlanView extends StatelessWidget {
             ),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 2, children: [
-                Text('ختمة ${ArabicText.digits(plan.days)} يوم', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                Text('خلصت ${ArabicText.digits(plan.done.length)} من ${ArabicText.digits(plan.days)} ورد', style: muted),
-                Text('🔥 ${ArabicText.digits(plan.streak)} يوم ورا بعض', style: muted),
+                Text('ختمة في ${ArabicText.days(plan.days)}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                Text('أتممت ${ArabicText.digits(plan.done.length)} من ${ArabicText.digits(plan.days)}', style: muted),
+                Text('🔥 أيام متتالية: ${ArabicText.digits(plan.streak)}', style: muted),
                 if (behind > 1)
-                  Text('متأخر ${ArabicText.digits(behind - 1)} ورد — ولا يهمك، كمّل', style: TextStyle(color: scheme.error)),
+                  Text('أوراد فاتتك: ${ArabicText.digits(behind - 1)}. لا بأس، واصل', style: TextStyle(color: scheme.error)),
               ]),
             ),
           ],
@@ -168,7 +168,7 @@ class _PlanView extends StatelessWidget {
               padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AppSpacing.sm, children: [
                 Text('ورد اليوم ${ArabicText.digits(day)}', style: TextStyle(color: scheme.onPrimaryContainer)),
-                Text('من صفحة ${ArabicText.digits(pages.from)} لصفحة ${ArabicText.digits(pages.to)}',
+                Text('من صفحة ${ArabicText.digits(pages.from)} إلى ${ArabicText.digits(pages.to)}',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: scheme.onPrimaryContainer)),
                 Row(spacing: AppSpacing.sm, children: [
                   Expanded(
@@ -182,7 +182,7 @@ class _PlanView extends StatelessWidget {
                     child: OutlinedButton.icon(
                       onPressed: () => cubit.toggleDay(day),
                       icon: const Icon(Icons.check),
-                      label: const Text('خلصته'),
+                      label: const Text('أتممته'),
                     ),
                   ),
                 ]),
@@ -193,7 +193,7 @@ class _PlanView extends StatelessWidget {
           Card(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Text('الحمد لله، الختمة خلصت 🎉\nتقدر تبدأ ختمة جديدة من فوق.',
+              child: Text('الحمد لله، اكتملت الختمة 🎉\nيمكنك بدء ختمة جديدة من الأعلى.',
                   textAlign: TextAlign.center, style: TextStyle(color: scheme.primary, fontSize: 17)),
             ),
           ),
@@ -232,7 +232,7 @@ class _PlanView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
-        Text('اضغط على أي يوم تعلّمه أو تشيل العلامة. اليوم الحالي متحدد بإطار دهبي.', style: muted.copyWith(fontSize: 12)),
+        Text('اضغط على أي يوم لوضع العلامة أو إزالتها. اليوم الحالي محدَّد بإطار ذهبي.', style: muted.copyWith(fontSize: 12)),
       ],
     );
   }

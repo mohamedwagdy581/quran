@@ -88,7 +88,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.load().ramadan.suhoorBefore, 60);
     expect(find.byType(ChoiceChip), findsNWidgets(RamadanAlertSettings.suhoorChoices.length));
-    expect(find.textContaining('مش منبّه'), findsOneWidget);
+    expect(find.textContaining('وليس منبّهًا'), findsOneWidget);
     await tester.tap(find.text('٤٥ د'));
     await tester.pumpAndSettle();
     expect(repo.load().ramadan.suhoorBefore, 45);
@@ -101,7 +101,7 @@ void main() {
   testWidgets('refused permission keeps it off and says why, every time', (tester) async {
     os.allow = false;
     await show(tester);
-    const why = 'الإشعارات مقفولة للتطبيق — افتحها من إعدادات الموبايل';
+    const why = 'إشعارات التطبيق متوقفة. فعّلها من إعدادات الهاتف';
     for (var i = 0; i < 2; i++) {
       await tester.tap(find.text('عاشوراء وعرفة'));
       await tester.pump();
@@ -136,26 +136,26 @@ void main() {
     final storage = await PrefsStorage.create();
     prayer = PrayerRepoImpl(storage, timeZone: () => 'Africa/Cairo');
     await show(tester);
-    expect(find.text('حدد موقعك الأول'), findsOneWidget);
+    expect(find.text('حدّد موقعك أولًا'), findsOneWidget);
     expect(tester.widgetList<Switch>(find.byType(Switch)).where((s) => s.onChanged == null), hasLength(4));
   });
 
   testWidgets('offers exact alarms when Ramadan reminders could be late', (tester) async {
     os.exact = false;
     await show(tester);
-    expect(find.text('اسمح بالمواعيد الدقيقة'), findsNothing);
+    expect(find.text('السماح بالمنبّهات الدقيقة'), findsNothing);
     await tester.tap(find.text('الإفطار'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('اسمح بالمواعيد الدقيقة'));
+    await tester.tap(find.text('السماح بالمنبّهات الدقيقة'));
     await tester.pumpAndSettle();
-    expect(find.text('اسمح بالمواعيد الدقيقة'), findsNothing);
+    expect(find.text('السماح بالمنبّهات الدقيقة'), findsNothing);
   });
 
   testWidgets('iPhone only: asks to open the app every few days', (tester) async {
     await show(tester, isIOS: true);
-    expect(find.textContaining('افتح التطبيق كل كام يوم'), findsOneWidget);
+    expect(find.textContaining('افتح التطبيق كل بضعة أيام'), findsOneWidget);
     await show(tester);
-    expect(find.textContaining('افتح التطبيق كل كام يوم'), findsNothing);
+    expect(find.textContaining('افتح التطبيق كل بضعة أيام'), findsNothing);
   });
 
   testWidgets('fits a 320 px phone with double-size text', (tester) async {

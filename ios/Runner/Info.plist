@@ -43,7 +43,7 @@
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>NSLocationWhenInUseUsageDescription</key>
-		<string>بنستخدم مكانك عشان نحسب مواعيد الصلاة واتجاه القبلة بس، ومش بنبعته لأي حد.</string>
+		<string>نستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة فقط، ولا نرسله إلى أي جهة.</string>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>

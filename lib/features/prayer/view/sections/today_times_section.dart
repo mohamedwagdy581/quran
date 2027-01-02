@@ -49,7 +49,7 @@ class TodayTimesSection extends StatelessWidget {
                         ),
                         if (p == nextToday)
                           Text(
-                            'الجاية',
+                            'القادمة',
                             style: TextStyle(
                               color: scheme.primary,
                               fontSize: 12,

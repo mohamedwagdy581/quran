@@ -59,7 +59,7 @@ class MushafStylePicker extends StatelessWidget {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: const Text('خط أوضح'),
-          subtitle: const Text('حروف المصحف أتقل شوية'),
+          subtitle: const Text('حروف المصحف أكثر سماكة'),
           value: bold,
           onChanged: context.read<AppSettingsCubit>().setBoldMushaf,
         ),

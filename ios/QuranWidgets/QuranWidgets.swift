@@ -119,7 +119,7 @@ private struct PrayerView: View {
       let item = data.items[next]
       VStack(alignment: .leading, spacing: 4) {
         HStack {
-          Text("الصلاة الجاية").font(.caption2).foregroundStyle(muted)
+          Text("الصلاة القادمة").font(.caption2).foregroundStyle(muted)
           Spacer()
           Text(data.city).font(.caption2).foregroundStyle(cream).lineLimit(1)
         }
@@ -152,7 +152,7 @@ private struct PrayerView: View {
         }
       }
     } else {
-      Text(entry.data == nil ? "حدد مكانك من التطبيق عشان نعرض المواقيت" : "افتح التطبيق عشان نحدّث المواقيت")
+      Text(entry.data == nil ? "حدّد موقعك من التطبيق لعرض المواقيت" : "افتح التطبيق لتحديث المواقيت")
         .font(.callout).foregroundStyle(.white).multilineTextAlignment(.center)
     }
   }
@@ -161,8 +161,8 @@ private struct PrayerView: View {
 struct NextPrayerWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "NextPrayerWidget", provider: PrayerProvider()) { PrayerView(entry: $0) }
-      .configurationDisplayName("الصلاة الجاية")
-      .description("الصلاة الجاية ومواقيت النهارده")
+      .configurationDisplayName("الصلاة القادمة")
+      .description("الصلاة القادمة ومواقيت اليوم")
       .supportedFamilies([.systemSmall, .systemMedium])
   }
 }
@@ -177,7 +177,7 @@ private struct WirdEntry: TimelineEntry {
   let progress: Double
 
   static let invitation = WirdEntry(date: Date(), title: "ختمة القرآن", line: "ابدأ ختمة",
-                                    sub: "اختار مدة ونقسملك المصحف أوراد يومية", progress: 0)
+                                    sub: "اختر المدة ليُقسَّم المصحف إلى أوراد يومية", progress: 0)
 
   static func load() -> WirdEntry {
     guard let json = Store.string("wird")?.data(using: .utf8),
@@ -219,7 +219,7 @@ struct WirdWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "WirdWidget", provider: WirdProvider()) { WirdView(entry: $0) }
       .configurationDisplayName("ورد اليوم")
-      .description("ورد الختمة بتاع النهارده")
+      .description("ورد الختمة لهذا اليوم")
       .supportedFamilies([.systemSmall, .systemMedium])
   }
 }
@@ -273,7 +273,7 @@ private struct AyahView: View {
       } else {
         VStack(spacing: 6) {
           Text("آية اليوم").font(.headline).foregroundStyle(cream)
-          Text("افتح التطبيق مرة عشان تظهر آية اليوم").font(.callout).foregroundStyle(.white)
+          Text("افتح التطبيق مرة لتظهر آية اليوم").font(.callout).foregroundStyle(.white)
         }
         .multilineTextAlignment(.center)
       }

@@ -19,7 +19,7 @@ class TodayProgressSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.sm,
       children: [
-        const SectionHeading('تقدّمك النهارده'),
+        const SectionHeading('تقدّمك اليوم'),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -74,7 +74,7 @@ class _AyahImageSheetState extends State<AyahImageSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.md,
           children: [
-            const Text('شارك الآية كصورة', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            const Text('مشاركة الآية كصورة', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
             RepaintBoundary(key: _key, child: AyahCard(ayah: widget.ayah, surahName: widget.surahName, style: _style)),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,

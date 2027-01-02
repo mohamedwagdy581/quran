@@ -68,8 +68,8 @@ class _HifzSheetState extends State<HifzSheet> {
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.md,
         children: [
-          Text('سمّع من حفظك', style: theme.textTheme.titleLarge),
-          Text('سورة ${widget.surahs[widget.surah - 1].nameAr} · الآيات هتتخفي وتظهر وإنت بتسمّع',
+          Text('اختبر حفظك', style: theme.textTheme.titleLarge),
+          Text('سورة ${widget.surahs[widget.surah - 1].nameAr} · تُخفى الآيات وتظهر أثناء التسميع',
               style: TextStyle(color: theme.colorScheme.onSurfaceVariant)),
           Row(
             spacing: AppSpacing.md,
@@ -78,7 +78,7 @@ class _HifzSheetState extends State<HifzSheet> {
                 _from = n;
                 if (_to < n) _to = n;
               }),
-              _picker('لآية', _to, _from, (n) => _to = n),
+              _picker('إلى آية', _to, _from, (n) => _to = n),
             ],
           ),
           FilledButton.icon(
@@ -88,7 +88,7 @@ class _HifzSheetState extends State<HifzSheet> {
           ),
           if (mistakes.isNotEmpty) ...[
             const Divider(),
-            Text('آيات محتاجة مراجعة', style: theme.textTheme.titleMedium),
+            Text('آيات تحتاج إلى مراجعة', style: theme.textTheme.titleMedium),
             for (final m in mistakes)
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -96,7 +96,7 @@ class _HifzSheetState extends State<HifzSheet> {
                 title: Text('${widget.surahs[m.surah - 1].nameAr} · آية ${ArabicText.digits(m.ayah)}'),
                 onTap: () => _start(m.surah, m.ayah, m.ayah),
                 trailing: IconButton(
-                  tooltip: 'حفظتها، شيلها',
+                  tooltip: 'حفظتها، أزلها',
                   icon: const Icon(Icons.check),
                   onPressed: () => cubit.removeMistake(m),
                 ),

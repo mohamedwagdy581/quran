@@ -58,7 +58,7 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: surah == null
           ? null
           : Tooltip(
-              message: 'اذهب لصفحة أو جزء',
+              message: 'الانتقال إلى صفحة أو جزء',
               child: InkWell(
                 borderRadius: BorderRadius.circular(8),
                 onTap: () => GoToSheet.show(
@@ -83,7 +83,7 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         IconButton(
           style: buttonStyle,
-          tooltip: 'استمع للسورة',
+          tooltip: 'استمع إلى السورة',
           icon: const Icon(Icons.headphones),
           onPressed: surah == null
               ? null
@@ -107,7 +107,7 @@ class ReaderAppBar extends StatelessWidget implements PreferredSizeWidget {
                   child: const ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(Icons.visibility_off_outlined),
-                    title: Text('سمّع من حفظك'),
+                    title: Text('اختبر حفظك'),
                   ),
                 ),
               PopupMenuItem(

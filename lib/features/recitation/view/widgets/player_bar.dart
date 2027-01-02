@@ -138,7 +138,7 @@ class PlayerBar extends StatelessWidget {
   }
 
   static String _subtitle(RecitationState s) {
-    if (s.error) return 'مفيش اتصال — نزّل السورة الأول';
+    if (s.error) return 'لا يوجد اتصال. حمّل السورة أولًا';
     final a = s.current;
     final at = a == null ? 'البسملة' : 'آية ${ArabicText.digits(a.ayah)}';
     if (s.repeats <= 1) return 'سورة ${s.surahName} · $at';

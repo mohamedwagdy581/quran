@@ -24,6 +24,7 @@ import '../../features/quran/view/pages/search_page.dart';
 import '../../features/recitation/view/pages/downloads_page.dart';
 import '../../features/seasonal/view/seasonal_alerts_page.dart';
 import '../../features/sebha/view/pages/sebha_page.dart';
+import '../../features/whats_new/whats_new_page.dart';
 import '../../features/settings/view/pages/settings_page.dart';
 import 'app_routes.dart';
 
@@ -81,7 +82,11 @@ final appRouter = GoRouter(
       builder: (context, state) => const SettingsPage(),
       routes: [
         GoRoute(path: 'seasonal', builder: (_, _) => const SeasonalAlertsPage()),
-        GoRoute(path: 'guide', builder: (_, _) => const GuidePage()),
+        GoRoute(
+          path: 'guide',
+          builder: (_, state) => GuidePage(welcome: state.uri.queryParameters.containsKey('welcome')),
+        ),
+        GoRoute(path: 'whats-new', builder: (_, _) => const WhatsNewPage()),
       ],
     ),
   ],

@@ -30,10 +30,10 @@ class CounterSection extends StatelessWidget {
     final theme = Theme.of(context);
     final goal = state.hasTarget
         ? '${ArabicText.digits(state.roundCount)} / ${ArabicText.digits(state.target)}'
-        : 'بدون هدف';
+        : 'بلا هدف';
     final hint = state.hasCustomPhrases
-        ? 'اضغط على الدايرة · اضغط مطولًا على ذكرك عشان تحذفه'
-        : 'اضغط على الدايرة · اهتزاز خفيف مع كل ضغطة وأطول عند الهدف';
+        ? 'اضغط على الدائرة · اضغط مطولًا على ذكرك لحذفه'
+        : 'اضغط على الدائرة · اهتزاز خفيف مع كل ضغطة وأطول عند الهدف';
 
     return Column(
       spacing: AppSpacing.md,

@@ -22,7 +22,7 @@ class HijriMonthCard extends StatelessWidget {
   /// In place of the white days and Monday/Thursday legend.
   final List<Widget>? legend;
 
-  static const _weekdays = ['سبت', 'أحد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة'];
+  static const _weekdays = ['سبت', 'أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'];
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +42,7 @@ class HijriMonthCard extends StatelessWidget {
           children: [
             Row(children: [
               IconButton(
-                tooltip: 'الشهر اللي فات',
+                tooltip: 'الشهر السابق',
                 // chevron_* mirror in RTL: this shows ">" on the right.
                 icon: const Icon(Icons.chevron_left),
                 onPressed: s.canGoBack ? cubit.previousMonth : null,
@@ -52,11 +52,11 @@ class HijriMonthCard extends StatelessWidget {
                   Text(month.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   Text(month.gregorianSpan, style: muted),
                   if (!s.isCurrentMonth)
-                    TextButton(onPressed: cubit.goToToday, child: const Text('ارجع للشهر الحالي')),
+                    TextButton(onPressed: cubit.goToToday, child: const Text('العودة إلى الشهر الحالي')),
                 ]),
               ),
               IconButton(
-                tooltip: 'الشهر الجاي',
+                tooltip: 'الشهر التالي',
                 icon: const Icon(Icons.chevron_right),
                 onPressed: s.canGoForward ? cubit.nextMonth : null,
               ),
@@ -100,7 +100,7 @@ class HijriMonthCard extends StatelessWidget {
                   height: 6,
                   decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
                 ),
-                Text('صيام الاتنين والخميس', style: muted),
+                Text('صيام الاثنين والخميس', style: muted),
               ]),
             ]),
           ],

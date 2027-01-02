@@ -158,7 +158,7 @@ class _TranslationStatus extends StatelessWidget {
           if (state.loading)
             const Padding(
               padding: EdgeInsets.only(top: AppSpacing.sm),
-              child: LinearProgressIndicator(minHeight: 2, semanticsLabel: 'الترجمة بتتحمّل'),
+              child: LinearProgressIndicator(minHeight: 2, semanticsLabel: 'جارٍ تحميل الترجمة'),
             ),
           if (state.failed)
             Wrap(
@@ -166,8 +166,8 @@ class _TranslationStatus extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: AppSpacing.sm,
               children: [
-                Text('الترجمة ماتحمّلتش', style: muted.copyWith(fontSize: 13)),
-                TextButton(onPressed: context.read<TranslationCubit>().retry, child: const Text('حاول تاني')),
+                Text('تعذّر تحميل الترجمة', style: muted.copyWith(fontSize: 13)),
+                TextButton(onPressed: context.read<TranslationCubit>().retry, child: const Text('حاول مرة أخرى')),
               ],
             ),
         ],

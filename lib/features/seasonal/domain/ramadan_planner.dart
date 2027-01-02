@@ -90,11 +90,11 @@ abstract final class RamadanPlanner {
       }
       if (suhoor != null) {
         add(day[Prayer.fajr].subtract(Duration(minutes: suhoor)), 'وقت السحور 🌙',
-            'فاضل ${ArabicText.digits(suhoor)} دقيقة على الفجر · ${location.name}');
+            'الفجر بعد ${ArabicText.minutes(suhoor)} · ${location.name}');
       }
       if (iftar != null) {
-        add(day[Prayer.maghrib].subtract(Duration(minutes: iftar)), 'المغرب قرّب',
-            'فاضل ${ArabicText.digits(iftar)} ${iftar == 10 ? 'دقايق' : 'دقيقة'} على الإفطار · ${location.name}');
+        add(day[Prayer.maghrib].subtract(Duration(minutes: iftar)), 'اقترب المغرب',
+            'الإفطار بعد ${ArabicText.minutes(iftar)} · ${location.name}');
       }
     }
     return out..sort((a, b) => a.at.compareTo(b.at));

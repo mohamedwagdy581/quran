@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/ui/app_spacing.dart';
 import '../../../../core/utils/arabic_text.dart';
 
-/// Morning/evening card of "تقدّمك النهارده".
+/// Morning/evening card of "تقدّمك اليوم".
 class TodayCard extends StatelessWidget {
   const TodayCard({
     super.key,
@@ -46,7 +46,7 @@ class TodayCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    doneToday ? 'تم ✓' : 'لسه',
+                    doneToday ? 'تم ✓' : 'لم تُقرأ',
                     style: doneToday
                         ? meta.copyWith(
                             color: scheme.primary,
@@ -64,7 +64,7 @@ class TodayCard extends StatelessWidget {
               ),
               Text(
                 doneToday
-                    ? 'خلصتها النهارده'
+                    ? 'أتممتها اليوم'
                     : '${ArabicText.digits(done)} من ${ArabicText.digits(total)}',
                 style: meta,
               ),

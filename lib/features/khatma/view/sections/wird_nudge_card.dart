@@ -31,7 +31,7 @@ class WirdNudgeTile extends StatelessWidget {
     return BlocConsumer<WirdNudgeCubit, WirdNudgeState>(
       listenWhen: (a, b) => b.permissionDenied && !a.permissionDenied,
       listener: (context, _) =>
-          AppSnackbar.show(context, 'الإشعارات مقفولة للتطبيق — افتحها من إعدادات الموبايل'),
+          AppSnackbar.show(context, 'إشعارات التطبيق متوقفة. فعّلها من إعدادات الهاتف'),
       builder: (context, s) {
         final cubit = context.read<WirdNudgeCubit>();
         final n = s.nudge;
@@ -41,8 +41,8 @@ class WirdNudgeTile extends StatelessWidget {
           child: Column(
             children: [
               SwitchListTile(
-                title: const Text('فكّرني لو الورد ناقص', style: TextStyle(fontWeight: FontWeight.w600)),
-                subtitle: const Text('لو خلصته مش هيجيلك تنبيه'),
+                title: const Text('ذكّرني إن لم أُكمل الورد', style: TextStyle(fontWeight: FontWeight.w600)),
+                subtitle: const Text('لن يصلك تنبيه إذا أتممته'),
                 value: n.enabled,
                 onChanged: cubit.setEnabled,
               ),
@@ -50,7 +50,7 @@ class WirdNudgeTile extends StatelessWidget {
                 ListTile(
                   leading: const Icon(Icons.schedule),
                   title: Text('الساعة ${RemindersSection.time(n.hour, n.minute)}'),
-                  trailing: const Text('غيّر'),
+                  trailing: const Text('تغيير'),
                   onTap: () async {
                     final t = await showTimePicker(
                       context: context,

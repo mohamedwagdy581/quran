@@ -18,7 +18,7 @@ class SurahTile extends StatelessWidget {
       leading: NumberBadge(surah.number),
       title: Text(surah.nameAr, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
       subtitle: Text(
-        '${surah.isMeccan ? 'مكية' : 'مدنية'} · ${ArabicText.digits(surah.ayahCount)} آية',
+        '${surah.isMeccan ? 'مكية' : 'مدنية'} · ${ArabicText.count(surah.ayahCount, ArabicText.ayah)}',
         style: TextStyle(color: muted),
       ),
       trailing: Text('ص ${ArabicText.digits(surah.startPage)}', style: TextStyle(color: muted)),

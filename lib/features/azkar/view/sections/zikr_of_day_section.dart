@@ -50,7 +50,7 @@ class ZikrOfDaySection extends StatelessWidget {
           Text(
             zikr.count == 1
                 ? 'يُقال مرة واحدة'
-                : 'يُقال ${ArabicText.digits(zikr.count)} مرات',
+                : 'يُقال ${ArabicText.count(zikr.count, ArabicText.time)}',
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
           ),
         ],

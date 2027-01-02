@@ -144,7 +144,7 @@ void main() {
     expect(find.byType(BottomSheet), findsNothing);
     await t.tap(find.text('آية'));
     await t.pump();
-    await t.tap(find.byTooltip('غلطت في الآية دي'));
+    await t.tap(find.byTooltip('أخطأت في هذه الآية'));
     await settle(t);
     expect(hifz.state.mistakes, hasLength(1));
     await picture(t, 'small');
@@ -165,9 +165,9 @@ void main() {
     await settle(t);
     await t.tap(find.byTooltip('المزيد'));
     await settle(t);
-    await t.tap(find.text('سمّع من حفظك'));
+    await t.tap(find.text('اختبر حفظك'));
     await settle(t);
-    expect(find.text('آيات محتاجة مراجعة'), findsOneWidget);
+    expect(find.text('آيات تحتاج إلى مراجعة'), findsOneWidget);
     await t.tap(find.byIcon(Icons.flag));
     await settle(t);
     expect(hifz.state.current, const AyahRef(2, 255));

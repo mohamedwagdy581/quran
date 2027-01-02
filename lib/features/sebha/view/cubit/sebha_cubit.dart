@@ -88,7 +88,7 @@ class SebhaCubit extends Cubit<SebhaState> {
     final t = text.trim();
     if (t.isEmpty) return 'اكتب الذكر';
     if (t.length > maxPhraseLength) return 'الذكر طويل جدًا';
-    if (state.phrases.any((p) => p.text == t)) return 'الذكر ده موجود بالفعل';
+    if (state.phrases.any((p) => p.text == t)) return 'هذا الذكر موجود بالفعل';
     return null;
   }
 

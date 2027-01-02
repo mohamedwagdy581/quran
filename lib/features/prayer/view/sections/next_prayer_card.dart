@@ -81,7 +81,7 @@ class NextPrayerCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
-            Text('الصلاة الجاية', style: soft.copyWith(fontSize: 14)),
+            Text('الصلاة القادمة', style: soft.copyWith(fontSize: 14)),
             // Drops the time to a second line when large text needs the room.
             SizedBox(
               width: double.infinity,
@@ -140,7 +140,7 @@ class _DateSwitch extends StatelessWidget {
     return Semantics(
       button: true,
       label:
-          '$text، ${gregorian ? 'تغيير التاريخ لهجري' : 'تغيير التاريخ لميلادي'}',
+          '$text، ${gregorian ? 'عرض التاريخ الهجري' : 'عرض التاريخ الميلادي'}',
       excludeSemantics: true,
       onTap: () => _switch(context, gregorian),
       child: InkWell(

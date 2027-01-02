@@ -44,7 +44,7 @@ class _GoToSheetState extends State<GoToSheet> {
   void _openPage() {
     final page = ArabicText.parseInt(_page.text);
     if (page == null || page < 1 || page > QuranRepo.pageCount) {
-      setState(() => _error = 'اكتب رقم من ١ لـ ${ArabicText.digits(QuranRepo.pageCount)}');
+      setState(() => _error = 'اكتب رقمًا من ١ إلى ${ArabicText.digits(QuranRepo.pageCount)}');
       return;
     }
     Navigator.pop(context);
@@ -62,7 +62,7 @@ class _GoToSheetState extends State<GoToSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.md,
         children: [
-          Text('اذهب لصفحة', style: titles),
+          Text('الانتقال إلى صفحة', style: titles),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppSpacing.sm,
@@ -74,7 +74,7 @@ class _GoToSheetState extends State<GoToSheet> {
                   textInputAction: TextInputAction.go,
                   decoration: InputDecoration(
                     labelText: 'رقم الصفحة',
-                    helperText: 'من ١ لـ ${ArabicText.digits(QuranRepo.pageCount)}',
+                    helperText: 'من ١ إلى ${ArabicText.digits(QuranRepo.pageCount)}',
                     errorText: _error,
                     border: const OutlineInputBorder(),
                   ),
@@ -87,11 +87,11 @@ class _GoToSheetState extends State<GoToSheet> {
               FilledButton(
                 style: FilledButton.styleFrom(minimumSize: const Size(80, 56)),
                 onPressed: _openPage,
-                child: const Text('افتح'),
+                child: const Text('فتح'),
               ),
             ],
           ),
-          Text('أو لجزء', style: titles),
+          Text('أو إلى جزء', style: titles),
           FutureBuilder(
             future: _juz,
             builder: (context, snap) => Wrap(

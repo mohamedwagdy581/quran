@@ -52,7 +52,7 @@ abstract final class AdhanPlanner {
             out.add(PrayerAlert(
               id: firstId + out.length,
               at: preAt,
-              title: 'باقي ${ArabicText.digits(pre)} دقايق على $name',
+              title: '$name بعد ${ArabicText.minutes(pre)}',
               body: 'استعد للصلاة · ${location.name}',
               preAlert: true,
             ));

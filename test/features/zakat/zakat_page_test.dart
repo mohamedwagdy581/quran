@@ -19,28 +19,28 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('اكتب سعر جرام الدهب عشان نحسب النصاب'), findsOneWidget);
-    expect(find.text('سعر جرام الفضة النهارده'), findsNothing);
+    expect(find.text('اكتب سعر غرام الذهب لحساب النصاب'), findsOneWidget);
+    expect(find.text('سعر غرام الفضة اليوم'), findsNothing);
 
     Finder field(String label) => find.descendant(
           of: find.ancestor(of: find.text(label), matching: find.byType(Column)).first,
           matching: find.byType(TextField),
         );
 
-    await tester.enterText(field('سعر جرام الدهب عيار ٢٤ النهارده'), '٤٠٠٠');
+    await tester.enterText(field('سعر غرام الذهب عيار ٢٤ اليوم'), '٤٠٠٠');
     await tester.pump();
-    expect(find.text('مالك لسه ما بلغش النصاب'), findsOneWidget);
+    expect(find.text('لم يبلغ مالك النصاب بعد'), findsOneWidget);
     expect(find.text('النصاب: ٣٤٠٬٠٠٠ · مالك: ٠'), findsOneWidget);
 
-    await tester.enterText(field('الفلوس اللي معاك وفي البنك'), '400000');
+    await tester.enterText(field('النقود التي معك وفي البنك'), '400000');
     await tester.pump();
     expect(find.text('زكاتك: ١٠٬٠٠٠'), findsOneWidget);
 
     // Silver basis reveals the silver price field.
     await tester.tap(find.text('الفضة'));
     await tester.pump();
-    expect(find.text('سعر جرام الفضة النهارده'), findsOneWidget);
-    expect(find.text('اكتب سعر جرام الفضة عشان نكمّل الحساب'), findsOneWidget);
+    expect(find.text('سعر غرام الفضة اليوم'), findsOneWidget);
+    expect(find.text('اكتب سعر غرام الفضة لإكمال الحساب'), findsOneWidget);
 
     await tester.ensureVisible(find.text('زكاة الفطر'));
     await tester.enterText(field('عدد الأفراد'), '5');

@@ -3,8 +3,8 @@ import 'package:equatable/equatable.dart';
 /// What the user says about one day.
 enum FastMark {
   fasted('صمت'),
-  missed('فطرت، وعليّا قضاء'),
-  qada('صمت قضاء');
+  missed('أفطرت وعليّ قضاء'),
+  qada('صمت قضاءً');
 
   const FastMark(this.label);
   final String label;

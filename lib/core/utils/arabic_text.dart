@@ -16,6 +16,27 @@ abstract final class ArabicText {
         (m) => '${m[0]!.codeUnitAt(0) & 0xF}',
       ));
 
+  /// A noun as it follows one, two, 3 to 10, and 11 to 99.
+  static const day = ('يوم', 'يومين', 'أيام', 'يومًا');
+  static const hour = ('ساعة', 'ساعتين', 'ساعات', 'ساعة');
+  static const minute = ('دقيقة', 'دقيقتين', 'دقائق', 'دقيقة');
+  static const page = ('صفحة', 'صفحتين', 'صفحات', 'صفحة');
+  static const ayah = ('آية', 'آيتان', 'آيات', 'آية');
+  static const result = ('نتيجة', 'نتيجتان', 'نتائج', 'نتيجة');
+  static const time = ('مرة', 'مرتين', 'مرات', 'مرة');
+
+  /// [n] with its [noun] in the form the number asks for: "٥ أيام", "١٥ يومًا".
+  static String count(int n, (String, String, String, String) noun) {
+    final (one, two, few, many) = noun;
+    if (n == 1) return one;
+    if (n == 2) return two;
+    final form = switch (n % 100) { >= 3 && <= 10 => few, >= 11 => many, _ => n == 0 ? few : one };
+    return '${digits(n)} $form';
+  }
+
+  static String days(int n) => count(n, day);
+  static String minutes(int n) => count(n, minute);
+
   static final _diacritics = RegExp(
     '[ؐ-ًؚ-ٰٟۖ-ۭـ]',
   );

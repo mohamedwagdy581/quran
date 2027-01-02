@@ -10,7 +10,7 @@
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:text="الصلاة الجاية" android:textColor="@color/widget_muted" android:textSize="12sp" />
+            android:text="الصلاة القادمة" android:textColor="@color/widget_muted" android:textSize="12sp" />
         <TextView android:id="@+id/city" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="القاهرة" android:textColor="@color/widget_cream" android:textSize="12sp" android:maxLines="1" />
     </LinearLayout>
@@ -106,6 +106,6 @@
     </LinearLayout>
 
     <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:visibility="gone" android:text="حدد مكانك من التطبيق عشان نعرض المواقيت"
+        android:visibility="gone" android:text="حدّد موقعك من التطبيق لعرض المواقيت"
         android:textColor="@color/widget_text" android:textSize="14sp" />
 </LinearLayout>

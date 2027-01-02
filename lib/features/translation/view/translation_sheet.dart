@@ -77,17 +77,17 @@ class _TranslationSheetState extends State<TranslationSheet> {
               if (snap.hasError) {
                 return Column(spacing: AppSpacing.sm, children: [
                   Icon(Icons.wifi_off, color: scheme.onSurfaceVariant),
-                  const Text('الترجمة بتتحمّل أول مرة بس من النت. اتأكد إنك متصل وجرب تاني.', textAlign: TextAlign.center),
+                  const Text('تُحمَّل الترجمة من الإنترنت في المرة الأولى فقط. تأكد من اتصالك وحاول مرة أخرى.', textAlign: TextAlign.center),
                   FilledButton.tonal(
                     onPressed: () => setState(() {
                       _future = _load();
                     }),
-                    child: const Text('حاول تاني'),
+                    child: const Text('حاول مرة أخرى'),
                   ),
                 ]);
               }
               final ayah = snap.data![widget.ayah.number];
-              if (ayah == null) return const Text('الترجمة مش متاحة للآية دي.');
+              if (ayah == null) return const Text('الترجمة غير متاحة لهذه الآية.');
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: AppSpacing.md,

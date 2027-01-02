@@ -87,29 +87,29 @@ void main() {
 
     testWidgets('marking a missed day raises the count', (t) async {
       final cubit = await open(t);
-      expect(find.text('مفيش عليك أيام قضاء'), findsOneWidget);
+      expect(find.text('لا قضاء عليك'), findsOneWidget);
       await t.tap(day(10));
       await t.pumpAndSettle();
-      await t.tap(option('فطرت، وعليّا قضاء'));
+      await t.tap(option('أفطرت وعليّ قضاء'));
       await t.pumpAndSettle();
       expect(cubit.state.owed, 1);
-      expect(find.text('عليك يوم واحد'), findsOneWidget);
+      expect(find.text('عليك قضاء يوم واحد'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
 
     testWidgets('a made-up day lowers it; none is offered when nothing is owed', (t) async {
       final cubit = await open(t, log: const FastingLog(older: 2));
-      expect(find.text('عليك يومين'), findsOneWidget);
+      expect(find.text('عليك قضاء يومين'), findsOneWidget);
       await t.tap(day(10));
       await t.pumpAndSettle();
-      await t.tap(option('صمت قضاء'));
+      await t.tap(option('صمت قضاءً'));
       await t.pumpAndSettle();
       expect(cubit.state.owed, 1);
 
       await cubit.setOlder(1);
       await t.tap(day(9));
       await t.pumpAndSettle();
-      await t.tap(option('صمت قضاء'));
+      await t.tap(option('صمت قضاءً'));
       await t.pumpAndSettle();
       expect(cubit.state.on(DateTime(2027, 2, 16)), isNull);
     });
@@ -127,18 +127,18 @@ void main() {
       await t.tap(day(20));
       await t.pumpAndSettle();
       expect(find.byType(BottomSheet), findsNothing);
-      expect(find.text('اليوم ده لسه ما جاش'), findsOneWidget);
+      expect(find.text('لم يأتِ هذا اليوم بعد'), findsOneWidget);
     });
 
     testWidgets('old days are typed in, in Arabic digits too', (t) async {
       final cubit = await open(t);
-      await t.tap(find.text('أيام قديمة'));
+      await t.tap(find.text('أيام سابقة'));
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), '٤٥');
-      await t.tap(find.text('احفظ'));
+      await t.tap(find.text('حفظ'));
       await t.pumpAndSettle();
       expect(cubit.state.owed, 45);
-      expect(find.text('عليك ٤٥ يوم'), findsOneWidget);
+      expect(find.text('عليك قضاء ٤٥ يومًا'), findsOneWidget);
     });
   });
 }

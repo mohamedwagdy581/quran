@@ -59,7 +59,7 @@ class _QuranHomeView extends StatelessWidget {
       ),
       body: AppDataRegion(
         loading: state.status == LoadStatus.loading || state.status == LoadStatus.initial,
-        error: state.status == LoadStatus.failure ? 'حصلت مشكلة في تحميل المصحف' : null,
+        error: state.status == LoadStatus.failure ? 'تعذّر تحميل المصحف' : null,
         onRetry: cubit.load,
         child: CustomScrollView(
           slivers: [
@@ -87,7 +87,7 @@ class _QuranHomeView extends StatelessWidget {
                         ),
                       ),
                       IconButton.filledTonal(
-                        tooltip: 'اذهب لصفحة أو جزء',
+                        tooltip: 'الانتقال إلى صفحة أو جزء',
                         icon: const Icon(Icons.find_in_page_outlined),
                         onPressed: () => GoToSheet.show(
                           context,

@@ -8,7 +8,10 @@ import '../domain/guide_step.dart';
 
 /// "How to use the app": one screenshot and a few tips at a time.
 class GuidePage extends StatefulWidget {
-  const GuidePage({super.key});
+  const GuidePage({super.key, this.welcome = false});
+
+  /// Opened by itself the first time the app runs.
+  final bool welcome;
 
   @override
   State<GuidePage> createState() => _GuidePageState();
@@ -40,7 +43,17 @@ class _GuidePageState extends State<GuidePage> {
   Widget build(BuildContext context) {
     final last = _at == _steps.length - 1;
     return Scaffold(
-      appBar: AppBar(title: const Text('إزاي تستخدم التطبيق')),
+      appBar: AppBar(
+        title: Text(widget.welcome ? 'أهلًا بك في وارِف' : 'كيف تستخدم التطبيق'),
+        actions: [
+          if (widget.welcome && !last)
+            TextButton(
+              style: TextButton.styleFrom(foregroundColor: Theme.of(context).appBarTheme.foregroundColor),
+              onPressed: () => Navigator.maybePop(context),
+              child: const Text('تخطٍّ'),
+            ),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -68,7 +81,7 @@ class _GuidePageState extends State<GuidePage> {
                       alignment: AlignmentDirectional.centerEnd,
                       child: FilledButton(
                         onPressed: last ? () => Navigator.maybePop(context) : () => _go(_at + 1),
-                        child: Text(last ? 'خلصت' : 'التالي'),
+                        child: Text(last ? 'تم' : 'التالي'),
                       ),
                     ),
                   ),

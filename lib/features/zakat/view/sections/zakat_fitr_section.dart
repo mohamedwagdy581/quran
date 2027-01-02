@@ -22,7 +22,7 @@ class ZakatFitrSection extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AppSpacing.md, children: [
           const Text('زكاة الفطر', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-          Text('المبلغ الرسمي للفرد بيختلف من بلد للتاني، اكتبه زي ما الجهة الرسمية في بلدك أعلنته.',
+          Text('يختلف المبلغ الرسمي للفرد من بلد إلى آخر، فاكتبه كما أعلنته الجهة الرسمية في بلدك.',
               style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
           Row(crossAxisAlignment: CrossAxisAlignment.end, spacing: AppSpacing.md, children: [
             Expanded(

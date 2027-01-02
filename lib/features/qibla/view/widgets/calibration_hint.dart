@@ -6,7 +6,7 @@ import '../../../../core/ui/app_spacing.dart';
 class CalibrationHint extends StatelessWidget {
   const CalibrationHint({super.key, required this.prominent});
 
-  static const text = 'لو البوصلة مش مظبوطة: حرّك الموبايل على شكل رقم ٨ عشان يتعاير';
+  static const text = 'إن لم تكن البوصلة دقيقة، فحرّك الهاتف على شكل الرقم 8 لمعايرتها';
 
   final bool prominent;
 
@@ -29,7 +29,7 @@ class CalibrationHint extends StatelessWidget {
           Icon(Icons.screen_rotation_alt, color: scheme.onTertiaryContainer),
           Expanded(
             child: Text(
-              'البوصلة محتاجة تتظبط. $text',
+              'تحتاج البوصلة إلى معايرة. $text',
               style: TextStyle(fontWeight: FontWeight.w600, color: scheme.onTertiaryContainer),
             ),
           ),
